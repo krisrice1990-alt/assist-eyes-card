@@ -167,7 +167,10 @@
         <option value="birthday">Birthday</option>
         <option value="winter">Winter snow</option>
         <option value="summer">Summer sun</option>
+        <option value="celebration">Celebration</option>
       </select>
+      <select id="language" aria-label="Language"></select>
+      <select id="country" aria-label="Country"></select>
     </div>
     <div class="row">
       <span class="name">Options</span>
@@ -240,6 +243,8 @@
     show_now_playing: flag('now_playing'),
     event_bridge: flag('event'),
     seasonal_theme: params.get('seasonal') || 'off',
+    language: params.get('lang') || 'auto',
+    country: params.get('country') || 'auto',
     holiday_lead_days: Number(params.get('lead') || 7),
     follow_pointer: flag('follow'),
     pet_eyes: flag('pet')
@@ -262,6 +267,8 @@
   function fakeHass() {
     return {
       connection: demoConnection,
+      language: params.get('hass_lang') || 'en',
+      config: { country: params.get('hass_country') || '' },
       states: {
         'assist_satellite.demo': {
           entity_id: 'assist_satellite.demo',
@@ -435,6 +442,25 @@
   document.getElementById('seasonal_theme').value = config.seasonal_theme;
   document.getElementById('seasonal_theme').addEventListener('change', function (ev) {
     config.seasonal_theme = ev.target.value; apply();
+  });
+  var langSelect = document.getElementById('language');
+  langSelect.innerHTML = '<option value="auto">Language: Auto</option>' +
+    window.AssistEyesLogic.languages.map(function (l) {
+      return '<option value="' + l.code + '">' + l.name + '</option>';
+    }).join('');
+  langSelect.value = config.language;
+  langSelect.addEventListener('change', function (ev) {
+    config.language = ev.target.value; apply();
+  });
+  var countrySelect = document.getElementById('country');
+  countrySelect.innerHTML = '<option value="auto">Country: Auto</option>' +
+    window.AssistEyesLogic.countries.map(function (code) {
+      return '<option value="' + code + '">' +
+        window.AssistEyesLogic.countryNames[code] + '</option>';
+    }).join('');
+  countrySelect.value = config.country;
+  countrySelect.addEventListener('change', function (ev) {
+    config.country = ev.target.value; apply();
   });
   ['show_label', 'dim_when_idle', 'hide_when_idle', 'look_around', 'state_colors',
    'timer_eyes', 'music_eyes', 'alert_eyes', 'popup_mode', 'night_dim',

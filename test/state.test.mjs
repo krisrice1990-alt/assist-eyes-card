@@ -1009,7 +1009,7 @@ check('presets: invalid preset data never crashes, built-ins valid', () => {
 
 check('editor presets section + holiday artwork in source', () => {
   for (const needle of [
-    "section('Presets'", 'id="preset-name"', 'id="preset-save"',
+    "section(t('sec_presets')", 'id="preset-name"', 'id="preset-save"',
     'data-preset-load', 'data-preset-delete', 'data-builtin-load',
     'Save will replace it', 'Built-in presets', 'Your presets',
     'season-fall-a', 'season-twinkle', 'season-sway',
@@ -1022,6 +1022,151 @@ check('editor presets section + holiday artwork in source', () => {
   const readme = readFileSync(join(here, '..', 'README.md'), 'utf8');
   assert.ok(readme.includes('`presets`'), 'README missing presets');
   assert.ok(readme.includes('Jarvis'), 'README missing built-in presets');
+});
+
+check('language: auto from hass, manual wins, fallback English', () => {
+  assert.equal(logic.resolveLanguage({}, null), 'en');
+  assert.equal(logic.resolveLanguage({}, { language: 'fr' }), 'fr');
+  assert.equal(logic.resolveLanguage({}, { language: 'fr-CA' }), 'fr');
+  assert.equal(logic.resolveLanguage({}, { locale: { language: 'de' } }), 'de');
+  assert.equal(logic.resolveLanguage({ language: 'es' }, { language: 'fr' }), 'es');
+  assert.equal(logic.resolveLanguage({ language: 'pt-BR' }, null), 'pt');
+  assert.equal(logic.resolveLanguage({ language: 'zh-Hans' }, null), 'zh');
+  assert.equal(logic.resolveLanguage({ language: 'no' }, null), 'nb');
+  assert.equal(logic.resolveLanguage({ language: 'xx' }, { language: 'it' }), 'it');
+  assert.equal(logic.resolveLanguage({}, { language: 'xx-YY' }), 'en');
+  assert.equal(logic.normalizeConfig({}).language, 'auto');
+  assert.equal(logic.normalizeConfig({ language: 'FR' }).language, 'fr');
+  assert.equal(logic.normalizeConfig({ language: 'klingon' }).language, 'auto');
+  assert.equal(logic.normalizeConfig({ language: 42 }).language, 'auto');
+});
+
+check('language: every language has every key, labels translate', () => {
+  const enKeys = Object.keys(logic.i18n.en).sort();
+  assert.equal(logic.languageCodes.length, 16);
+  for (const code of logic.languageCodes) {
+    assert.deepEqual(Object.keys(logic.i18n[code]).sort(), enKeys, code);
+    for (const k of enKeys) {
+      assert.ok(typeof logic.i18n[code][k] === 'string' &&
+        logic.i18n[code][k].length > 0, code + ' ' + k);
+    }
+  }
+  // Sample labels per language (state, muted, greeting, weather).
+  assert.equal(logic.labelFor({ language: 'fr' }, 'listening'), 'Écoute');
+  assert.equal(logic.labelFor({ language: 'de' }, 'processing'), 'Nachdenken');
+  assert.equal(logic.labelFor({ language: 'ja' }, 'unavailable'),
+    logic.i18n.ja.offline);
+  assert.notEqual(logic.i18n.ja.offline, 'Offline');
+  assert.equal(logic.translate('es', 'muted'), 'Silenciado');
+  assert.equal(logic.translate('xx', 'idle'), 'Idle'); // fallback, never blank
+  assert.equal(logic.translate('fr', 'no_such_key'), 'no_such_key');
+  const hass = { states: { 'person.kris': { state: 'home',
+    attributes: { friendly_name: 'Kris' } } } };
+  assert.equal(logic.greetingLabel(
+    { language: 'fr', greeting_entity: 'person.kris' }, hass),
+    'Bon retour à la maison, Kris !');
+  // Custom text always wins over translations.
+  assert.equal(logic.greetingLabel(
+    { language: 'fr', greeting_text: 'Hey!' }, hass), 'Hey!');
+  assert.equal(logic.labelFor({ language: 'fr', label: 'Cuisine' }, 'idle'),
+    'Cuisine');
+  const wx = { states: { 'weather.home': { state: 'rainy', attributes: {} } } };
+  assert.equal(logic.resolveWeather(
+    { language: 'de', weather_eyes: true, weather_entity: 'weather.home' },
+    wx).label, 'Regnerisch');
+  // Display resolution carries the language through.
+  const idle = { language: 'nl', states: {
+    'assist_satellite.k': { state: 'idle', attributes: {} } } };
+  const d = logic.resolveDisplay({}, idle);
+  assert.equal(d.language, 'nl');
+  assert.equal(d.label, logic.i18n.nl.idle);
+  // Clock uses the chosen locale (24h for German, no AM/PM).
+  const t = new Date(2026, 11, 22, 13, 5).getTime();
+  assert.ok(!/AM|PM/.test(logic.formatClock(t, true, 'de-DE')));
+  assert.equal(logic.formatClock(t, false), '1:05 PM'); // English unchanged
+});
+
+check('country: auto from hass config / language region, manual wins', () => {
+  assert.equal(logic.resolveCountry({}, null), '');
+  assert.equal(logic.resolveCountry({}, { config: { country: 'CA' } }), 'CA');
+  assert.equal(logic.resolveCountry({}, { config: { country: 'ca' } }), 'CA');
+  assert.equal(logic.resolveCountry({}, { language: 'fr-CA' }), 'CA');
+  assert.equal(logic.resolveCountry({}, { language: 'de-DE' }), 'DE');
+  assert.equal(logic.resolveCountry({ country: 'US' },
+    { config: { country: 'CA' } }), 'US');
+  assert.equal(logic.resolveCountry({ country: 'INTL' }, null), 'INTL');
+  assert.equal(logic.resolveCountry({ country: 'XX' },
+    { config: { country: 'FR' } }), 'FR');
+  assert.equal(logic.normalizeConfig({}).country, 'auto');
+  assert.equal(logic.normalizeConfig({ country: 'us' }).country, 'US');
+  assert.equal(logic.normalizeConfig({ country: 'narnia' }).country, 'auto');
+  assert.ok(logic.countries.length >= 24);
+});
+
+check('country holidays: national days only in their country', () => {
+  const on = (y, m, d, country, lead) =>
+    logic.seasonalThemeForDate(new Date(y, m - 1, d), lead === undefined ? 0 : lead, country);
+  assert.equal(on(2026, 7, 1, 'CA'), 'canada_day');
+  assert.equal(on(2026, 7, 1, 'US'), 'summer'); // no Canada Day in the US
+  assert.equal(on(2026, 7, 4, 'US'), 'celebration');
+  assert.equal(on(2026, 7, 4, 'CA'), 'summer');
+  assert.equal(on(2026, 1, 26, 'AU'), 'celebration');
+  assert.equal(on(2026, 1, 26, 'CA'), 'winter');
+  assert.equal(on(2026, 4, 27, 'NL'), 'celebration'); // King's Day
+  assert.equal(on(2026, 7, 14, 'FR'), 'celebration'); // Bastille Day
+  assert.equal(on(2026, 10, 3, 'DE'), 'celebration'); // German Unity
+  assert.equal(on(2026, 3, 17, 'IE'), 'st_patricks');
+  assert.equal(on(2026, 3, 17, 'DE'), ''); // not a German holiday here
+  assert.equal(on(2026, 3, 17, 'INTL'), '');
+  assert.equal(on(2026, 7, 1, 'INTL'), 'summer');
+  assert.equal(on(2026, 12, 25, 'INTL'), 'christmas');
+  assert.equal(on(2026, 10, 31, 'INTL'), 'halloween');
+  // Thanksgiving follows the country.
+  assert.equal(on(2026, 10, 12, 'CA'), 'thanksgiving');
+  assert.equal(on(2026, 10, 12, 'US'), '');
+  assert.equal(on(2026, 11, 26, 'US'), 'thanksgiving');
+  assert.equal(on(2026, 11, 26, 'CA'), '');
+  // Southern hemisphere seasons swap.
+  assert.equal(on(2026, 12, 15, 'AU'), 'summer');
+  assert.equal(on(2026, 7, 15, 'AU'), 'winter');
+  assert.equal(on(2026, 12, 15, 'CA'), 'winter');
+  // Carnival (Easter-47) and Orthodox Easter are computed, not guessed.
+  assert.equal(on(2026, 2, 17, 'BR'), 'celebration'); // Shrove Tuesday 2026
+  assert.deepEqual(
+    (() => { const d = logic.orthodoxEaster(2026);
+      return [d.getMonth() + 1, d.getDate()]; })(), [4, 12]);
+  assert.equal(on(2026, 4, 12, 'UA'), 'easter');
+  // Per-holiday tint rides along (King's Day orange).
+  const kings = logic.seasonalInfoForDate(new Date(2026, 3, 27), 0, 'NL');
+  assert.deepEqual(kings, { theme: 'celebration', color: '#fb923c' });
+  // Lead days still apply to national days.
+  assert.equal(on(2026, 6, 27, 'US', 7), 'celebration'); // Jul 4 - 7
+  // Auto with hass country resolves through config.
+  const ms = new Date(2026, 6, 4).getTime();
+  assert.equal(logic.resolveSeasonal(
+    { seasonal_theme: 'auto', holiday_lead_days: 0 }, ms,
+    { config: { country: 'US' } }), 'celebration');
+  assert.equal(logic.resolveSeasonal(
+    { seasonal_theme: 'auto', holiday_lead_days: 0, country: 'CA' }, ms,
+    { config: { country: 'US' } }), 'summer');
+  // No country info anywhere: the original worldwide set, unchanged.
+  assert.equal(logic.resolveSeasonal(
+    { seasonal_theme: 'auto', holiday_lead_days: 0 },
+    new Date(2026, 6, 1).getTime(), null), 'canada_day');
+});
+
+check('editor language + country pickers in source', () => {
+  for (const needle of [
+    "t('sec_language_country')", 'id="language"', 'id="country"',
+    'ASSIST_EYES_LANGUAGES', 'ASSIST_EYES_COUNTRIES', 'countryName',
+    'hol_celebration', 'data-season="celebration"',
+  ]) {
+    assert.ok(source.includes(needle), 'missing: ' + needle);
+  }
+  const readme = readFileSync(join(here, '..', 'README.md'), 'utf8');
+  for (const key of ['language', 'country']) {
+    assert.ok(readme.includes('`' + key + '`'), 'README missing ' + key);
+  }
 });
 
 console.log('\n' + passed + ' checks passed');

@@ -45,11 +45,12 @@
     var sections = Array.prototype.map.call(
       editor.shadowRoot.querySelectorAll('summary'),
       function (s) { return s.textContent; });
-    ok('editor has grouped sections', sections.length === 20 &&
+    ok('editor has grouped sections', sections.length === 21 &&
        sections.indexOf('Timer eyes') >= 0 && sections.indexOf('Pop-up mode') >= 0 &&
        sections.indexOf('Tap actions') >= 0 && sections.indexOf('Holiday theme') >= 0 &&
        sections.indexOf('Event bridge') >= 0 && sections.indexOf('Mute overlay') >= 0 &&
-       sections.indexOf('Presets') >= 0);
+       sections.indexOf('Presets') >= 0 &&
+       sections.indexOf('Language & country') >= 0);
     ['timer_eyes', 'music_eyes', 'alert_eyes', 'popup_mode', 'night_dim',
      'state_colors', 'look_around', 'show_room_name'].forEach(function (id) {
       ok('editor toggle ' + id, !!editor.shadowRoot.querySelector('#' + id));
@@ -128,6 +129,20 @@
     seasonal.dispatchEvent(new Event('change', { bubbles: true }));
     ok('editor emits seasonal_theme auto', !!lastConfig &&
        lastConfig.seasonal_theme === 'auto');
+    var langSel = editor.shadowRoot.querySelector('#language');
+    var countrySel = editor.shadowRoot.querySelector('#country');
+    ok('language + country selects default auto', !!langSel && !!countrySel &&
+       langSel.value === 'auto' && countrySel.value === 'auto' &&
+       langSel.options.length === 17 && countrySel.options.length >= 25);
+    langSel.value = 'fr';
+    langSel.dispatchEvent(new Event('change', { bubbles: true }));
+    ok('editor emits language fr + redraws in French',
+       !!lastConfig && lastConfig.language === 'fr' &&
+       editor.shadowRoot.querySelector('summary').textContent.length > 0);
+    var countrySel2 = editor.shadowRoot.querySelector('#country');
+    countrySel2.value = 'CA';
+    countrySel2.dispatchEvent(new Event('change', { bubbles: true }));
+    ok('editor emits country CA', !!lastConfig && lastConfig.country === 'CA');
     var peek = editor.shadowRoot.querySelector('#weather_peek_interval');
     peek.value = '120';
     peek.dispatchEvent(new Event('input', { bubbles: true }));

@@ -7,7 +7,8 @@
  * alert eyes, night dim, tap/hold/double-tap actions, room name label,
  * mute overlay, weather eyes, auto-sleep, arrival greeting, mouth +
  * expressions, clock + now playing, event bridge, holiday themes,
- * follow-touch gaze, pet-it hearts and saveable settings presets.
+ * follow-touch gaze, pet-it hearts, saveable settings presets,
+ * 16 languages and per-country holiday calendars.
  * MIT licence — see LICENSE.
  */
 'use strict';
@@ -46,6 +47,1202 @@ const ASSIST_EYES_LABELS = {
   weather: 'Weather',
   sleep: 'Sleeping',
 };
+
+/* --- i18n strings (generated table; English is the fallback) --- */
+const ASSIST_EYES_I18N = {
+  en: {
+    action_more_info: "More info", action_navigate: "Go to dashboard page", action_none: "Do nothing",
+    action_path_hint: "Path is only used for \"Go to dashboard page\". It must start with / and stay inside Home Assistant.", alert: "Alert", alert_entity: "Alert entity (doorbell, motion, alarm…)",
+    alert_hint: "Shows the entity name. Listening/thinking/speaking still win; alert beats music and idle.", alert_toggle: "Flash red when an alert entity is on", background: "Background",
+    bg_card: "Card", bg_transparent: "Transparent", blink_speed: "Blink speed",
+    builtin_presets: "Built-in presets", clock_date: "Include the date", clock_hint: "Song title uses the Music eyes media player. Long titles scroll (unless reduced motion is on).",
+    clock_toggle: "Show the time under the eyes", colour_blue: "Blue", colour_green: "Green",
+    colour_light: "Light", colour_purple: "Purple", colour_sepia: "Sepia",
+    colour_theme: "Theme", country: "Country", country_auto: "Auto (Home Assistant country)",
+    country_hint: "Auto follows your Home Assistant country. Holiday themes follow this country's calendar.", country_hint2: "International uses widely celebrated holidays only.", days: "days",
+    delete: "Delete", demo_toggle: "Demo mode (cycles states, ignores satellite)", dim_idle: "Dim when idle",
+    double_tap: "Double tap", event: "Message", event_hint: "Fire this event from an automation with message / expression / color data. See the README example.",
+    event_lasts: "Message lasts", event_toggle: "Let automations put a message on the eyes", event_type: "Event type",
+    expressions_toggle: "Show expression brows (happy / alert / sad)", extra_sat_hint: "Most active satellite wins: speaking, then listening, then thinking.", extra_satellites: "Extra satellites (comma separated, optional)",
+    eye_colour: "Eye colour", eye_style: "Eye style", follow_toggle: "Eyes follow your finger / cursor",
+    glow: "Glow", greeting: "Welcome home", greeting_entity: "Person / device tracker",
+    greeting_hint: "Greets on the change to home — not on first load.", greeting_lasts: "Greeting lasts", greeting_name: "Welcome home, {name}!",
+    greeting_text: "Greeting text (optional)", greeting_text_hint: "Empty = \"Welcome home, <name>!\"", greeting_toggle: "Happy eyes when someone comes home",
+    hide_idle: "Hide when idle", hol_auto: "Auto — changes automatically on each holiday", hol_birthday: "Birthday",
+    hol_canada_day: "Canada Day", hol_celebration: "Celebration", hol_christmas: "Christmas",
+    hol_easter: "Easter", hol_halloween: "Halloween", hol_manual: "{name} (manual)",
+    hol_new_year: "New Year", hol_off: "Off", hol_st_patricks: "St Patrick's Day",
+    hol_summer: "Summer sun", hol_thanksgiving: "Thanksgiving", hol_valentines: "Valentine's Day",
+    hol_winter: "Winter snow", hold: "Hold (long press)", holiday_hint: "Off = normal eyes (the default). Auto = the theme changes automatically on each holiday in your country, stays on for the whole holiday, then goes back to your own colour/style/settings exactly as you set them. Or pick any single holiday yourself — a manual pick stays until you change it. Birthday is manual only.",
+    holiday_label: "Holiday theme", idle: "Idle", international: "International",
+    label_text: "Label text (optional, overrides state label)", language: "Language", language_auto: "Auto (Home Assistant language)",
+    language_hint: "Auto follows your Home Assistant language. Pick a language to force it.", large: "Large", lead_days: "Auto: start this many days before each holiday",
+    lead_hint: "0 = only on the holiday itself. 7 = a week of build-up (the default). 30 = a whole month.", listening: "Listening", load: "Load",
+    look_around: "Look around when idle", media_player: "Media player", medium: "Medium",
+    minutes_idle: "minutes idle", mouth_hint: "The speaking mouth already shows while responding; these add the rest of the face.", mouth_toggle: "Show a mouth (smile, talking, sad, flat)",
+    music: "Music", music_hint: "Only while the satellite is idle — voice always wins.", music_toggle: "Dance with equalizer bars while music plays",
+    mute_entity: "Mute entity (switch / binary sensor / input boolean)", mute_hint: "On = muted. Shows over any satellite state.", mute_label_toggle: "Show \"Muted\" label",
+    mute_toggle: "Show muted slash + badge when the mic is muted", muted: "Muted", night_brightness: "Night brightness",
+    night_end: "Night ends", night_hint: "Overnight windows work, e.g. 22:00 to 07:00.", night_start: "Night starts",
+    night_toggle: "Dim the eyes at night", no_presets: "No saved presets yet. Set the eyes up how you like them, name it above, and save.", now_playing_toggle: "Show song title + artist while playing",
+    offline: "Offline", peek_every: "Peek every", peek_lasts: "Peek lasts",
+    pet_toggle: "Pet it: tap for happy blink + hearts", popup_hint: "For wall tablets. The overlay only shows while the satellite is listening, thinking or speaking, plus this delay.", popup_stay: "Stay up after it goes idle",
+    popup_toggle: "Go full screen when the satellite wakes", preset_builtin_loaded: "Loaded built-in \"{name}\". Tweak it, then save it under your own name.", preset_cat_desc: "Green cat eyes that love a pet",
+    preset_cat_name: "Cat", preset_christmas_desc: "Holiday themes on Auto, warm red glow", preset_deleted: "Deleted \"{name}\".",
+    preset_exists: "\"{name}\" already exists — Save will replace it.", preset_full: "Preset list is full ({max}). Delete one, or save over an existing name.", preset_hal_desc: "Red eyes that take over the screen",
+    preset_jarvis_desc: "Robot rings, cyan glow, follows your finger", preset_loaded: "Loaded \"{name}\".", preset_minimal_desc: "Small, quiet, no label",
+    preset_minimal_name: "Minimal", preset_name_first: "Give the preset a name first.", preset_name_placeholder: "e.g. Kitchen night",
+    preset_party_desc: "State colours, music dance, birthday theme", preset_party_name: "Party", preset_replaced: "Replaced \"{name}\".",
+    preset_saved: "Saved \"{name}\".", preset_sleepy_desc: "Sleepy eyes, night dim, dozes off, clock", preset_sleepy_name: "Sleepy Night",
+    preset_wall_desc: "Big pop-up eyes with clock, room and every extra", preset_wall_name: "Wall Tablet", presets_hint: "Presets are saved inside this card's settings, so they travel with your dashboard. Saving with a name you already used replaces that preset. Up to {max} presets.",
+    presets_load_hint: "One tap loads a built-in. Loading any preset changes the look and behaviour only — your satellite and entity picks, your saved presets and demo mode stay as they are. Tweak a built-in, then save it under your own name.", presets_save_label: "Save the current settings as a preset", processing: "Thinking",
+    responding: "Speaking", satellite: "Voice satellite", satellite_hint: "Leave empty to auto-find the first assist_satellite.",
+    save: "Save", sec_alert: "Alert eyes", sec_clock: "Clock & song title",
+    sec_event: "Event bridge", sec_greeting: "Arrival greeting", sec_holiday: "Holiday theme",
+    sec_label: "Label & demo", sec_language_country: "Language & country", sec_look: "Look",
+    sec_mouth: "Mouth & expressions", sec_music: "Music eyes", sec_mute: "Mute overlay",
+    sec_night: "Night dim", sec_popup: "Pop-up mode", sec_presets: "Presets",
+    sec_satellite: "Voice satellite", sec_sleep: "Auto-sleep", sec_state_colors: "Colour per state",
+    sec_tap: "Tap actions", sec_timer: "Timer eyes", sec_touch: "Touch",
+    sec_weather: "Weather eyes", seconds: "seconds", show_label: "Show label",
+    show_room: "Show room name (active satellite)", size: "Size", sleep: "Sleeping",
+    sleep_after: "Sleep after", sleep_hint: "Droopy lids, slow breathing, Z. Wakes on satellite activity, alert, event or tap. Never in demo mode.", sleep_toggle: "Doze off after long idle",
+    small: "Small", state_colors_hint: "Off = the one eye colour above (grey when offline).", state_colors_toggle: "Use a different colour for each state",
+    style_cat: "Cat", style_robot: "Robot ring", style_round: "Round",
+    style_sleepy: "Sleepy", tap: "Tap", timer_entity: "Timer entity",
+    timer_hint: "Leave empty to auto-find: an active timer, or a voice satellite Timer list entity (Home Assistant 2026.12).", timer_toggle: "Show countdown ring + time left for timers", touch_hint: "Petting happens in addition to the tap action below — your tap / hold / double-tap actions still run.",
+    weather: "Weather", weather_cloud: "Cloudy", weather_entity: "Weather entity",
+    weather_fog: "Foggy", weather_hint: "Sun / moon / cloud / rain / snow / storm / fog / wind faces. Voice, alert and music always win.", weather_moon: "Clear night",
+    weather_rain: "Rainy", weather_snow: "Snowy", weather_storm: "Stormy",
+    weather_sun: "Sunny", weather_toggle: "Peek at the weather while idle", weather_wind: "Windy",
+    your_presets: "Your presets",
+  },
+  fr: {
+    action_more_info: "Plus d'infos", action_navigate: "Aller à une page du tableau de bord", action_none: "Ne rien faire",
+    action_path_hint: "Le chemin ne sert que pour « Aller à une page du tableau de bord ». Il doit commencer par / et rester dans Home Assistant.", alert: "Alerte", alert_entity: "Entité d'alerte (sonnette, mouvement, alarme…)",
+    alert_hint: "Affiche le nom de l'entité. Écoute/réflexion/parole priment toujours ; l'alerte prime sur la musique et le repos.", alert_toggle: "Clignoter en rouge quand une entité d'alerte est active", background: "Arrière-plan",
+    bg_card: "Carte", bg_transparent: "Transparent", blink_speed: "Vitesse de clignement",
+    builtin_presets: "Préréglages intégrés", clock_date: "Inclure la date", clock_hint: "Le titre de la chanson utilise le lecteur multimédia des yeux musique. Les titres longs défilent (sauf si les animations réduites sont activées).",
+    clock_toggle: "Afficher l'heure sous les yeux", colour_blue: "Bleu", colour_green: "Vert",
+    colour_light: "Clair", colour_purple: "Violet", colour_sepia: "Sépia",
+    colour_theme: "Thème", country: "Pays", country_auto: "Auto (pays Home Assistant)",
+    country_hint: "Auto suit votre pays Home Assistant. Les thèmes de fêtes suivent le calendrier de ce pays.", country_hint2: "International n'utilise que les fêtes largement célébrées.", days: "jours",
+    delete: "Supprimer", demo_toggle: "Mode démo (fait défiler les états, ignore le satellite)", dim_idle: "Assombrir au repos",
+    double_tap: "Double appui", event: "Message", event_hint: "Déclenchez cet événement depuis une automatisation avec les données message / expression / color. Voir l'exemple du README.",
+    event_lasts: "Durée du message", event_toggle: "Permettre aux automatisations d'afficher un message sur les yeux", event_type: "Type d'événement",
+    expressions_toggle: "Afficher les sourcils d'expression (heureux / alerte / triste)", extra_sat_hint: "Le satellite le plus actif l'emporte : parole, puis écoute, puis réflexion.", extra_satellites: "Satellites supplémentaires (séparés par des virgules, facultatif)",
+    eye_colour: "Couleur des yeux", eye_style: "Style des yeux", follow_toggle: "Les yeux suivent votre doigt / curseur",
+    glow: "Halo", greeting: "Bon retour à la maison", greeting_entity: "Personne / suivi d'appareil",
+    greeting_hint: "Salue au passage à « à la maison » — pas au premier chargement.", greeting_lasts: "Durée du salut", greeting_name: "Bon retour à la maison, {name} !",
+    greeting_text: "Texte du salut (facultatif)", greeting_text_hint: "Vide = « Bon retour à la maison, <name> ! »", greeting_toggle: "Yeux heureux quand quelqu'un rentre à la maison",
+    hide_idle: "Masquer au repos", hol_auto: "Auto — change automatiquement à chaque fête", hol_birthday: "Anniversaire",
+    hol_canada_day: "Fête du Canada", hol_celebration: "Célébration", hol_christmas: "Noël",
+    hol_easter: "Pâques", hol_halloween: "Halloween", hol_manual: "{name} (manuel)",
+    hol_new_year: "Nouvel An", hol_off: "Désactivé", hol_st_patricks: "Saint-Patrick",
+    hol_summer: "Soleil d'été", hol_thanksgiving: "Action de grâce", hol_valentines: "Saint-Valentin",
+    hol_winter: "Neige d'hiver", hold: "Appui long", holiday_hint: "Désactivé = yeux normaux (par défaut). Auto = le thème change automatiquement à chaque fête de votre pays, reste pendant toute la fête, puis revient exactement à votre couleur/style/réglages. Ou choisissez vous-même une fête — un choix manuel reste jusqu'à ce que vous le changiez. L'anniversaire est manuel uniquement.",
+    holiday_label: "Thème de fête", idle: "Au repos", international: "International",
+    label_text: "Texte de l'étiquette (facultatif, remplace l'étiquette d'état)", language: "Langue", language_auto: "Auto (langue Home Assistant)",
+    language_hint: "Auto suit votre langue Home Assistant. Choisissez une langue pour la forcer.", large: "Grand", lead_days: "Auto : commencer ce nombre de jours avant chaque fête",
+    lead_hint: "0 = le jour de la fête seulement. 7 = une semaine de préparation (par défaut). 30 = un mois entier.", listening: "Écoute", load: "Charger",
+    look_around: "Regarder autour au repos", media_player: "Lecteur multimédia", medium: "Moyen",
+    minutes_idle: "minutes au repos", mouth_hint: "La bouche qui parle s'affiche déjà pendant la réponse ; ceci ajoute le reste du visage.", mouth_toggle: "Afficher une bouche (sourire, parole, triste, neutre)",
+    music: "Musique", music_hint: "Seulement quand le satellite est au repos — la voix prime toujours.", music_toggle: "Danser avec des barres d'égaliseur pendant la musique",
+    mute_entity: "Entité muet (interrupteur / capteur binaire / booléen)", mute_hint: "Activé = muet. S'affiche par-dessus tout état du satellite.", mute_label_toggle: "Afficher l'étiquette « Muet »",
+    mute_toggle: "Afficher la barre muet + badge quand le micro est coupé", muted: "Muet", night_brightness: "Luminosité de nuit",
+    night_end: "Fin de la nuit", night_hint: "Les plages de nuit fonctionnent, p. ex. 22:00 à 07:00.", night_start: "Début de la nuit",
+    night_toggle: "Assombrir les yeux la nuit", no_presets: "Aucun préréglage enregistré. Réglez les yeux à votre goût, nommez-le ci-dessus et enregistrez.", now_playing_toggle: "Afficher le titre + l'artiste pendant la lecture",
+    offline: "Hors ligne", peek_every: "Coup d'œil toutes les", peek_lasts: "Durée du coup d'œil",
+    pet_toggle: "Caressez-le : appui pour clignement heureux + cœurs", popup_hint: "Pour les tablettes murales. La superposition ne s'affiche que pendant que le satellite écoute, réfléchit ou parle, plus ce délai.", popup_stay: "Rester affiché après le retour au repos",
+    popup_toggle: "Passer en plein écran quand le satellite se réveille", preset_builtin_loaded: "Préréglage intégré « {name} » chargé. Ajustez-le, puis enregistrez-le sous votre nom.", preset_cat_desc: "Yeux de chat verts qui adorent les caresses",
+    preset_cat_name: "Chat", preset_christmas_desc: "Thèmes de fêtes en Auto, halo rouge chaud", preset_deleted: "« {name} » supprimé.",
+    preset_exists: "« {name} » existe déjà — Enregistrer le remplacera.", preset_full: "Liste de préréglages pleine ({max}). Supprimez-en un, ou enregistrez par-dessus un nom existant.", preset_hal_desc: "Yeux rouges qui prennent tout l'écran",
+    preset_jarvis_desc: "Anneaux robot, halo cyan, suit votre doigt", preset_loaded: "« {name} » chargé.", preset_minimal_desc: "Petit, discret, sans étiquette",
+    preset_minimal_name: "Minimal", preset_name_first: "Donnez d'abord un nom au préréglage.", preset_name_placeholder: "p. ex. Cuisine la nuit",
+    preset_party_desc: "Couleurs par état, danse musique, thème anniversaire", preset_party_name: "Fête", preset_replaced: "« {name} » remplacé.",
+    preset_saved: "« {name} » enregistré.", preset_sleepy_desc: "Yeux endormis, assombrissement nocturne, s'endort, horloge", preset_sleepy_name: "Nuit endormie",
+    preset_wall_desc: "Grands yeux en plein écran avec horloge, pièce et tous les extras", preset_wall_name: "Tablette murale", presets_hint: "Les préréglages sont enregistrés dans les réglages de cette carte et voyagent donc avec votre tableau de bord. Enregistrer avec un nom déjà utilisé remplace ce préréglage. Jusqu'à {max} préréglages.",
+    presets_load_hint: "Un appui charge un préréglage intégré. Charger un préréglage ne change que l'apparence et le comportement — vos choix de satellite et d'entités, vos préréglages enregistrés et le mode démo restent tels quels. Ajustez un préréglage intégré, puis enregistrez-le sous votre nom.", presets_save_label: "Enregistrer les réglages actuels comme préréglage", processing: "Réflexion",
+    responding: "Parole", satellite: "Satellite vocal", satellite_hint: "Laisser vide pour trouver automatiquement le premier assist_satellite.",
+    save: "Enregistrer", sec_alert: "Yeux d'alerte", sec_clock: "Horloge et titre de chanson",
+    sec_event: "Pont d'événements", sec_greeting: "Salut d'arrivée", sec_holiday: "Thème de fête",
+    sec_label: "Étiquette et démo", sec_language_country: "Langue et pays", sec_look: "Apparence",
+    sec_mouth: "Bouche et expressions", sec_music: "Yeux musique", sec_mute: "Superposition muet",
+    sec_night: "Assombrissement nocturne", sec_popup: "Mode plein écran", sec_presets: "Préréglages",
+    sec_satellite: "Satellite vocal", sec_sleep: "Sommeil auto", sec_state_colors: "Couleur par état",
+    sec_tap: "Actions d'appui", sec_timer: "Yeux minuteur", sec_touch: "Tactile",
+    sec_weather: "Yeux météo", seconds: "secondes", show_label: "Afficher l'étiquette",
+    show_room: "Afficher le nom de la pièce (satellite actif)", size: "Taille", sleep: "Sommeil",
+    sleep_after: "Dormir après", sleep_hint: "Paupières tombantes, respiration lente, Z. Se réveille à l'activité du satellite, une alerte, un événement ou un appui. Jamais en mode démo.", sleep_toggle: "S'endormir après un long repos",
+    small: "Petit", state_colors_hint: "Désactivé = la seule couleur des yeux ci-dessus (gris hors ligne).", state_colors_toggle: "Utiliser une couleur différente pour chaque état",
+    style_cat: "Chat", style_robot: "Anneau robot", style_round: "Rond",
+    style_sleepy: "Endormi", tap: "Appui", timer_entity: "Entité minuteur",
+    timer_hint: "Laisser vide pour trouver automatiquement : un minuteur actif, ou une entité Timer list d'un satellite vocal (Home Assistant 2026.12).", timer_toggle: "Afficher l'anneau de compte à rebours + le temps restant des minuteurs", touch_hint: "Les caresses s'ajoutent à l'action d'appui ci-dessous — vos actions appui / appui long / double appui fonctionnent toujours.",
+    weather: "Météo", weather_cloud: "Nuageux", weather_entity: "Entité météo",
+    weather_fog: "Brouillard", weather_hint: "Visages soleil / lune / nuage / pluie / neige / orage / brouillard / vent. Voix, alerte et musique priment toujours.", weather_moon: "Nuit dégagée",
+    weather_rain: "Pluie", weather_snow: "Neige", weather_storm: "Orage",
+    weather_sun: "Ensoleillé", weather_toggle: "Coup d'œil à la météo au repos", weather_wind: "Venteux",
+    your_presets: "Vos préréglages",
+  },
+  de: {
+    action_more_info: "Mehr Infos", action_navigate: "Zur Dashboard-Seite gehen", action_none: "Nichts tun",
+    action_path_hint: "Der Pfad wird nur für „Zur Dashboard-Seite gehen“ verwendet. Er muss mit / beginnen und in Home Assistant bleiben.", alert: "Alarm", alert_entity: "Alarm-Entität (Türklingel, Bewegung, Alarm…)",
+    alert_hint: "Zeigt den Entitätsnamen. Zuhören/Nachdenken/Sprechen gewinnen immer; Alarm schlägt Musik und Leerlauf.", alert_toggle: "Rot blinken, wenn eine Alarm-Entität an ist", background: "Hintergrund",
+    bg_card: "Karte", bg_transparent: "Transparent", blink_speed: "Blinkgeschwindigkeit",
+    builtin_presets: "Eingebaute Presets", clock_date: "Datum anzeigen", clock_hint: "Der Songtitel nutzt den Mediaplayer der Musik-Augen. Lange Titel scrollen (außer bei reduzierter Bewegung).",
+    clock_toggle: "Uhrzeit unter den Augen anzeigen", colour_blue: "Blau", colour_green: "Grün",
+    colour_light: "Hell", colour_purple: "Lila", colour_sepia: "Sepia",
+    colour_theme: "Design", country: "Land", country_auto: "Auto (Home Assistant-Land)",
+    country_hint: "Auto folgt deinem Home Assistant-Land. Feiertagsdesigns folgen dem Kalender dieses Landes.", country_hint2: "International nutzt nur weit verbreitete Feiertage.", days: "Tage",
+    delete: "Löschen", demo_toggle: "Demo-Modus (wechselt Zustände, ignoriert Satellit)", dim_idle: "Im Leerlauf dimmen",
+    double_tap: "Doppeltippen", event: "Nachricht", event_hint: "Löse dieses Ereignis aus einer Automation mit message / expression / color-Daten aus. Siehe README-Beispiel.",
+    event_lasts: "Nachricht bleibt", event_toggle: "Automationen eine Nachricht auf den Augen anzeigen lassen", event_type: "Ereignistyp",
+    expressions_toggle: "Ausdrucksbrauen zeigen (fröhlich / alarmiert / traurig)", extra_sat_hint: "Aktivster Satellit gewinnt: Sprechen, dann Zuhören, dann Nachdenken.", extra_satellites: "Weitere Satelliten (kommagetrennt, optional)",
+    eye_colour: "Augenfarbe", eye_style: "Augenstil", follow_toggle: "Augen folgen Finger / Cursor",
+    glow: "Leuchten", greeting: "Willkommen zu Hause", greeting_entity: "Person / Geräte-Tracker",
+    greeting_hint: "Begrüßt beim Wechsel zu „Zuhause“ — nicht beim ersten Laden.", greeting_lasts: "Begrüßung bleibt", greeting_name: "Willkommen zu Hause, {name}!",
+    greeting_text: "Begrüßungstext (optional)", greeting_text_hint: "Leer = „Willkommen zu Hause, <name>!“", greeting_toggle: "Fröhliche Augen, wenn jemand nach Hause kommt",
+    hide_idle: "Im Leerlauf ausblenden", hol_auto: "Auto — wechselt automatisch an jedem Feiertag", hol_birthday: "Geburtstag",
+    hol_canada_day: "Canada Day", hol_celebration: "Feier", hol_christmas: "Weihnachten",
+    hol_easter: "Ostern", hol_halloween: "Halloween", hol_manual: "{name} (manuell)",
+    hol_new_year: "Neujahr", hol_off: "Aus", hol_st_patricks: "St. Patrick's Day",
+    hol_summer: "Sommersonne", hol_thanksgiving: "Erntedankfest", hol_valentines: "Valentinstag",
+    hol_winter: "Winterschnee", hold: "Halten (langes Drücken)", holiday_hint: "Aus = normale Augen (Standard). Auto = das Design wechselt automatisch an jedem Feiertag in deinem Land, bleibt den ganzen Feiertag und kehrt dann genau zu deiner Farbe/deinem Stil/deinen Einstellungen zurück. Oder wähle selbst einen Feiertag — eine manuelle Wahl bleibt, bis du sie änderst. Geburtstag ist nur manuell.",
+    holiday_label: "Feiertagsdesign", idle: "Leerlauf", international: "International",
+    label_text: "Beschriftungstext (optional, ersetzt Zustandsbeschriftung)", language: "Sprache", language_auto: "Auto (Home Assistant-Sprache)",
+    language_hint: "Auto folgt deiner Home Assistant-Sprache. Wähle eine Sprache, um sie zu erzwingen.", large: "Groß", lead_days: "Auto: so viele Tage vor jedem Feiertag starten",
+    lead_hint: "0 = nur am Feiertag selbst. 7 = eine Woche Vorlauf (Standard). 30 = ein ganzer Monat.", listening: "Zuhören", load: "Laden",
+    look_around: "Im Leerlauf umherschauen", media_player: "Mediaplayer", medium: "Mittel",
+    minutes_idle: "Minuten Leerlauf", mouth_hint: "Der sprechende Mund zeigt sich schon beim Antworten; dies fügt den Rest des Gesichts hinzu.", mouth_toggle: "Mund zeigen (Lächeln, Sprechen, traurig, flach)",
+    music: "Musik", music_hint: "Nur wenn der Satellit im Leerlauf ist — Stimme gewinnt immer.", music_toggle: "Mit Equalizer-Balken tanzen, während Musik läuft",
+    mute_entity: "Stumm-Entität (Schalter / Binärsensor / Eingabe-Boolean)", mute_hint: "An = stumm. Zeigt sich über jedem Satellitenzustand.", mute_label_toggle: "Beschriftung „Stumm“ zeigen",
+    mute_toggle: "Stumm-Strich + Abzeichen zeigen, wenn das Mikro stumm ist", muted: "Stumm", night_brightness: "Nachthelligkeit",
+    night_end: "Nacht endet", night_hint: "Zeiträume über Nacht funktionieren, z. B. 22:00 bis 07:00.", night_start: "Nacht beginnt",
+    night_toggle: "Augen nachts dimmen", no_presets: "Noch keine gespeicherten Presets. Richte die Augen ein, benenne es oben und speichere.", now_playing_toggle: "Songtitel + Künstler beim Abspielen zeigen",
+    offline: "Offline", peek_every: "Nachschauen alle", peek_lasts: "Nachschauen dauert",
+    pet_toggle: "Streicheln: Tippen für fröhliches Blinzeln + Herzen", popup_hint: "Für Wand-Tablets. Die Einblendung zeigt sich nur, während der Satellit zuhört, nachdenkt oder spricht, plus diese Verzögerung.", popup_stay: "Nach Leerlauf noch bleiben",
+    popup_toggle: "Vollbild, wenn der Satellit aufwacht", preset_builtin_loaded: "Eingebautes „{name}“ geladen. Anpassen, dann unter eigenem Namen speichern.", preset_cat_desc: "Grüne Katzenaugen, die Streicheln lieben",
+    preset_cat_name: "Katze", preset_christmas_desc: "Feiertagsdesigns auf Auto, warmes rotes Leuchten", preset_deleted: "„{name}“ gelöscht.",
+    preset_exists: "„{name}“ gibt es schon — Speichern ersetzt es.", preset_full: "Preset-Liste voll ({max}). Lösche eines oder speichere über einen vorhandenen Namen.", preset_hal_desc: "Rote Augen, die den Bildschirm übernehmen",
+    preset_jarvis_desc: "Roboterringe, Cyan-Leuchten, folgt deinem Finger", preset_loaded: "„{name}“ geladen.", preset_minimal_desc: "Klein, ruhig, keine Beschriftung",
+    preset_minimal_name: "Minimal", preset_name_first: "Gib dem Preset zuerst einen Namen.", preset_name_placeholder: "z. B. Küche Nacht",
+    preset_party_desc: "Zustandsfarben, Musik-Tanz, Geburtstagsdesign", preset_party_name: "Party", preset_replaced: "„{name}“ ersetzt.",
+    preset_saved: "„{name}“ gespeichert.", preset_sleepy_desc: "Schläfrige Augen, Nachtdimmung, nickt ein, Uhr", preset_sleepy_name: "Schläfrige Nacht",
+    preset_wall_desc: "Große Pop-up-Augen mit Uhr, Raum und allen Extras", preset_wall_name: "Wand-Tablet", presets_hint: "Presets werden in den Einstellungen dieser Karte gespeichert und reisen mit deinem Dashboard. Speichern mit bereits genutztem Namen ersetzt dieses Preset. Bis zu {max} Presets.",
+    presets_load_hint: "Ein Tippen lädt ein eingebautes Preset. Laden ändert nur Aussehen und Verhalten — deine Satelliten- und Entitätsauswahl, gespeicherte Presets und Demo-Modus bleiben. Passe ein eingebautes an und speichere es unter eigenem Namen.", presets_save_label: "Aktuelle Einstellungen als Preset speichern", processing: "Nachdenken",
+    responding: "Sprechen", satellite: "Sprachsatellit", satellite_hint: "Leer lassen, um automatisch den ersten assist_satellite zu finden.",
+    save: "Speichern", sec_alert: "Alarm-Augen", sec_clock: "Uhr & Songtitel",
+    sec_event: "Ereignisbrücke", sec_greeting: "Ankunftsbegrüßung", sec_holiday: "Feiertagsdesign",
+    sec_label: "Beschriftung & Demo", sec_language_country: "Sprache & Land", sec_look: "Aussehen",
+    sec_mouth: "Mund & Ausdrücke", sec_music: "Musik-Augen", sec_mute: "Stumm-Einblendung",
+    sec_night: "Nachtdimmung", sec_popup: "Pop-up-Modus", sec_presets: "Presets",
+    sec_satellite: "Sprachsatellit", sec_sleep: "Auto-Schlaf", sec_state_colors: "Farbe je Zustand",
+    sec_tap: "Tipp-Aktionen", sec_timer: "Timer-Augen", sec_touch: "Berührung",
+    sec_weather: "Wetter-Augen", seconds: "Sekunden", show_label: "Beschriftung zeigen",
+    show_room: "Raumname zeigen (aktiver Satellit)", size: "Größe", sleep: "Schlafen",
+    sleep_after: "Schlafen nach", sleep_hint: "Hängende Lider, langsames Atmen, Z. Wacht bei Satellitenaktivität, Alarm, Ereignis oder Tippen. Nie im Demo-Modus.", sleep_toggle: "Nach langem Leerlauf einnicken",
+    small: "Klein", state_colors_hint: "Aus = die eine Augenfarbe oben (grau offline).", state_colors_toggle: "Für jeden Zustand eine andere Farbe nutzen",
+    style_cat: "Katze", style_robot: "Roboterring", style_round: "Rund",
+    style_sleepy: "Schläfrig", tap: "Tippen", timer_entity: "Timer-Entität",
+    timer_hint: "Leer lassen für Auto-Suche: ein aktiver Timer oder eine Timer list-Entität eines Sprachsatelliten (Home Assistant 2026.12).", timer_toggle: "Countdown-Ring + Restzeit für Timer zeigen", touch_hint: "Streicheln kommt zur Tipp-Aktion unten dazu — deine Aktionen Tippen / Halten / Doppeltippen laufen weiter.",
+    weather: "Wetter", weather_cloud: "Bewölkt", weather_entity: "Wetter-Entität",
+    weather_fog: "Neblig", weather_hint: "Gesichter für Sonne / Mond / Wolken / Regen / Schnee / Sturm / Nebel / Wind. Stimme, Alarm und Musik gewinnen immer.", weather_moon: "Klare Nacht",
+    weather_rain: "Regnerisch", weather_snow: "Schnee", weather_storm: "Stürmisch",
+    weather_sun: "Sonnig", weather_toggle: "Im Leerlauf aufs Wetter schauen", weather_wind: "Windig",
+    your_presets: "Deine Presets",
+  },
+  es: {
+    action_more_info: "Más información", action_navigate: "Ir a una página del panel", action_none: "No hacer nada",
+    action_path_hint: "La ruta solo se usa para «Ir a una página del panel». Debe empezar por / y quedarse en Home Assistant.", alert: "Alerta", alert_entity: "Entidad de alerta (timbre, movimiento, alarma…)",
+    alert_hint: "Muestra el nombre de la entidad. Escuchar/pensar/hablar siempre ganan; la alerta gana a la música y al reposo.", alert_toggle: "Parpadear en rojo cuando una entidad de alerta está activada", background: "Fondo",
+    bg_card: "Tarjeta", bg_transparent: "Transparente", blink_speed: "Velocidad de parpadeo",
+    builtin_presets: "Ajustes integrados", clock_date: "Incluir la fecha", clock_hint: "El título de la canción usa el reproductor de los ojos de música. Los títulos largos se desplazan (salvo con movimiento reducido).",
+    clock_toggle: "Mostrar la hora bajo los ojos", colour_blue: "Azul", colour_green: "Verde",
+    colour_light: "Claro", colour_purple: "Morado", colour_sepia: "Sepia",
+    colour_theme: "Tema", country: "País", country_auto: "Auto (país de Home Assistant)",
+    country_hint: "Auto sigue tu país de Home Assistant. Los temas festivos siguen el calendario de ese país.", country_hint2: "Internacional solo usa festividades muy celebradas.", days: "días",
+    delete: "Eliminar", demo_toggle: "Modo demo (alterna estados, ignora el satélite)", dim_idle: "Atenuar en reposo",
+    double_tap: "Doble toque", event: "Mensaje", event_hint: "Activa este evento desde una automatización con datos message / expression / color. Consulta el ejemplo del README.",
+    event_lasts: "Duración del mensaje", event_toggle: "Permitir que las automatizaciones pongan un mensaje en los ojos", event_type: "Tipo de evento",
+    expressions_toggle: "Mostrar cejas de expresión (feliz / alerta / triste)", extra_sat_hint: "Gana el satélite más activo: hablar, luego escuchar, luego pensar.", extra_satellites: "Satélites extra (separados por comas, opcional)",
+    eye_colour: "Color de ojos", eye_style: "Estilo de ojos", follow_toggle: "Los ojos siguen tu dedo / cursor",
+    glow: "Brillo", greeting: "Bienvenido a casa", greeting_entity: "Persona / rastreador de dispositivo",
+    greeting_hint: "Saluda al cambiar a «en casa», no en la primera carga.", greeting_lasts: "Duración del saludo", greeting_name: "¡Bienvenido a casa, {name}!",
+    greeting_text: "Texto del saludo (opcional)", greeting_text_hint: "Vacío = «¡Bienvenido a casa, <name>!»", greeting_toggle: "Ojos felices cuando alguien llega a casa",
+    hide_idle: "Ocultar en reposo", hol_auto: "Auto — cambia automáticamente en cada festividad", hol_birthday: "Cumpleaños",
+    hol_canada_day: "Día de Canadá", hol_celebration: "Celebración", hol_christmas: "Navidad",
+    hol_easter: "Semana Santa", hol_halloween: "Halloween", hol_manual: "{name} (manual)",
+    hol_new_year: "Año Nuevo", hol_off: "Desactivado", hol_st_patricks: "Día de San Patricio",
+    hol_summer: "Sol de verano", hol_thanksgiving: "Día de Acción de Gracias", hol_valentines: "San Valentín",
+    hol_winter: "Nieve de invierno", hold: "Mantener (pulsación larga)", holiday_hint: "Desactivado = ojos normales (predeterminado). Auto = el tema cambia automáticamente en cada festividad de tu país, se queda toda la festividad y luego vuelve exactamente a tu color/estilo/ajustes. O elige tú una festividad: la elección manual se queda hasta que la cambies. El cumpleaños es solo manual.",
+    holiday_label: "Tema festivo", idle: "En reposo", international: "Internacional",
+    label_text: "Texto de etiqueta (opcional, sustituye la etiqueta de estado)", language: "Idioma", language_auto: "Auto (idioma de Home Assistant)",
+    language_hint: "Auto sigue tu idioma de Home Assistant. Elige un idioma para forzarlo.", large: "Grande", lead_days: "Auto: empezar estos días antes de cada festividad",
+    lead_hint: "0 = solo el día de la festividad. 7 = una semana antes (predeterminado). 30 = un mes entero.", listening: "Escuchando", load: "Cargar",
+    look_around: "Mirar alrededor en reposo", media_player: "Reproductor multimedia", medium: "Mediano",
+    minutes_idle: "minutos en reposo", mouth_hint: "La boca que habla ya se muestra al responder; esto añade el resto de la cara.", mouth_toggle: "Mostrar una boca (sonrisa, hablar, triste, neutra)",
+    music: "Música", music_hint: "Solo mientras el satélite está en reposo: la voz siempre gana.", music_toggle: "Bailar con barras de ecualizador mientras suena música",
+    mute_entity: "Entidad de silencio (interruptor / sensor binario / booleano)", mute_hint: "Activado = silenciado. Se muestra sobre cualquier estado del satélite.", mute_label_toggle: "Mostrar etiqueta «Silenciado»",
+    mute_toggle: "Mostrar raya de silencio + insignia cuando el micrófono está silenciado", muted: "Silenciado", night_brightness: "Brillo nocturno",
+    night_end: "Fin de la noche", night_hint: "Los horarios nocturnos funcionan, p. ej. 22:00 a 07:00.", night_start: "Inicio de la noche",
+    night_toggle: "Atenuar los ojos de noche", no_presets: "Aún no hay ajustes guardados. Ajusta los ojos a tu gusto, ponle nombre arriba y guarda.", now_playing_toggle: "Mostrar título + artista al reproducir",
+    offline: "Sin conexión", peek_every: "Mirar cada", peek_lasts: "Duración de la mirada",
+    pet_toggle: "Acarícialo: toque para parpadeo feliz + corazones", popup_hint: "Para tabletas de pared. La superposición solo se muestra mientras el satélite escucha, piensa o habla, más este retraso.", popup_stay: "Seguir visible tras pasar a reposo",
+    popup_toggle: "Pantalla completa cuando el satélite despierta", preset_builtin_loaded: "Ajuste integrado «{name}» cargado. Ajústalo y guárdalo con tu nombre.", preset_cat_desc: "Ojos de gato verdes que adoran las caricias",
+    preset_cat_name: "Gato", preset_christmas_desc: "Temas festivos en Auto, brillo rojo cálido", preset_deleted: "«{name}» eliminado.",
+    preset_exists: "«{name}» ya existe: Guardar lo reemplazará.", preset_full: "Lista de ajustes llena ({max}). Elimina uno o guarda sobre un nombre existente.", preset_hal_desc: "Ojos rojos que se apoderan de la pantalla",
+    preset_jarvis_desc: "Anillos de robot, brillo cian, sigue tu dedo", preset_loaded: "«{name}» cargado.", preset_minimal_desc: "Pequeño, discreto, sin etiqueta",
+    preset_minimal_name: "Mínimo", preset_name_first: "Pon primero un nombre al ajuste.", preset_name_placeholder: "p. ej. Cocina de noche",
+    preset_party_desc: "Colores por estado, baile con música, tema cumpleaños", preset_party_name: "Fiesta", preset_replaced: "«{name}» reemplazado.",
+    preset_saved: "«{name}» guardado.", preset_sleepy_desc: "Ojos dormidos, atenuación nocturna, se duerme, reloj", preset_sleepy_name: "Noche dormida",
+    preset_wall_desc: "Ojos grandes emergentes con reloj, habitación y todos los extras", preset_wall_name: "Tableta de pared", presets_hint: "Los ajustes se guardan en la configuración de esta tarjeta y viajan con tu panel. Guardar con un nombre ya usado reemplaza ese ajuste. Hasta {max} ajustes.",
+    presets_load_hint: "Un toque carga un ajuste integrado. Cargar solo cambia el aspecto y el comportamiento: tu satélite y entidades, ajustes guardados y modo demo quedan igual. Ajusta un integrado y guárdalo con tu nombre.", presets_save_label: "Guardar los ajustes actuales como ajuste preestablecido", processing: "Pensando",
+    responding: "Hablando", satellite: "Satélite de voz", satellite_hint: "Déjalo vacío para buscar automáticamente el primer assist_satellite.",
+    save: "Guardar", sec_alert: "Ojos de alerta", sec_clock: "Reloj y título de canción",
+    sec_event: "Puente de eventos", sec_greeting: "Saludo de llegada", sec_holiday: "Tema festivo",
+    sec_label: "Etiqueta y demo", sec_language_country: "Idioma y país", sec_look: "Aspecto",
+    sec_mouth: "Boca y expresiones", sec_music: "Ojos de música", sec_mute: "Superposición de silencio",
+    sec_night: "Atenuación nocturna", sec_popup: "Modo emergente", sec_presets: "Ajustes preestablecidos",
+    sec_satellite: "Satélite de voz", sec_sleep: "Sueño automático", sec_state_colors: "Color por estado",
+    sec_tap: "Acciones de toque", sec_timer: "Ojos temporizador", sec_touch: "Táctil",
+    sec_weather: "Ojos del tiempo", seconds: "segundos", show_label: "Mostrar etiqueta",
+    show_room: "Mostrar nombre de la habitación (satélite activo)", size: "Tamaño", sleep: "Durmiendo",
+    sleep_after: "Dormir tras", sleep_hint: "Párpados caídos, respiración lenta, Z. Despierta con actividad del satélite, alerta, evento o toque. Nunca en modo demo.", sleep_toggle: "Dormirse tras un reposo largo",
+    small: "Pequeño", state_colors_hint: "Desactivado = el único color de ojos de arriba (gris sin conexión).", state_colors_toggle: "Usar un color distinto para cada estado",
+    style_cat: "Gato", style_robot: "Anillo robot", style_round: "Redondo",
+    style_sleepy: "Dormido", tap: "Toque", timer_entity: "Entidad temporizador",
+    timer_hint: "Déjalo vacío para buscar automáticamente: un temporizador activo o una entidad Timer list de un satélite de voz (Home Assistant 2026.12).", timer_toggle: "Mostrar anillo de cuenta atrás + tiempo restante de temporizadores", touch_hint: "Acariciar se suma a la acción de toque de abajo: tus acciones toque / mantener / doble toque siguen funcionando.",
+    weather: "Tiempo", weather_cloud: "Nublado", weather_entity: "Entidad del tiempo",
+    weather_fog: "Niebla", weather_hint: "Caras de sol / luna / nube / lluvia / nieve / tormenta / niebla / viento. Voz, alerta y música siempre ganan.", weather_moon: "Noche despejada",
+    weather_rain: "Lluvia", weather_snow: "Nieve", weather_storm: "Tormenta",
+    weather_sun: "Soleado", weather_toggle: "Mirar el tiempo en reposo", weather_wind: "Viento",
+    your_presets: "Tus ajustes",
+  },
+  pt: {
+    action_more_info: "Mais informações", action_navigate: "Ir para uma página do painel", action_none: "Não fazer nada",
+    action_path_hint: "O caminho só é usado para «Ir para uma página do painel». Deve começar por / e ficar no Home Assistant.", alert: "Alerta", alert_entity: "Entidade de alerta (campainha, movimento, alarme…)",
+    alert_hint: "Mostra o nome da entidade. Ouvir/pensar/falar ganham sempre; o alerta ganha à música e ao repouso.", alert_toggle: "Piscar a vermelho quando uma entidade de alerta está ligada", background: "Fundo",
+    bg_card: "Cartão", bg_transparent: "Transparente", blink_speed: "Velocidade de piscar",
+    builtin_presets: "Predefinições incluídas", clock_date: "Incluir a data", clock_hint: "O título da música usa o leitor multimédia dos olhos de música. Títulos longos deslizam (exceto com movimento reduzido).",
+    clock_toggle: "Mostrar as horas sob os olhos", colour_blue: "Azul", colour_green: "Verde",
+    colour_light: "Claro", colour_purple: "Roxo", colour_sepia: "Sépia",
+    colour_theme: "Tema", country: "País", country_auto: "Auto (país do Home Assistant)",
+    country_hint: "Auto segue o seu país do Home Assistant. Os temas festivos seguem o calendário desse país.", country_hint2: "Internacional usa apenas feriados muito celebrados.", days: "dias",
+    delete: "Eliminar", demo_toggle: "Modo demo (alterna estados, ignora o satélite)", dim_idle: "Escurecer em repouso",
+    double_tap: "Toque duplo", event: "Mensagem", event_hint: "Acione este evento a partir de uma automação com dados message / expression / color. Veja o exemplo do README.",
+    event_lasts: "Duração da mensagem", event_toggle: "Permitir que automações ponham uma mensagem nos olhos", event_type: "Tipo de evento",
+    expressions_toggle: "Mostrar sobrancelhas de expressão (feliz / alerta / triste)", extra_sat_hint: "Ganha o satélite mais ativo: falar, depois ouvir, depois pensar.", extra_satellites: "Satélites extra (separados por vírgulas, opcional)",
+    eye_colour: "Cor dos olhos", eye_style: "Estilo dos olhos", follow_toggle: "Os olhos seguem o dedo / cursor",
+    glow: "Brilho", greeting: "Bem-vindo a casa", greeting_entity: "Pessoa / rastreador de dispositivo",
+    greeting_hint: "Cumprimenta ao mudar para «em casa» — não no primeiro carregamento.", greeting_lasts: "Duração do cumprimento", greeting_name: "Bem-vindo a casa, {name}!",
+    greeting_text: "Texto do cumprimento (opcional)", greeting_text_hint: "Vazio = «Bem-vindo a casa, <name>!»", greeting_toggle: "Olhos felizes quando alguém chega a casa",
+    hide_idle: "Ocultar em repouso", hol_auto: "Auto — muda automaticamente em cada feriado", hol_birthday: "Aniversário",
+    hol_canada_day: "Dia do Canadá", hol_celebration: "Celebração", hol_christmas: "Natal",
+    hol_easter: "Páscoa", hol_halloween: "Halloween", hol_manual: "{name} (manual)",
+    hol_new_year: "Ano Novo", hol_off: "Desligado", hol_st_patricks: "Dia de São Patrício",
+    hol_summer: "Sol de verão", hol_thanksgiving: "Dia de Ação de Graças", hol_valentines: "Dia dos Namorados",
+    hol_winter: "Neve de inverno", hold: "Manter (pressão longa)", holiday_hint: "Desligado = olhos normais (predefinição). Auto = o tema muda automaticamente em cada feriado do seu país, fica todo o feriado e depois volta exatamente à sua cor/estilo/definições. Ou escolha você um feriado — a escolha manual fica até a mudar. Aniversário é só manual.",
+    holiday_label: "Tema festivo", idle: "Em repouso", international: "Internacional",
+    label_text: "Texto do rótulo (opcional, substitui o rótulo de estado)", language: "Idioma", language_auto: "Auto (idioma do Home Assistant)",
+    language_hint: "Auto segue o seu idioma do Home Assistant. Escolha um idioma para o forçar.", large: "Grande", lead_days: "Auto: começar estes dias antes de cada feriado",
+    lead_hint: "0 = só no próprio feriado. 7 = uma semana antes (predefinição). 30 = um mês inteiro.", listening: "A ouvir", load: "Carregar",
+    look_around: "Olhar em volta em repouso", media_player: "Leitor multimédia", medium: "Médio",
+    minutes_idle: "minutos em repouso", mouth_hint: "A boca a falar já aparece ao responder; isto acrescenta o resto do rosto.", mouth_toggle: "Mostrar uma boca (sorriso, falar, triste, neutra)",
+    music: "Música", music_hint: "Só enquanto o satélite está em repouso — a voz ganha sempre.", music_toggle: "Dançar com barras de equalizador enquanto toca música",
+    mute_entity: "Entidade de silêncio (interruptor / sensor binário / booleano)", mute_hint: "Ligado = silenciado. Mostra-se sobre qualquer estado do satélite.", mute_label_toggle: "Mostrar rótulo «Silenciado»",
+    mute_toggle: "Mostrar barra de silêncio + distintivo quando o microfone está silenciado", muted: "Silenciado", night_brightness: "Brilho noturno",
+    night_end: "Fim da noite", night_hint: "Horários durante a noite funcionam, p. ex. 22:00 às 07:00.", night_start: "Início da noite",
+    night_toggle: "Escurecer os olhos à noite", no_presets: "Ainda sem predefinições guardadas. Ajuste os olhos a seu gosto, dê-lhe um nome acima e guarde.", now_playing_toggle: "Mostrar título + artista ao reproduzir",
+    offline: "Offline", peek_every: "Espreitar a cada", peek_lasts: "Duração da espreitadela",
+    pet_toggle: "Acaricie-o: toque para piscar feliz + corações", popup_hint: "Para tablets de parede. A sobreposição só aparece enquanto o satélite ouve, pensa ou fala, mais este atraso.", popup_stay: "Ficar visível após entrar em repouso",
+    popup_toggle: "Ecrã inteiro quando o satélite acorda", preset_builtin_loaded: "Predefinição incluída «{name}» carregada. Ajuste-a e guarde-a com o seu nome.", preset_cat_desc: "Olhos de gato verdes que adoram carinhos",
+    preset_cat_name: "Gato", preset_christmas_desc: "Temas festivos em Auto, brilho vermelho quente", preset_deleted: "«{name}» eliminada.",
+    preset_exists: "«{name}» já existe — Guardar vai substituí-la.", preset_full: "Lista de predefinições cheia ({max}). Elimine uma ou guarde sobre um nome existente.", preset_hal_desc: "Olhos vermelhos que tomam o ecrã",
+    preset_jarvis_desc: "Anéis de robô, brilho ciano, segue o seu dedo", preset_loaded: "«{name}» carregada.", preset_minimal_desc: "Pequeno, discreto, sem rótulo",
+    preset_minimal_name: "Mínimo", preset_name_first: "Dê primeiro um nome à predefinição.", preset_name_placeholder: "p. ex. Cozinha à noite",
+    preset_party_desc: "Cores por estado, dança com música, tema aniversário", preset_party_name: "Festa", preset_replaced: "«{name}» substituída.",
+    preset_saved: "«{name}» guardada.", preset_sleepy_desc: "Olhos sonolentos, escurecimento noturno, adormece, relógio", preset_sleepy_name: "Noite Sonolenta",
+    preset_wall_desc: "Olhos grandes emergentes com relógio, divisão e todos os extras", preset_wall_name: "Tablet de Parede", presets_hint: "As predefinições são guardadas nas definições deste cartão e viajam com o seu painel. Guardar com um nome já usado substitui essa predefinição. Até {max} predefinições.",
+    presets_load_hint: "Um toque carrega uma predefinição incluída. Carregar só muda o aspeto e o comportamento — o seu satélite e entidades, predefinições guardadas e modo demo ficam iguais. Ajuste uma incluída e guarde-a com o seu nome.", presets_save_label: "Guardar as definições atuais como predefinição", processing: "A pensar",
+    responding: "A falar", satellite: "Satélite de voz", satellite_hint: "Deixe vazio para encontrar automaticamente o primeiro assist_satellite.",
+    save: "Guardar", sec_alert: "Olhos de alerta", sec_clock: "Relógio e título da música",
+    sec_event: "Ponte de eventos", sec_greeting: "Cumprimento de chegada", sec_holiday: "Tema festivo",
+    sec_label: "Rótulo e demo", sec_language_country: "Idioma e país", sec_look: "Aspeto",
+    sec_mouth: "Boca e expressões", sec_music: "Olhos de música", sec_mute: "Sobreposição de silêncio",
+    sec_night: "Escurecimento noturno", sec_popup: "Modo emergente", sec_presets: "Predefinições",
+    sec_satellite: "Satélite de voz", sec_sleep: "Sono automático", sec_state_colors: "Cor por estado",
+    sec_tap: "Ações de toque", sec_timer: "Olhos temporizador", sec_touch: "Toque",
+    sec_weather: "Olhos do tempo", seconds: "segundos", show_label: "Mostrar rótulo",
+    show_room: "Mostrar nome da divisão (satélite ativo)", size: "Tamanho", sleep: "A dormir",
+    sleep_after: "Dormir após", sleep_hint: "Pálpebras caídas, respiração lenta, Z. Acorda com atividade do satélite, alerta, evento ou toque. Nunca em modo demo.", sleep_toggle: "Adormecer após repouso longo",
+    small: "Pequeno", state_colors_hint: "Desligado = a única cor de olhos acima (cinzento offline).", state_colors_toggle: "Usar uma cor diferente para cada estado",
+    style_cat: "Gato", style_robot: "Anel robô", style_round: "Redondo",
+    style_sleepy: "Sonolento", tap: "Toque", timer_entity: "Entidade temporizador",
+    timer_hint: "Deixe vazio para encontrar automaticamente: um temporizador ativo ou uma entidade Timer list de um satélite de voz (Home Assistant 2026.12).", timer_toggle: "Mostrar anel de contagem decrescente + tempo restante dos temporizadores", touch_hint: "Acariciar soma-se à ação de toque abaixo — as suas ações toque / manter / toque duplo continuam a funcionar.",
+    weather: "Tempo", weather_cloud: "Nublado", weather_entity: "Entidade do tempo",
+    weather_fog: "Nevoeiro", weather_hint: "Rostos de sol / lua / nuvem / chuva / neve / tempestade / nevoeiro / vento. Voz, alerta e música ganham sempre.", weather_moon: "Noite limpa",
+    weather_rain: "Chuva", weather_snow: "Neve", weather_storm: "Tempestade",
+    weather_sun: "Sol", weather_toggle: "Espreitar o tempo em repouso", weather_wind: "Vento",
+    your_presets: "As suas predefinições",
+  },
+  it: {
+    action_more_info: "Altre informazioni", action_navigate: "Vai a una pagina della dashboard", action_none: "Non fare nulla",
+    action_path_hint: "Il percorso è usato solo per «Vai a una pagina della dashboard». Deve iniziare con / e restare in Home Assistant.", alert: "Avviso", alert_entity: "Entità di avviso (campanello, movimento, allarme…)",
+    alert_hint: "Mostra il nome dell'entità. Ascolto/pensiero/parlato vincono sempre; l'avviso batte musica e riposo.", alert_toggle: "Lampeggia in rosso quando un'entità di avviso è attiva", background: "Sfondo",
+    bg_card: "Scheda", bg_transparent: "Trasparente", blink_speed: "Velocità di lampeggio",
+    builtin_presets: "Preset integrati", clock_date: "Includi la data", clock_hint: "Il titolo del brano usa il lettore multimediale degli occhi musica. I titoli lunghi scorrono (salvo con movimento ridotto).",
+    clock_toggle: "Mostra l'ora sotto gli occhi", colour_blue: "Blu", colour_green: "Verde",
+    colour_light: "Chiaro", colour_purple: "Viola", colour_sepia: "Seppia",
+    colour_theme: "Tema", country: "Paese", country_auto: "Auto (paese Home Assistant)",
+    country_hint: "Auto segue il tuo paese Home Assistant. I temi festivi seguono il calendario di quel paese.", country_hint2: "Internazionale usa solo festività molto celebrate.", days: "giorni",
+    delete: "Elimina", demo_toggle: "Modalità demo (alterna gli stati, ignora il satellite)", dim_idle: "Attenua a riposo",
+    double_tap: "Doppio tocco", event: "Messaggio", event_hint: "Attiva questo evento da un'automazione con dati message / expression / color. Vedi l'esempio nel README.",
+    event_lasts: "Durata del messaggio", event_toggle: "Consenti alle automazioni di mettere un messaggio sugli occhi", event_type: "Tipo di evento",
+    expressions_toggle: "Mostra sopracciglia espressive (felice / avviso / triste)", extra_sat_hint: "Vince il satellite più attivo: parlato, poi ascolto, poi pensiero.", extra_satellites: "Satelliti extra (separati da virgole, facoltativo)",
+    eye_colour: "Colore degli occhi", eye_style: "Stile degli occhi", follow_toggle: "Gli occhi seguono dito / cursore",
+    glow: "Bagliore", greeting: "Bentornato a casa", greeting_entity: "Persona / tracker dispositivo",
+    greeting_hint: "Saluta al passaggio a «a casa», non al primo caricamento.", greeting_lasts: "Durata del saluto", greeting_name: "Bentornato a casa, {name}!",
+    greeting_text: "Testo del saluto (facoltativo)", greeting_text_hint: "Vuoto = «Bentornato a casa, <name>!»", greeting_toggle: "Occhi felici quando qualcuno torna a casa",
+    hide_idle: "Nascondi a riposo", hol_auto: "Auto — cambia automaticamente a ogni festività", hol_birthday: "Compleanno",
+    hol_canada_day: "Festa del Canada", hol_celebration: "Celebrazione", hol_christmas: "Natale",
+    hol_easter: "Pasqua", hol_halloween: "Halloween", hol_manual: "{name} (manuale)",
+    hol_new_year: "Capodanno", hol_off: "Disattivato", hol_st_patricks: "San Patrizio",
+    hol_summer: "Sole estivo", hol_thanksgiving: "Giorno del Ringraziamento", hol_valentines: "San Valentino",
+    hol_winter: "Neve invernale", hold: "Tieni premuto (pressione lunga)", holiday_hint: "Disattivato = occhi normali (predefinito). Auto = il tema cambia automaticamente a ogni festività del tuo paese, resta per tutta la festività, poi torna esattamente al tuo colore/stile/impostazioni. Oppure scegli tu una festività: la scelta manuale resta finché la cambi. Il compleanno è solo manuale.",
+    holiday_label: "Tema festivo", idle: "A riposo", international: "Internazionale",
+    label_text: "Testo etichetta (facoltativo, sostituisce l'etichetta di stato)", language: "Lingua", language_auto: "Auto (lingua Home Assistant)",
+    language_hint: "Auto segue la tua lingua Home Assistant. Scegli una lingua per forzarla.", large: "Grande", lead_days: "Auto: inizia questi giorni prima di ogni festività",
+    lead_hint: "0 = solo il giorno della festività. 7 = una settimana prima (predefinito). 30 = un mese intero.", listening: "In ascolto", load: "Carica",
+    look_around: "Guardarsi intorno a riposo", media_player: "Lettore multimediale", medium: "Medio",
+    minutes_idle: "minuti a riposo", mouth_hint: "La bocca che parla si mostra già durante la risposta; questo aggiunge il resto del viso.", mouth_toggle: "Mostra una bocca (sorriso, parlato, triste, neutra)",
+    music: "Musica", music_hint: "Solo mentre il satellite è a riposo: la voce vince sempre.", music_toggle: "Balla con barre dell'equalizzatore mentre suona la musica",
+    mute_entity: "Entità silenzioso (interruttore / sensore binario / booleano)", mute_hint: "Attivo = silenziato. Si mostra sopra qualsiasi stato del satellite.", mute_label_toggle: "Mostra etichetta «Silenziato»",
+    mute_toggle: "Mostra barra silenzioso + badge quando il microfono è silenziato", muted: "Silenziato", night_brightness: "Luminosità notturna",
+    night_end: "Fine della notte", night_hint: "Gli orari notturni funzionano, es. 22:00–07:00.", night_start: "Inizio della notte",
+    night_toggle: "Attenua gli occhi di notte", no_presets: "Nessun preset salvato. Imposta gli occhi come vuoi, dagli un nome sopra e salva.", now_playing_toggle: "Mostra titolo + artista durante la riproduzione",
+    offline: "Offline", peek_every: "Sbirciata ogni", peek_lasts: "Durata sbirciata",
+    pet_toggle: "Accarezzalo: tocco per lampeggio felice + cuori", popup_hint: "Per tablet a muro. La sovrapposizione si mostra solo mentre il satellite ascolta, pensa o parla, più questo ritardo.", popup_stay: "Resta visibile dopo il riposo",
+    popup_toggle: "Schermo intero quando il satellite si sveglia", preset_builtin_loaded: "Preset integrato «{name}» caricato. Modificalo, poi salvalo con il tuo nome.", preset_cat_desc: "Occhi di gatto verdi che amano le carezze",
+    preset_cat_name: "Gatto", preset_christmas_desc: "Temi festivi in Auto, bagliore rosso caldo", preset_deleted: "«{name}» eliminato.",
+    preset_exists: "«{name}» esiste già — Salva lo sostituirà.", preset_full: "Elenco preset pieno ({max}). Eliminane uno o salva su un nome esistente.", preset_hal_desc: "Occhi rossi che prendono lo schermo",
+    preset_jarvis_desc: "Anelli robot, bagliore ciano, segue il dito", preset_loaded: "«{name}» caricato.", preset_minimal_desc: "Piccolo, discreto, senza etichetta",
+    preset_minimal_name: "Minimale", preset_name_first: "Dai prima un nome al preset.", preset_name_placeholder: "es. Cucina di notte",
+    preset_party_desc: "Colori per stato, ballo con musica, tema compleanno", preset_party_name: "Festa", preset_replaced: "«{name}» sostituito.",
+    preset_saved: "«{name}» salvato.", preset_sleepy_desc: "Occhi assonnati, attenuazione notturna, si addormenta, orologio", preset_sleepy_name: "Notte Assonnata",
+    preset_wall_desc: "Grandi occhi popup con orologio, stanza e tutti gli extra", preset_wall_name: "Tablet a Muro", presets_hint: "I preset sono salvati nelle impostazioni di questa scheda e viaggiano con la dashboard. Salvare con un nome già usato sostituisce quel preset. Fino a {max} preset.",
+    presets_load_hint: "Un tocco carica un preset integrato. Caricare cambia solo aspetto e comportamento: satellite ed entità scelti, preset salvati e modalità demo restano uguali. Modifica un integrato, poi salvalo con il tuo nome.", presets_save_label: "Salva le impostazioni attuali come preset", processing: "Sto pensando",
+    responding: "Sto parlando", satellite: "Satellite vocale", satellite_hint: "Lascia vuoto per trovare automaticamente il primo assist_satellite.",
+    save: "Salva", sec_alert: "Occhi di avviso", sec_clock: "Orologio e titolo brano",
+    sec_event: "Ponte eventi", sec_greeting: "Saluto di arrivo", sec_holiday: "Tema festivo",
+    sec_label: "Etichetta e demo", sec_language_country: "Lingua e paese", sec_look: "Aspetto",
+    sec_mouth: "Bocca ed espressioni", sec_music: "Occhi musica", sec_mute: "Sovrapposizione silenzioso",
+    sec_night: "Attenuazione notturna", sec_popup: "Modalità popup", sec_presets: "Preset",
+    sec_satellite: "Satellite vocale", sec_sleep: "Sonno automatico", sec_state_colors: "Colore per stato",
+    sec_tap: "Azioni tocco", sec_timer: "Occhi timer", sec_touch: "Tocco",
+    sec_weather: "Occhi meteo", seconds: "secondi", show_label: "Mostra etichetta",
+    show_room: "Mostra nome stanza (satellite attivo)", size: "Dimensione", sleep: "Dorme",
+    sleep_after: "Dormi dopo", sleep_hint: "Palpebre cadenti, respiro lento, Z. Si sveglia con attività satellite, avviso, evento o tocco. Mai in modalità demo.", sleep_toggle: "Addormentarsi dopo lungo riposo",
+    small: "Piccolo", state_colors_hint: "Disattivato = l'unico colore occhi sopra (grigio offline).", state_colors_toggle: "Usa un colore diverso per ogni stato",
+    style_cat: "Gatto", style_robot: "Anello robot", style_round: "Rotondo",
+    style_sleepy: "Assonnato", tap: "Tocco", timer_entity: "Entità timer",
+    timer_hint: "Lascia vuoto per cercare automaticamente: un timer attivo o un'entità Timer list di un satellite vocale (Home Assistant 2026.12).", timer_toggle: "Mostra anello conto alla rovescia + tempo rimasto dei timer", touch_hint: "Le carezze si aggiungono all'azione tocco sotto: le azioni tocco / tieni premuto / doppio tocco funzionano ancora.",
+    weather: "Meteo", weather_cloud: "Nuvoloso", weather_entity: "Entità meteo",
+    weather_fog: "Nebbia", weather_hint: "Volti sole / luna / nuvola / pioggia / neve / temporale / nebbia / vento. Voce, avviso e musica vincono sempre.", weather_moon: "Notte serena",
+    weather_rain: "Pioggia", weather_snow: "Neve", weather_storm: "Temporale",
+    weather_sun: "Sole", weather_toggle: "Sbirciata al meteo a riposo", weather_wind: "Vento",
+    your_presets: "I tuoi preset",
+  },
+  nl: {
+    action_more_info: "Meer info", action_navigate: "Ga naar dashboardpagina", action_none: "Niets doen",
+    action_path_hint: "Pad wordt alleen gebruikt voor \"Ga naar dashboardpagina\". Het moet beginnen met / en binnen Home Assistant blijven.", alert: "Melding", alert_entity: "Meldingsentiteit (deurbel, beweging, alarm…)",
+    alert_hint: "Toont de entiteitsnaam. Luisteren/denken/spreken winnen altijd; melding wint van muziek en inactief.", alert_toggle: "Knipper rood als een meldingsentiteit aan staat", background: "Achtergrond",
+    bg_card: "Kaart", bg_transparent: "Transparant", blink_speed: "Knippersnelheid",
+    builtin_presets: "Ingebouwde presets", clock_date: "Datum opnemen", clock_hint: "Songtitel gebruikt de mediaspeler van Muziekogen. Lange titels scrollen (tenzij verminderde beweging aan staat).",
+    clock_toggle: "Toon de tijd onder de ogen", colour_blue: "Blauw", colour_green: "Groen",
+    colour_light: "Licht", colour_purple: "Paars", colour_sepia: "Sepia",
+    colour_theme: "Thema", country: "Land", country_auto: "Automatisch (Home Assistant-land)",
+    country_hint: "Automatisch volgt je Home Assistant-land. Feestdagthema's volgen de kalender van dit land.", country_hint2: "Internationaal gebruikt alleen breed gevierde feestdagen.", days: "dagen",
+    delete: "Verwijderen", demo_toggle: "Demomodus (wisselt statussen, negeert satelliet)", dim_idle: "Dimmen wanneer inactief",
+    double_tap: "Dubbel tikken", event: "Bericht", event_hint: "Activeer deze gebeurtenis vanuit een automatisering met message / expression / color-gegevens. Zie het README-voorbeeld.",
+    event_lasts: "Bericht duurt", event_toggle: "Laat automatiseringen een bericht op de ogen zetten", event_type: "Gebeurtenistype",
+    expressions_toggle: "Toon expressiewenkbrauwen (blij / alert / verdrietig)", extra_sat_hint: "Meest actieve satelliet wint: spreken, dan luisteren, dan denken.", extra_satellites: "Extra satellieten (kommagescheiden, optioneel)",
+    eye_colour: "Oogkleur", eye_style: "Oogstijl", follow_toggle: "Ogen volgen je vinger / cursor",
+    glow: "Gloed", greeting: "Welkom thuis", greeting_entity: "Persoon / apparaat-tracker",
+    greeting_hint: "Begroet bij de overgang naar thuis — niet bij eerste laden.", greeting_lasts: "Begroeting duurt", greeting_name: "Welkom thuis, {name}!",
+    greeting_text: "Begroetingstekst (optioneel)", greeting_text_hint: "Leeg = \"Welkom thuis, <name>!\"", greeting_toggle: "Blije ogen als iemand thuiskomt",
+    hide_idle: "Verbergen wanneer inactief", hol_auto: "Automatisch — verandert automatisch op elke feestdag", hol_birthday: "Verjaardag",
+    hol_canada_day: "Dag van Canada", hol_celebration: "Feest", hol_christmas: "Kerstmis",
+    hol_easter: "Pasen", hol_halloween: "Halloween", hol_manual: "{name} (handmatig)",
+    hol_new_year: "Nieuwjaar", hol_off: "Uit", hol_st_patricks: "Sint-Patricksdag",
+    hol_summer: "Zomerzon", hol_thanksgiving: "Thanksgiving", hol_valentines: "Valentijnsdag",
+    hol_winter: "Wintersneeuw", hold: "Vasthouden (lang indrukken)", holiday_hint: "Uit = normale ogen (standaard). Automatisch = het thema verandert automatisch op elke feestdag in je land, blijft de hele feestdag aan en gaat daarna terug naar je eigen kleur/stijl/instellingen precies zoals je ze hebt ingesteld. Of kies zelf een feestdag — een handmatige keuze blijft tot je die wijzigt. Verjaardag is alleen handmatig.",
+    holiday_label: "Feestdagthema", idle: "Inactief", international: "Internationaal",
+    label_text: "Labeltekst (optioneel, overschrijft statuslabel)", language: "Taal", language_auto: "Automatisch (Home Assistant-taal)",
+    language_hint: "Automatisch volgt je Home Assistant-taal. Kies een taal om die af te dwingen.", large: "Groot", lead_days: "Automatisch: begin dit aantal dagen vóór elke feestdag",
+    lead_hint: "0 = alleen op de feestdag zelf. 7 = een week opbouw (standaard). 30 = een hele maand.", listening: "Luisteren", load: "Laden",
+    look_around: "Rondkijken wanneer inactief", media_player: "Mediaspeler", medium: "Middel",
+    minutes_idle: "minuten inactief", mouth_hint: "De sprekende mond verschijnt al tijdens het antwoorden; deze voegen de rest van het gezicht toe.", mouth_toggle: "Toon een mond (glimlach, praten, verdrietig, vlak)",
+    music: "Muziek", music_hint: "Alleen terwijl de satelliet inactief is — stem wint altijd.", music_toggle: "Dans met equalizerbalken terwijl muziek speelt",
+    mute_entity: "Dem-entiteit (schakelaar / binaire sensor / invoer-boolean)", mute_hint: "Aan = gedempt. Toont boven elke satellietstatus.", mute_label_toggle: "Toon label \"Gedempt\"",
+    mute_toggle: "Toon dempstreep + badge als de microfoon gedempt is", muted: "Gedempt", night_brightness: "Nachthelderheid",
+    night_end: "Nacht eindigt", night_hint: "Vensters over middernacht werken, bijv. 22:00 tot 07:00.", night_start: "Nacht begint",
+    night_toggle: "Dim de ogen 's nachts", no_presets: "Nog geen opgeslagen presets. Stel de ogen in zoals je wilt, geef hierboven een naam en sla op.", now_playing_toggle: "Toon songtitel + artiest tijdens afspelen",
+    offline: "Offline", peek_every: "Kijk elke", peek_lasts: "Kijken duurt",
+    pet_toggle: "Aai het: tik voor blij knipperen + hartjes", popup_hint: "Voor wandtablets. De overlay toont alleen terwijl de satelliet luistert, denkt of spreekt, plus deze vertraging.", popup_stay: "Blijf staan na inactief worden",
+    popup_toggle: "Ga volledig scherm als de satelliet wakker wordt", preset_builtin_loaded: "Ingebouwde \"{name}\" geladen. Pas aan en sla daarna op onder je eigen naam.", preset_cat_desc: "Groene kattenogen die van aaien houden",
+    preset_cat_name: "Kat", preset_christmas_desc: "Feestdagthema's op Automatisch, warme rode gloed", preset_deleted: "\"{name}\" verwijderd.",
+    preset_exists: "\"{name}\" bestaat al — Opslaan vervangt die.", preset_full: "Presetlijst is vol ({max}). Verwijder er een of sla over een bestaande naam op.", preset_hal_desc: "Rode ogen die het scherm overnemen",
+    preset_jarvis_desc: "Robotringen, cyaan gloed, volgt je vinger", preset_loaded: "\"{name}\" geladen.", preset_minimal_desc: "Klein, rustig, geen label",
+    preset_minimal_name: "Minimaal", preset_name_first: "Geef de preset eerst een naam.", preset_name_placeholder: "bijv. Keuken nacht",
+    preset_party_desc: "Statuskleuren, muziekdans, verjaardagsthema", preset_party_name: "Feest", preset_replaced: "\"{name}\"vervangen.",
+    preset_saved: "\"{name}\"opgeslagen.", preset_sleepy_desc: "Slaperige ogen, nachtdimmen, dommelt in, klok", preset_sleepy_name: "Slaperige Nacht",
+    preset_wall_desc: "Grote pop-upogen met klok, kamer en elke extra", preset_wall_name: "Wandtablet", presets_hint: "Presets worden opgeslagen in de instellingen van deze kaart, dus ze reizen mee met je dashboard. Opslaan met een al gebruikte naam vervangt die preset. Tot {max} presets.",
+    presets_load_hint: "Eén tik laadt een ingebouwde preset. Elke preset laden verandert alleen uiterlijk en gedrag — je satelliet- en entiteitskeuzes, opgeslagen presets en demomodus blijven zoals ze zijn. Pas een ingebouwde aan en sla die op onder je eigen naam.", presets_save_label: "Sla de huidige instellingen op als preset", processing: "Denken",
+    responding: "Spreken", satellite: "Stemsatelliet", satellite_hint: "Laat leeg om automatisch de eerste assist_satellite te vinden.",
+    save: "Opslaan", sec_alert: "Meldingsogen", sec_clock: "Klok & songtitel",
+    sec_event: "Gebeurtenisbrug", sec_greeting: "Aankomstbegroeting", sec_holiday: "Feestdagthema",
+    sec_label: "Label & demo", sec_language_country: "Taal & land", sec_look: "Uiterlijk",
+    sec_mouth: "Mond & expressies", sec_music: "Muziekogen", sec_mute: "Dempoverlay",
+    sec_night: "Nachtdimmen", sec_popup: "Pop-upmodus", sec_presets: "Presets",
+    sec_satellite: "Stemsatelliet", sec_sleep: "Automatisch slapen", sec_state_colors: "Kleur per status",
+    sec_tap: "Tikacties", sec_timer: "Timerogen", sec_touch: "Aanraken",
+    sec_weather: "Weerogen", seconds: "seconden", show_label: "Label tonen",
+    show_room: "Kamenaam tonen (actieve satelliet)", size: "Grootte", sleep: "Slapen",
+    sleep_after: "Slapen na", sleep_hint: "Hangende oogleden, langzame ademhaling, Z. Wordt wakker bij satellietactiviteit, melding, gebeurtenis of tik. Nooit in demomodus.", sleep_toggle: "Indommelen na lang inactief",
+    small: "Klein", state_colors_hint: "Uit = de ene oogkleur hierboven (grijs wanneer offline).", state_colors_toggle: "Gebruik een andere kleur voor elke status",
+    style_cat: "Kat", style_robot: "Robotring", style_round: "Rond",
+    style_sleepy: "Slaperig", tap: "Tikken", timer_entity: "Timerentiteit",
+    timer_hint: "Laat leeg om automatisch te vinden: een actieve timer, of een Timer list-entiteit van een stemsatelliet (Home Assistant 2026.12).", timer_toggle: "Toon aftelring + resterende tijd voor timers", touch_hint: "Aaien gebeurt naast de tikactie hieronder — je tik- / vasthoud- / dubbeltikacties worden nog steeds uitgevoerd.",
+    weather: "Weer", weather_cloud: "Bewolkt", weather_entity: "Weerentiteit",
+    weather_fog: "Mistig", weather_hint: "Zon- / maan- / wolk- / regen- / sneeuw- / storm- / mist- / windgezichten. Stem, melding en muziek winnen altijd.", weather_moon: "Heldere nacht",
+    weather_rain: "Regenachtig", weather_snow: "Sneeuwachtig", weather_storm: "Stormachtig",
+    weather_sun: "Zonnig", weather_toggle: "Kijk naar het weer terwijl inactief", weather_wind: "Winderig",
+    your_presets: "Jouw presets",
+  },
+  pl: {
+    action_more_info: "Więcej informacji", action_navigate: "Przejdź do strony pulpitu", action_none: "Nic nie rób",
+    action_path_hint: "Ścieżka jest używana tylko dla „Przejdź do strony pulpitu”. Musi zaczynać się od / i pozostawać w Home Assistant.", alert: "Alert", alert_entity: "Encja alertu (dzwonek, ruch, alarm…)",
+    alert_hint: "Pokazuje nazwę encji. Słuchanie/myślenie/mówienie zawsze wygrywają; alert wygrywa z muzyką i bezczynnością.", alert_toggle: "Migaj na czerwono, gdy encja alertu jest włączona", background: "Tło",
+    bg_card: "Karta", bg_transparent: "Przezroczyste", blink_speed: "Szybkość migania",
+    builtin_presets: "Wbudowane presety", clock_date: "Dołącz datę", clock_hint: "Tytuł utworu używa odtwarzacza multimediów Oczu muzyki. Długie tytuły przewijają się (chyba że włączono ograniczenie ruchu).",
+    clock_toggle: "Pokaż czas pod oczami", colour_blue: "Niebieski", colour_green: "Zielony",
+    colour_light: "Jasny", colour_purple: "Fioletowy", colour_sepia: "Sepia",
+    colour_theme: "Motyw", country: "Kraj", country_auto: "Automatycznie (kraj Home Assistant)",
+    country_hint: "Automatycznie podąża za krajem Home Assistant. Motywy świąteczne podążają za kalendarzem tego kraju.", country_hint2: "Międzynarodowy używa tylko powszechnie obchodzonych świąt.", days: "dni",
+    delete: "Usuń", demo_toggle: "Tryb demo (zmienia stany, ignoruje satelitę)", dim_idle: "Przyciemnij w bezczynności",
+    double_tap: "Podwójne stuknięcie", event: "Wiadomość", event_hint: "Wyzwól to zdarzenie z automatyzacji danymi message / expression / color. Zobacz przykład w README.",
+    event_lasts: "Wiadomość trwa", event_toggle: "Pozwól automatyzacjom umieszczać wiadomość na oczach", event_type: "Typ zdarzenia",
+    expressions_toggle: "Pokaż brwi ekspresji (radosne / czujne / smutne)", extra_sat_hint: "Wygrywa najbardziej aktywna satelita: mówienie, potem słuchanie, potem myślenie.", extra_satellites: "Dodatkowe satelity (oddzielone przecinkami, opcjonalnie)",
+    eye_colour: "Kolor oczu", eye_style: "Styl oczu", follow_toggle: "Oczy podążają za palcem / kursorem",
+    glow: "Poświata", greeting: "Witaj w domu", greeting_entity: "Osoba / lokalizator urządzenia",
+    greeting_hint: "Wita przy zmianie na dom — nie przy pierwszym ładowaniu.", greeting_lasts: "Powitanie trwa", greeting_name: "Witaj w domu, {name}!",
+    greeting_text: "Tekst powitania (opcjonalnie)", greeting_text_hint: "Puste = „Witaj w domu, <name>!”", greeting_toggle: "Radosne oczy, gdy ktoś wraca do domu",
+    hide_idle: "Ukryj w bezczynności", hol_auto: "Automatycznie — zmienia się automatycznie w każde święto", hol_birthday: "Urodziny",
+    hol_canada_day: "Dzień Kanady", hol_celebration: "Świętowanie", hol_christmas: "Boże Narodzenie",
+    hol_easter: "Wielkanoc", hol_halloween: "Halloween", hol_manual: "{name} (ręcznie)",
+    hol_new_year: "Nowy Rok", hol_off: "Wyłączone", hol_st_patricks: "Dzień Świętego Patryka",
+    hol_summer: "Letnie słońce", hol_thanksgiving: "Święto Dziękczynienia", hol_valentines: "Walentynki",
+    hol_winter: "Zimowy śnieg", hold: "Przytrzymaj (długie naciśnięcie)", holiday_hint: "Wyłączone = normalne oczy (domyślnie). Automatycznie = motyw zmienia się automatycznie w każde święto w twoim kraju, pozostaje przez całe święto, a potem wraca do twojego koloru/stylu/ustawień dokładnie tak, jak je ustawiłeś. Możesz też sam wybrać jedno święto — ręczny wybór pozostaje, aż go zmienisz. Urodziny tylko ręcznie.",
+    holiday_label: "Motyw świąteczny", idle: "Bezczynny", international: "Międzynarodowy",
+    label_text: "Tekst etykiety (opcjonalnie, zastępuje etykietę stanu)", language: "Język", language_auto: "Automatycznie (język Home Assistant)",
+    language_hint: "Automatycznie podąża za językiem Home Assistant. Wybierz język, aby go wymusić.", large: "Duży", lead_days: "Automatycznie: zacznij tyle dni przed każdym świętem",
+    lead_hint: "0 = tylko w samo święto. 7 = tydzień budowania nastroju (domyślnie). 30 = cały miesiąc.", listening: "Słuchanie", load: "Wczytaj",
+    look_around: "Rozglądaj się w bezczynności", media_player: "Odtwarzacz multimediów", medium: "Średni",
+    minutes_idle: "minut bezczynności", mouth_hint: "Mówiące usta pokazują się już podczas odpowiadania; te dodają resztę twarzy.", mouth_toggle: "Pokaż usta (uśmiech, mówienie, smutne, płaskie)",
+    music: "Muzyka", music_hint: "Tylko gdy satelita jest bezczynna — głos zawsze wygrywa.", music_toggle: "Tańcz z paskami korektora, gdy gra muzyka",
+    mute_entity: "Encja wyciszenia (przełącznik / czujnik binarny / pomocnik logiczny)", mute_hint: "Włączone = wyciszone. Pokazuje się nad każdym stanem satelity.", mute_label_toggle: "Pokaż etykietę „Wyciszone”",
+    mute_toggle: "Pokaż ukośnik wyciszenia + znaczek, gdy mikrofon jest wyciszony", muted: "Wyciszone", night_brightness: "Jasność nocna",
+    night_end: "Noc kończy się", night_hint: "Okna przez północ działają, np. 22:00 do 07:00.", night_start: "Noc zaczyna się",
+    night_toggle: "Przyciemnij oczy w nocy", no_presets: "Brak zapisanych presetów. Ustaw oczy, jak lubisz, nazwij powyżej i zapisz.", now_playing_toggle: "Pokaż tytuł utworu + wykonawcę podczas odtwarzania",
+    offline: "Offline", peek_every: "Zaglądaj co", peek_lasts: "Zaglądanie trwa",
+    pet_toggle: "Pogłaszcz: stuknij dla radosnego mrugnięcia + serc", popup_hint: "Dla tabletów ściennych. Nakładka pokazuje się tylko, gdy satelita słucha, myśli lub mówi, plus to opóźnienie.", popup_stay: "Zostań po przejściu w bezczynność",
+    popup_toggle: "Przejdź na pełny ekran, gdy satelita się obudzi", preset_builtin_loaded: "Wczytano wbudowany „{name}”. Dostosuj go, potem zapisz pod własną nazwą.", preset_cat_desc: "Zielone kocie oczy, które uwielbiają głaskanie",
+    preset_cat_name: "Kot", preset_christmas_desc: "Motywy świąteczne na Automatycznie, ciepła czerwona poświata", preset_deleted: "Usunięto „{name}”.",
+    preset_exists: "„{name}” już istnieje — Zapisz go zastąpi.", preset_full: "Lista presetów jest pełna ({max}). Usuń jeden albo zapisz na istniejącej nazwie.", preset_hal_desc: "Czerwone oczy, które przejmują ekran",
+    preset_jarvis_desc: "Pierścienie robota, cyjanowa poświata, podąża za palcem", preset_loaded: "Wczytano „{name}”.", preset_minimal_desc: "Mały, cichy, bez etykiety",
+    preset_minimal_name: "Minimalny", preset_name_first: "Najpierw nazwij preset.", preset_name_placeholder: "np. Kuchnia noc",
+    preset_party_desc: "Kolory stanów, taniec muzyki, motyw urodzinowy", preset_party_name: "Impreza", preset_replaced: "Zastąpiono „{name}”.",
+    preset_saved: "Zapisano „{name}”.", preset_sleepy_desc: "Senna oczy, przyciemnienie nocne, zasypia, zegar", preset_sleepy_name: "Senna noc",
+    preset_wall_desc: "Duże wyskakujące oczy z zegarem, pokojem i każdym dodatkiem", preset_wall_name: "Tablet ścienny", presets_hint: "Presety zapisują się w ustawieniach tej karty, więc podróżują z pulpitem. Zapisanie pod już używaną nazwą zastępuje ten preset. Do {max} presetów.",
+    presets_load_hint: "Jedno stuknięcie wczytuje wbudowany. Wczytanie dowolnego presetu zmienia tylko wygląd i zachowanie — wybory satelity i encji, zapisane presety i tryb demo pozostają bez zmian. Dostosuj wbudowany, potem zapisz pod własną nazwą.", presets_save_label: "Zapisz bieżące ustawienia jako preset", processing: "Myślenie",
+    responding: "Mówienie", satellite: "Satelita głosowa", satellite_hint: "Pozostaw puste, aby automatycznie znaleźć pierwszą assist_satellite.",
+    save: "Zapisz", sec_alert: "Oczy alertu", sec_clock: "Zegar i tytuł utworu",
+    sec_event: "Most zdarzeń", sec_greeting: "Powitanie przy przybyciu", sec_holiday: "Motyw świąteczny",
+    sec_label: "Etykieta i demo", sec_language_country: "Język i kraj", sec_look: "Wygląd",
+    sec_mouth: "Usta i ekspresje", sec_music: "Oczy muzyki", sec_mute: "Nakładka wyciszenia",
+    sec_night: "Przyciemnienie nocne", sec_popup: "Tryb wyskakujący", sec_presets: "Presety",
+    sec_satellite: "Satelita głosowa", sec_sleep: "Automatyczny sen", sec_state_colors: "Kolor dla stanu",
+    sec_tap: "Akcje stuknięcia", sec_timer: "Oczy timera", sec_touch: "Dotyk",
+    sec_weather: "Oczy pogody", seconds: "sekund", show_label: "Pokaż etykietę",
+    show_room: "Pokaż nazwę pokoju (aktywna satelita)", size: "Rozmiar", sleep: "Spanie",
+    sleep_after: "Śpij po", sleep_hint: "Opadające powieki, powolny oddech, Z. Budzi się przy aktywności satelity, alercie, zdarzeniu lub stuknięciu. Nigdy w trybie demo.", sleep_toggle: "Zasypiaj po długiej bezczynności",
+    small: "Mały", state_colors_hint: "Wyłączone = jeden kolor oczu powyżej (szary offline).", state_colors_toggle: "Użyj innego koloru dla każdego stanu",
+    style_cat: "Kot", style_robot: "Pierścień robota", style_round: "Okrągłe",
+    style_sleepy: "Senna", tap: "Stuknięcie", timer_entity: "Encja timera",
+    timer_hint: "Pozostaw puste, aby automatycznie znaleźć: aktywny timer albo encję Timer list satelity głosowej (Home Assistant 2026.12).", timer_toggle: "Pokaż pierścień odliczania + pozostały czas timerów", touch_hint: "Głaskanie odbywa się dodatkowo do akcji stuknięcia poniżej — akcje stuknięcia / przytrzymania / podwójnego stuknięcia nadal działają.",
+    weather: "Pogoda", weather_cloud: "Pochmurno", weather_entity: "Encja pogody",
+    weather_fog: "Mglisto", weather_hint: "Twarze słońca / księżyca / chmury / deszczu / śniegu / burzy / mgły / wiatru. Głos, alert i muzyka zawsze wygrywają.", weather_moon: "Pogodna noc",
+    weather_rain: "Deszczowo", weather_snow: "Śnieżnie", weather_storm: "Burzowo",
+    weather_sun: "Słonecznie", weather_toggle: "Zaglądaj do pogody w bezczynności", weather_wind: "Wietrznie",
+    your_presets: "Twoje presety",
+  },
+  sv: {
+    action_more_info: "Mer info", action_navigate: "Gå till instrumentpanelssida", action_none: "Gör ingenting",
+    action_path_hint: "Sökvägen används bara för ”Gå till instrumentpanelssida”. Den måste börja med / och stanna inom Home Assistant.", alert: "Varning", alert_entity: "Varningsentitet (dörrklocka, rörelse, larm…)",
+    alert_hint: "Visar entitetens namn. Lyssnar/tänker/talar vinner alltid; varning slår musik och viloläge.", alert_toggle: "Blinka rött när en varningsentitet är på", background: "Bakgrund",
+    bg_card: "Kort", bg_transparent: "Genomskinlig", blink_speed: "Blinkhastighet",
+    builtin_presets: "Inbyggda förinställningar", clock_date: "Inkludera datumet", clock_hint: "Låttiteln använder musikögonens mediaspelare. Långa titlar rullar (om inte reducerad rörelse är på).",
+    clock_toggle: "Visa tiden under ögonen", colour_blue: "Blå", colour_green: "Grön",
+    colour_light: "Ljus", colour_purple: "Lila", colour_sepia: "Sepia",
+    colour_theme: "Tema", country: "Land", country_auto: "Auto (Home Assistant-land)",
+    country_hint: "Auto följer ditt Home Assistant-land. Högtidsteman följer detta lands kalender.", country_hint2: "Internationellt använder bara allmänt firade högtider.", days: "dagar",
+    delete: "Ta bort", demo_toggle: "Demoläge (växlar tillstånd, ignorerar satellit)", dim_idle: "Dimma vid viloläge",
+    double_tap: "Dubbeltryck", event: "Meddelande", event_hint: "Utlös denna händelse från en automation med message / expression / color-data. Se README-exemplet.",
+    event_lasts: "Meddelandet varar", event_toggle: "Låt automationer lägga ett meddelande på ögonen", event_type: "Händelsetyp",
+    expressions_toggle: "Visa uttrycksbryn (glad / alert / ledsen)", extra_sat_hint: "Mest aktiva satellit vinner: talar, sedan lyssnar, sedan tänker.", extra_satellites: "Extra satelliter (kommaseparerade, valfritt)",
+    eye_colour: "Ögonfärg", eye_style: "Ögonstil", follow_toggle: "Ögonen följer ditt finger / markören",
+    glow: "Glöd", greeting: "Välkommen hem", greeting_entity: "Person / enhetsspårare",
+    greeting_hint: "Hälsar vid övergången till hemma — inte vid första laddning.", greeting_lasts: "Hälsningen varar", greeting_name: "Välkommen hem, {name}!",
+    greeting_text: "Hälsningstext (valfritt)", greeting_text_hint: "Tomt = ”Välkommen hem, <name>!”", greeting_toggle: "Glada ögon när någon kommer hem",
+    hide_idle: "Dölj vid viloläge", hol_auto: "Auto — ändras automatiskt på varje högtid", hol_birthday: "Födelsedag",
+    hol_canada_day: "Kanadadagen", hol_celebration: "Firande", hol_christmas: "Jul",
+    hol_easter: "Påsk", hol_halloween: "Halloween", hol_manual: "{name} (manuell)",
+    hol_new_year: "Nyår", hol_off: "Av", hol_st_patricks: "Sankt Patricks dag",
+    hol_summer: "Sommarsol", hol_thanksgiving: "Thanksgiving", hol_valentines: "Alla hjärtans dag",
+    hol_winter: "Vintersnö", hold: "Håll (långt tryck)", holiday_hint: "Av = normala ögon (standard). Auto = temat ändras automatiskt på varje högtid i ditt land, stannar hela högtiden och går sedan tillbaka till din egen färg/stil/inställningar exakt som du ställt in dem. Eller välj en högtid själv — ett manuellt val stannar tills du ändrar det. Födelsedag är bara manuell.",
+    holiday_label: "Högtidstema", idle: "Viloläge", international: "Internationellt",
+    label_text: "Etiketttext (valfritt, åsidosätter tillståndsetikett)", language: "Språk", language_auto: "Auto (Home Assistant-språk)",
+    language_hint: "Auto följer ditt Home Assistant-språk. Välj ett språk för att tvinga det.", large: "Stor", lead_days: "Auto: börja så här många dagar före varje högtid",
+    lead_hint: "0 = bara på själva högtiden. 7 = en veckas uppbyggnad (standard). 30 = en hel månad.", listening: "Lyssnar", load: "Ladda",
+    look_around: "Se dig omkring vid viloläge", media_player: "Mediaspelare", medium: "Mellan",
+    minutes_idle: "minuter i viloläge", mouth_hint: "Den talande munnen visas redan medan den svarar; dessa lägger till resten av ansiktet.", mouth_toggle: "Visa en mun (leende, pratande, ledsen, platt)",
+    music: "Musik", music_hint: "Bara medan satelliten är i viloläge — röst vinner alltid.", music_toggle: "Dansa med equalizerstaplar medan musik spelas",
+    mute_entity: "Tystningsentitet (brytare / binär sensor / input boolean)", mute_hint: "På = tystad. Visas över alla satellittillstånd.", mute_label_toggle: "Visa etiketten ”Tystad”",
+    mute_toggle: "Visa tystningsstreck + märke när mikrofonen är tystad", muted: "Tystad", night_brightness: "Nattljusstyrka",
+    night_end: "Natten slutar", night_hint: "Fönster över midnatt fungerar, t.ex. 22:00 till 07:00.", night_start: "Natten börjar",
+    night_toggle: "Dimma ögonen på natten", no_presets: "Inga sparade förinställningar än. Ställ in ögonen som du vill, namnge ovan och spara.", now_playing_toggle: "Visa låttitel + artist medan det spelas",
+    offline: "Offline", peek_every: "Kika var", peek_lasts: "Kikandet varar",
+    pet_toggle: "Klappa den: tryck för glad blinkning + hjärtan", popup_hint: "För väggplattor. Överlägget visas bara medan satelliten lyssnar, tänker eller talar, plus denna fördröjning.", popup_stay: "Stanna uppe efter viloläge",
+    popup_toggle: "Gå till helskärm när satelliten vaknar", preset_builtin_loaded: "Laddade inbyggda ”{name}”. Justera den, spara sedan under eget namn.", preset_cat_desc: "Gröna kattögon som älskar att klappas",
+    preset_cat_name: "Katt", preset_christmas_desc: "Högtidsteman på Auto, varm röd glöd", preset_deleted: "Tog bort ”{name}”.",
+    preset_exists: "”{name}” finns redan — Spara ersätter den.", preset_full: "Förinställningslistan är full ({max}). Ta bort en, eller spara över ett befintligt namn.", preset_hal_desc: "Röda ögon som tar över skärmen",
+    preset_jarvis_desc: "Robotringar, cyanglöd, följer ditt finger", preset_loaded: "Laddade ”{name}”.", preset_minimal_desc: "Liten, tyst, ingen etikett",
+    preset_minimal_name: "Minimal", preset_name_first: "Ge förinställningen ett namn först.", preset_name_placeholder: "t.ex. Kök natt",
+    preset_party_desc: "Tillståndsfärger, musikdans, födelsedagstema", preset_party_name: "Fest", preset_replaced: "Ersatte ”{name}”.",
+    preset_saved: "Sparade ”{name}”.", preset_sleepy_desc: "Sömniga ögon, nattdimning, somnar, klocka", preset_sleepy_name: "Sömnig natt",
+    preset_wall_desc: "Stora popup-ögon med klocka, rum och varje extra", preset_wall_name: "Väggplatta", presets_hint: "Förinställningar sparas i detta korts inställningar, så de följer med din instrumentpanel. Att spara med ett namn du redan använt ersätter den förinställningen. Upp till {max} förinställningar.",
+    presets_load_hint: "Ett tryck laddar en inbyggd. Att ladda en förinställning ändrar bara utseende och beteende — dina satellit- och entitetsval, sparade förinställningar och demoläge förblir som de är. Justera en inbyggd, spara sedan under eget namn.", presets_save_label: "Spara nuvarande inställningar som förinställning", processing: "Tänker",
+    responding: "Talar", satellite: "Röstsatellit", satellite_hint: "Lämna tomt för att automatiskt hitta första assist_satellite.",
+    save: "Spara", sec_alert: "Varningsögon", sec_clock: "Klocka & låttitel",
+    sec_event: "Händelsebrygga", sec_greeting: "Ankomsthälsning", sec_holiday: "Högtidstema",
+    sec_label: "Etikett & demo", sec_language_country: "Språk & land", sec_look: "Utseende",
+    sec_mouth: "Mun & uttryck", sec_music: "Musikögon", sec_mute: "Tystningsöverlägg",
+    sec_night: "Nattdimning", sec_popup: "Popup-läge", sec_presets: "Förinställningar",
+    sec_satellite: "Röstsatellit", sec_sleep: "Autosömn", sec_state_colors: "Färg per tillstånd",
+    sec_tap: "Tryckåtgärder", sec_timer: "Timerögon", sec_touch: "Beröring",
+    sec_weather: "Väderögon", seconds: "sekunder", show_label: "Visa etikett",
+    show_room: "Visa rumsnamn (aktiv satellit)", size: "Storlek", sleep: "Sover",
+    sleep_after: "Sov efter", sleep_hint: "Hängande ögonlock, långsam andning, Z. Vaknar vid satellitaktivitet, varning, händelse eller tryck. Aldrig i demoläge.", sleep_toggle: "Somna efter långt viloläge",
+    small: "Liten", state_colors_hint: "Av = den enda ögonfärgen ovan (grå offline).", state_colors_toggle: "Använd olika färg för varje tillstånd",
+    style_cat: "Katt", style_robot: "Robotring", style_round: "Rund",
+    style_sleepy: "Sömnig", tap: "Tryck", timer_entity: "Timerentitet",
+    timer_hint: "Lämna tomt för att automatiskt hitta: en aktiv timer, eller en Timer list-entitet från röstsatellit (Home Assistant 2026.12).", timer_toggle: "Visa nedräkningsring + tid kvar för timers", touch_hint: "Klappning sker utöver tryckåtgärden nedan — dina tryck- / håll- / dubbeltrycksåtgärder körs fortfarande.",
+    weather: "Väder", weather_cloud: "Molnigt", weather_entity: "Väderentitet",
+    weather_fog: "Dimmigt", weather_hint: "Sol- / mån- / moln- / regn- / snö- / storm- / dim- / vindansikten. Röst, varning och musik vinner alltid.", weather_moon: "Klar natt",
+    weather_rain: "Regnigt", weather_snow: "Snöigt", weather_storm: "Stormigt",
+    weather_sun: "Soligt", weather_toggle: "Kika på vädret i viloläge", weather_wind: "Blåsigt",
+    your_presets: "Dina förinställningar",
+  },
+  da: {
+    action_more_info: "Mere info", action_navigate: "Gå til dashboardside", action_none: "Gør ingenting",
+    action_path_hint: "Stien bruges kun til ”Gå til dashboardside”. Den skal starte med / og blive inden for Home Assistant.", alert: "Alarm", alert_entity: "Alarmentitet (dørklokke, bevægelse, alarm…)",
+    alert_hint: "Viser entitetsnavnet. Lytter/tænker/taler vinder altid; alarm slår musik og inaktiv.", alert_toggle: "Blink rødt, når en alarmentitet er tændt", background: "Baggrund",
+    bg_card: "Kort", bg_transparent: "Gennemsigtig", blink_speed: "Blinkhastighed",
+    builtin_presets: "Indbyggede forudindstillinger", clock_date: "Medtag datoen", clock_hint: "Sangtitlen bruger musikøjenes medieafspiller. Lange titler ruller (medmindre reduceret bevægelse er tændt).",
+    clock_toggle: "Vis tiden under øjnene", colour_blue: "Blå", colour_green: "Grøn",
+    colour_light: "Lys", colour_purple: "Lilla", colour_sepia: "Sepia",
+    colour_theme: "Tema", country: "Land", country_auto: "Auto (Home Assistant-land)",
+    country_hint: "Auto følger dit Home Assistant-land. Højtidstemaer følger dette lands kalender.", country_hint2: "International bruger kun bredt fejrede højtider.", days: "dage",
+    delete: "Slet", demo_toggle: "Demotilstand (skifter tilstande, ignorerer satellit)", dim_idle: "Dæmp ved inaktiv",
+    double_tap: "Dobbelttryk", event: "Besked", event_hint: "Udløs denne hændelse fra en automatisering med message / expression / color-data. Se README-eksemplet.",
+    event_lasts: "Beskeden varer", event_toggle: "Lad automatiseringer lægge en besked på øjnene", event_type: "Hændelsestype",
+    expressions_toggle: "Vis udtryksbryn (glad / alert / trist)", extra_sat_hint: "Mest aktive satellit vinder: taler, så lytter, så tænker.", extra_satellites: "Ekstra satellitter (kommaadskilt, valgfrit)",
+    eye_colour: "Øjenfarve", eye_style: "Øjenstil", follow_toggle: "Øjnene følger din finger / markør",
+    glow: "Glød", greeting: "Velkommen hjem", greeting_entity: "Person / enhedstracker",
+    greeting_hint: "Hilser ved skiftet til hjemme — ikke ved første indlæsning.", greeting_lasts: "Hilsnen varer", greeting_name: "Velkommen hjem, {name}!",
+    greeting_text: "Hilsetekst (valgfrit)", greeting_text_hint: "Tom = ”Velkommen hjem, <name>!”", greeting_toggle: "Glade øjne, når nogen kommer hjem",
+    hide_idle: "Skjul ved inaktiv", hol_auto: "Auto — ændrer sig automatisk på hver højtid", hol_birthday: "Fødselsdag",
+    hol_canada_day: "Canadas nationaldag", hol_celebration: "Fejring", hol_christmas: "Jul",
+    hol_easter: "Påske", hol_halloween: "Halloween", hol_manual: "{name} (manuel)",
+    hol_new_year: "Nytår", hol_off: "Fra", hol_st_patricks: "Sankt Patricks dag",
+    hol_summer: "Sommersol", hol_thanksgiving: "Thanksgiving", hol_valentines: "Valentinsdag",
+    hol_winter: "Vintersne", hold: "Hold (langt tryk)", holiday_hint: "Fra = normale øjne (standard). Auto = temaet ændrer sig automatisk på hver højtid i dit land, bliver hele højtiden og går derefter tilbage til din egen farve/stil/indstillinger præcis som du satte dem. Eller vælg selv en enkelt højtid — et manuelt valg bliver, til du ændrer det. Fødselsdag er kun manuel.",
+    holiday_label: "Højtidstema", idle: "Inaktiv", international: "International",
+    label_text: "Etikettekst (valgfrit, tilsidesætter tilstandsetiket)", language: "Sprog", language_auto: "Auto (Home Assistant-sprog)",
+    language_hint: "Auto følger dit Home Assistant-sprog. Vælg et sprog for at tvinge det.", large: "Stor", lead_days: "Auto: start så mange dage før hver højtid",
+    lead_hint: "0 = kun på selve højtiden. 7 = en uges opbygning (standard). 30 = en hel måned.", listening: "Lytter", load: "Indlæs",
+    look_around: "Se dig omkring ved inaktiv", media_player: "Medieafspiller", medium: "Mellem",
+    minutes_idle: "minutter inaktiv", mouth_hint: "Den talende mund vises allerede under svar; disse tilføjer resten af ansigtet.", mouth_toggle: "Vis en mund (smil, talende, trist, flad)",
+    music: "Musik", music_hint: "Kun mens satellitten er inaktiv — stemme vinder altid.", music_toggle: "Dans med equalizerbjælker, mens musik spiller",
+    mute_entity: "Lydløs-entitet (kontakt / binær sensor / input boolean)", mute_hint: "Til = lydløs. Vises over enhver satellittilstand.", mute_label_toggle: "Vis etiketten ”Lydløs”",
+    mute_toggle: "Vis lydløs-streg + mærke, når mikrofonen er lydløs", muted: "Lydløs", night_brightness: "Natlysstyrke",
+    night_end: "Natten slutter", night_hint: "Vinduer over midnat virker, f.eks. 22:00 til 07:00.", night_start: "Natten starter",
+    night_toggle: "Dæmp øjnene om natten", no_presets: "Ingen gemte forudindstillinger endnu. Sæt øjnene op, som du vil, navngiv ovenfor og gem.", now_playing_toggle: "Vis sangtitel + kunstner under afspilning",
+    offline: "Offline", peek_every: "Kig hver", peek_lasts: "Kigget varer",
+    pet_toggle: "Kæl for den: tryk for glad blink + hjerter", popup_hint: "Til vægtablets. Overlejringen vises kun, mens satellitten lytter, tænker eller taler, plus denne forsinkelse.", popup_stay: "Bliv oppe efter inaktiv",
+    popup_toggle: "Gå i fuld skærm, når satellitten vågner", preset_builtin_loaded: "Indlæste indbyggede ”{name}”. Justér den, gem så under dit eget navn.", preset_cat_desc: "Grønne katteøjne, der elsker at blive kælet",
+    preset_cat_name: "Kat", preset_christmas_desc: "Højtidstemaer på Auto, varm rød glød", preset_deleted: "Slettede ”{name}”.",
+    preset_exists: "”{name}” findes allerede — Gem erstatter den.", preset_full: "Listen over forudindstillinger er fuld ({max}). Slet en, eller gem over et eksisterende navn.", preset_hal_desc: "Røde øjne, der overtager skærmen",
+    preset_jarvis_desc: "Robotringe, cyan glød, følger din finger", preset_loaded: "Indlæste ”{name}”.", preset_minimal_desc: "Lille, stille, ingen etiket",
+    preset_minimal_name: "Minimal", preset_name_first: "Giv forudindstillingen et navn først.", preset_name_placeholder: "f.eks. Køkken nat",
+    preset_party_desc: "Tilstandsfarver, musikdans, fødselsdagstema", preset_party_name: "Fest", preset_replaced: "Erstattede ”{name}”.",
+    preset_saved: "Gemte ”{name}”.", preset_sleepy_desc: "Søvnige øjne, natdæmpning, falder i søvn, ur", preset_sleepy_name: "Søvnig nat",
+    preset_wall_desc: "Store popup-øjne med ur, rum og hver ekstra", preset_wall_name: "Vægtablet", presets_hint: "Forudindstillinger gemmes i dette korts indstillinger, så de følger med dit dashboard. Gemning med et navn, du allerede har brugt, erstatter den forudindstilling. Op til {max} forudindstillinger.",
+    presets_load_hint: "Et tryk indlæser en indbygget. Indlæsning af enhver forudindstilling ændrer kun udseende og adfærd — dine satellit- og entitetsvalg, gemte forudindstillinger og demotilstand forbliver som de er. Justér en indbygget, gem så under dit eget navn.", presets_save_label: "Gem de nuværende indstillinger som forudindstilling", processing: "Tænker",
+    responding: "Taler", satellite: "Stemmesatellit", satellite_hint: "Lad tom for automatisk at finde den første assist_satellite.",
+    save: "Gem", sec_alert: "Alarmøjne", sec_clock: "Ur & sangtitel",
+    sec_event: "Hændelsesbro", sec_greeting: "Ankomsthilsen", sec_holiday: "Højtidstema",
+    sec_label: "Etiket & demo", sec_language_country: "Sprog & land", sec_look: "Udseende",
+    sec_mouth: "Mund & udtryk", sec_music: "Musikøjne", sec_mute: "Lydløs-overlejring",
+    sec_night: "Natdæmpning", sec_popup: "Popup-tilstand", sec_presets: "Forudindstillinger",
+    sec_satellite: "Stemmesatellit", sec_sleep: "Autosøvn", sec_state_colors: "Farve pr. tilstand",
+    sec_tap: "Trykhandlinger", sec_timer: "Timerøjne", sec_touch: "Berøring",
+    sec_weather: "Vejrøjne", seconds: "sekunder", show_label: "Vis etiket",
+    show_room: "Vis rumnavn (aktiv satellit)", size: "Størrelse", sleep: "Sover",
+    sleep_after: "Sov efter", sleep_hint: "Hængende øjenlåg, langsom vejrtrækning, Z. Vågner ved satellitaktivitet, alarm, hændelse eller tryk. Aldrig i demotilstand.", sleep_toggle: "Fald i søvn efter lang inaktivitet",
+    small: "Lille", state_colors_hint: "Fra = den ene øjenfarve ovenfor (grå offline).", state_colors_toggle: "Brug en anden farve til hver tilstand",
+    style_cat: "Kat", style_robot: "Robotring", style_round: "Rund",
+    style_sleepy: "Søvnig", tap: "Tryk", timer_entity: "Timerentitet",
+    timer_hint: "Lad tom for automatisk at finde: en aktiv timer eller en Timer list-entitet fra stemmesatellit (Home Assistant 2026.12).", timer_toggle: "Vis nedtællingsring + tid tilbage for timere", touch_hint: "Kælen sker ud over trykhandlingen nedenfor — dine tryk- / hold- / dobbelttrykhandlinger kører stadig.",
+    weather: "Vejr", weather_cloud: "Overskyet", weather_entity: "Vejrentitet",
+    weather_fog: "Tåget", weather_hint: "Sol- / måne- / sky- / regn- / sne- / storm- / tåge- / vindansigter. Stemme, alarm og musik vinder altid.", weather_moon: "Klar nat",
+    weather_rain: "Regnfuldt", weather_snow: "Snefuldt", weather_storm: "Stormfuldt",
+    weather_sun: "Solrigt", weather_toggle: "Kig på vejret ved inaktiv", weather_wind: "Blæsende",
+    your_presets: "Dine forudindstillinger",
+  },
+  nb: {
+    action_more_info: "Mer info", action_navigate: "Gå til dashbordside", action_none: "Gjør ingenting",
+    action_path_hint: "Stien brukes bare for «Gå til dashbordside». Den må starte med / og bli innenfor Home Assistant.", alert: "Varsel", alert_entity: "Varselentitet (dørklokke, bevegelse, alarm…)",
+    alert_hint: "Viser entitetsnavnet. Lytter/tenker/snakker vinner alltid; varsel slår musikk og inaktiv.", alert_toggle: "Blink rødt når en varselentitet er på", background: "Bakgrunn",
+    bg_card: "Kort", bg_transparent: "Gjennomsiktig", blink_speed: "Blinkehastighet",
+    builtin_presets: "Innebygde forhåndsinnstillinger", clock_date: "Ta med datoen", clock_hint: "Sangtittelen bruker musikkøynenes mediespiller. Lange titler ruller (med mindre redusert bevegelse er på).",
+    clock_toggle: "Vis tiden under øynene", colour_blue: "Blå", colour_green: "Grønn",
+    colour_light: "Lys", colour_purple: "Lilla", colour_sepia: "Sepia",
+    colour_theme: "Tema", country: "Land", country_auto: "Auto (Home Assistant-land)",
+    country_hint: "Auto følger Home Assistant-landet ditt. Høytidstemaer følger dette landets kalender.", country_hint2: "Internasjonalt bruker bare bredt feirede høytider.", days: "dager",
+    delete: "Slett", demo_toggle: "Demomodus (sykler tilstander, ignorerer satellitt)", dim_idle: "Demp ved inaktiv",
+    double_tap: "Dobbelttrykk", event: "Melding", event_hint: "Utløs denne hendelsen fra en automatisering med message / expression / color-data. Se README-eksemplet.",
+    event_lasts: "Meldingen varer", event_toggle: "La automatiseringer legge en melding på øynene", event_type: "Hendelsestype",
+    expressions_toggle: "Vis uttrykksbryn (glad / alert / trist)", extra_sat_hint: "Mest aktive satellitt vinner: snakker, så lytter, så tenker.", extra_satellites: "Ekstra satellitter (kommadelt, valgfritt)",
+    eye_colour: "Øyenfarge", eye_style: "Øyenstil", follow_toggle: "Øynene følger fingeren / markøren din",
+    glow: "Glød", greeting: "Velkommen hjem", greeting_entity: "Person / enhetssporer",
+    greeting_hint: "Hilser ved overgangen til hjemme — ikke ved første lasting.", greeting_lasts: "Hilsenen varer", greeting_name: "Velkommen hjem, {name}!",
+    greeting_text: "Hilsetekst (valgfritt)", greeting_text_hint: "Tom = «Velkommen hjem, <name>!»", greeting_toggle: "Glade øyne når noen kommer hjem",
+    hide_idle: "Skjul ved inaktiv", hol_auto: "Auto — endres automatisk på hver høytid", hol_birthday: "Bursdag",
+    hol_canada_day: "Canadas nasjonaldag", hol_celebration: "Feiring", hol_christmas: "Jul",
+    hol_easter: "Påske", hol_halloween: "Halloween", hol_manual: "{name} (manuell)",
+    hol_new_year: "Nyttår", hol_off: "Av", hol_st_patricks: "St. Patricks dag",
+    hol_summer: "Sommersol", hol_thanksgiving: "Thanksgiving", hol_valentines: "Valentinsdagen",
+    hol_winter: "Vintersnø", hold: "Hold (langt trykk)", holiday_hint: "Av = normale øyne (standard). Auto = temaet endres automatisk på hver høytid i landet ditt, blir hele høytiden og går deretter tilbake til din egen farge/stil/innstillinger nøyaktig som du satte dem. Eller velg selv én høytid — et manuelt valg blir til du endrer det. Bursdag er bare manuell.",
+    holiday_label: "Høytidstema", idle: "Inaktiv", international: "Internasjonalt",
+    label_text: "Etikettekst (valgfritt, overstyrer tilstandsetikett)", language: "Språk", language_auto: "Auto (Home Assistant-språk)",
+    language_hint: "Auto følger Home Assistant-språket ditt. Velg et språk for å tvinge det.", large: "Stor", lead_days: "Auto: start så mange dager før hver høytid",
+    lead_hint: "0 = bare på selve høytiden. 7 = en ukes oppbygging (standard). 30 = en hel måned.", listening: "Lytter", load: "Last",
+    look_around: "Se deg rundt ved inaktiv", media_player: "Mediespiller", medium: "Middels",
+    minutes_idle: "minutter inaktiv", mouth_hint: "Den snakkende munnen vises allerede under svar; disse legger til resten av ansiktet.", mouth_toggle: "Vis en munn (smil, snakkende, trist, flat)",
+    music: "Musikk", music_hint: "Bare mens satellitten er inaktiv — stemme vinner alltid.", music_toggle: "Dans med equalizerstolper mens musikk spiller",
+    mute_entity: "Demp-entitet (bryter / binær sensor / input boolean)", mute_hint: "På = dempet. Vises over enhver satellitttilstand.", mute_label_toggle: "Vis etiketten «Dempet»",
+    mute_toggle: "Vis dempestrek + merke når mikrofonen er dempet", muted: "Dempet", night_brightness: "Nattlysstyrke",
+    night_end: "Natten slutter", night_hint: "Vinduer over midnatt virker, f.eks. 22:00 til 07:00.", night_start: "Natten starter",
+    night_toggle: "Demp øynene om natten", no_presets: "Ingen lagrede forhåndsinnstillinger ennå. Sett øynene opp som du vil, gi navn over og lagre.", now_playing_toggle: "Vis sangtittel + artist under avspilling",
+    offline: "Offline", peek_every: "Kikk hver", peek_lasts: "Kikket varer",
+    pet_toggle: "Kjæl med den: trykk for glad blinking + hjerter", popup_hint: "For veggnettbrett. Overlegget vises bare mens satellitten lytter, tenker eller snakker, pluss denne forsinkelsen.", popup_stay: "Bli oppe etter inaktiv",
+    popup_toggle: "Gå i fullskjerm når satellitten våkner", preset_builtin_loaded: "Lastet innebygd «{name}». Juster den, lagre så under eget navn.", preset_cat_desc: "Grønne katteøyne som elsker kjæling",
+    preset_cat_name: "Katt", preset_christmas_desc: "Høytidstemaer på Auto, varm rød glød", preset_deleted: "Slettet «{name}».",
+    preset_exists: "«{name}» finnes allerede — Lagre erstatter den.", preset_full: "Listen over forhåndsinnstillinger er full ({max}). Slett én, eller lagre over et eksisterende navn.", preset_hal_desc: "Røde øyne som tar over skjermen",
+    preset_jarvis_desc: "Robotringer, cyan glød, følger fingeren din", preset_loaded: "Lastet «{name}».", preset_minimal_desc: "Liten, stille, ingen etikett",
+    preset_minimal_name: "Minimal", preset_name_first: "Gi forhåndsinnstillingen et navn først.", preset_name_placeholder: "f.eks. Kjøkken natt",
+    preset_party_desc: "Tilstandsfarger, musikkdans, bursdagstema", preset_party_name: "Fest", preset_replaced: "Erstattet «{name}».",
+    preset_saved: "Lagret «{name}».", preset_sleepy_desc: "Søvnige øyne, nattdemping, sovner, klokke", preset_sleepy_name: "Søvnig natt",
+    preset_wall_desc: "Store popup-øyne med klokke, rom og hver ekstra", preset_wall_name: "Veggnettbrett", presets_hint: "Forhåndsinnstillinger lagres i dette kortets innstillinger, så de følger dashbordet ditt. Lagring med et navn du allerede har brukt erstatter den forhåndsinnstillingen. Opptil {max} forhåndsinnstillinger.",
+    presets_load_hint: "Ett trykk laster en innebygd. Lasting av enhver forhåndsinnstilling endrer bare utseende og atferd — satellitt- og entitetsvalgene dine, lagrede forhåndsinnstillinger og demomodus forblir som de er. Juster en innebygd, lagre så under eget navn.", presets_save_label: "Lagre gjeldende innstillinger som forhåndsinnstilling", processing: "Tenker",
+    responding: "Snakker", satellite: "Stemmesatellitt", satellite_hint: "La tom for automatisk å finne den første assist_satellite.",
+    save: "Lagre", sec_alert: "Varseløyne", sec_clock: "Klokke & sangtittel",
+    sec_event: "Hendelsesbro", sec_greeting: "Ankomsthilsen", sec_holiday: "Høytidstema",
+    sec_label: "Etikett & demo", sec_language_country: "Språk & land", sec_look: "Utseende",
+    sec_mouth: "Munn & uttrykk", sec_music: "Musikkøyne", sec_mute: "Demp-overlegg",
+    sec_night: "Nattdemping", sec_popup: "Popup-modus", sec_presets: "Forhåndsinnstillinger",
+    sec_satellite: "Stemmesatellitt", sec_sleep: "Autosøvn", sec_state_colors: "Farge per tilstand",
+    sec_tap: "Trykkhandlinger", sec_timer: "Timerøyne", sec_touch: "Berøring",
+    sec_weather: "Værøyne", seconds: "sekunder", show_label: "Vis etikett",
+    show_room: "Vis romnavn (aktiv satellitt)", size: "Størrelse", sleep: "Sover",
+    sleep_after: "Sov etter", sleep_hint: "Hengende øyelokk, langsom pust, Z. Våkner ved satellittaktivitet, varsel, hendelse eller trykk. Aldri i demomodus.", sleep_toggle: "Sovne etter lang inaktivitet",
+    small: "Liten", state_colors_hint: "Av = den ene øyenfargen over (grå offline).", state_colors_toggle: "Bruk en annen farge for hver tilstand",
+    style_cat: "Katt", style_robot: "Robotring", style_round: "Rund",
+    style_sleepy: "Søvnig", tap: "Trykk", timer_entity: "Timerentitet",
+    timer_hint: "La tom for automatisk å finne: en aktiv timer, eller en Timer list-entitet fra stemmesatellitt (Home Assistant 2026.12).", timer_toggle: "Vis nedtellingsring + tid igjen for timere", touch_hint: "Kjæling skjer i tillegg til trykkhandlingen under — trykk- / hold- / dobbelttrykkhandlingene dine kjøres fortsatt.",
+    weather: "Vær", weather_cloud: "Overskyet", weather_entity: "Værentitet",
+    weather_fog: "Tåkete", weather_hint: "Sol- / måne- / sky- / regn- / snø- / storm- / tåke- / vindansikter. Stemme, varsel og musikk vinner alltid.", weather_moon: "Klar natt",
+    weather_rain: "Regnfullt", weather_snow: "Snøfullt", weather_storm: "Stormfullt",
+    weather_sun: "Solrikt", weather_toggle: "Kikk på været ved inaktiv", weather_wind: "Blåsende",
+    your_presets: "Dine forhåndsinnstillinger",
+  },
+  fi: {
+    action_more_info: "Lisätiedot", action_navigate: "Siirry kojelaudan sivulle", action_none: "Älä tee mitään",
+    action_path_hint: "Polkua käytetään vain kohdassa ”Siirry kojelaudan sivulle”. Sen on alettava / ja pysyttävä Home Assistantissa.", alert: "Hälytys", alert_entity: "Hälytysentiteetti (ovikello, liike, hälytys…)",
+    alert_hint: "Näyttää entiteetin nimen. Kuuntelee/ajattelee/puhuu voittavat aina; hälytys voittaa musiikin ja lepotilan.", alert_toggle: "Vilkuta punaisena, kun hälytysentiteetti on päällä", background: "Tausta",
+    bg_card: "Kortti", bg_transparent: "Läpinäkyvä", blink_speed: "Vilkutusnopeus",
+    builtin_presets: "Sisäänrakennetut esiasetukset", clock_date: "Sisällytä päivämäärä", clock_hint: "Kappaleen nimi käyttää musiikkisilmien mediasoitinta. Pitkät nimet vierivät (ellei vähennetty liike ole päällä).",
+    clock_toggle: "Näytä aika silmien alla", colour_blue: "Sininen", colour_green: "Vihreä",
+    colour_light: "Vaalea", colour_purple: "Violetti", colour_sepia: "Seepia",
+    colour_theme: "Teema", country: "Maa", country_auto: "Automaattinen (Home Assistantin maa)",
+    country_hint: "Automaattinen seuraa Home Assistant -maatasi. Juhlapyhäteemat seuraavat tämän maan kalenteria.", country_hint2: "Kansainvälinen käyttää vain laajasti juhlittuja juhlapyhiä.", days: "päivää",
+    delete: "Poista", demo_toggle: "Demotila (kierrättää tiloja, ohittaa satelliitin)", dim_idle: "Himmennä lepotilassa",
+    double_tap: "Kaksoisnapautus", event: "Viesti", event_hint: "Laukaise tämä tapahtuma automaatiosta message / expression / color -tiedoilla. Katso README-esimerkki.",
+    event_lasts: "Viesti kestää", event_toggle: "Anna automaatioiden laittaa viesti silmille", event_type: "Tapahtumatyyppi",
+    expressions_toggle: "Näytä ilmekulmakarvat (iloinen / valpas / surullinen)", extra_sat_hint: "Aktiivisin satelliitti voittaa: puhuu, sitten kuuntelee, sitten ajattelee.", extra_satellites: "Lisäsatelliitit (pilkuilla erotettu, valinnainen)",
+    eye_colour: "Silmien väri", eye_style: "Silmien tyyli", follow_toggle: "Silmät seuraavat sormeasi / kursoria",
+    glow: "Hehku", greeting: "Tervetuloa kotiin", greeting_entity: "Henkilö / laiteseuranta",
+    greeting_hint: "Tervehtii kotiin siirtyessä — ei ensimmäisellä latauksella.", greeting_lasts: "Tervehdys kestää", greeting_name: "Tervetuloa kotiin, {name}!",
+    greeting_text: "Tervehdysteksti (valinnainen)", greeting_text_hint: "Tyhjä = ”Tervetuloa kotiin, <name>!”", greeting_toggle: "Iloiset silmät, kun joku tulee kotiin",
+    hide_idle: "Piilota lepotilassa", hol_auto: "Automaattinen — vaihtuu automaattisesti jokaisena juhlapyhänä", hol_birthday: "Syntymäpäivä",
+    hol_canada_day: "Kanadan päivä", hol_celebration: "Juhla", hol_christmas: "Joulu",
+    hol_easter: "Pääsiäinen", hol_halloween: "Halloween", hol_manual: "{name} (manuaalinen)",
+    hol_new_year: "Uusivuosi", hol_off: "Pois", hol_st_patricks: "Pyhän Patrickin päivä",
+    hol_summer: "Kesäaurinko", hol_thanksgiving: "Kiitospäivä", hol_valentines: "Ystävänpäivä",
+    hol_winter: "Talvilumi", hold: "Pito (pitkä painallus)", holiday_hint: "Pois = normaalit silmät (oletus). Automaattinen = teema vaihtuu automaattisesti jokaisena juhlapyhänä maassasi, pysyy koko juhlapyhän ja palaa sitten omaan väriisi/tyyliisi/asetuksiisi täsmälleen niin kuin asetit ne. Tai valitse itse yksi juhlapyhä — manuaalinen valinta pysyy, kunnes muutat sen. Syntymäpäivä on vain manuaalinen.",
+    holiday_label: "Juhlapyhäteema", idle: "Lepotila", international: "Kansainvälinen",
+    label_text: "Tunnisteteksti (valinnainen, korvaa tilatunnisteen)", language: "Kieli", language_auto: "Automaattinen (Home Assistantin kieli)",
+    language_hint: "Automaattinen seuraa Home Assistant -kieltäsi. Valitse kieli pakottaaksesi sen.", large: "Suuri", lead_days: "Automaattinen: aloita näin monta päivää ennen jokaista juhlapyhää",
+    lead_hint: "0 = vain itse juhlapyhänä. 7 = viikon rakentelu (oletus). 30 = koko kuukausi.", listening: "Kuuntelee", load: "Lataa",
+    look_around: "Katsele ympärille lepotilassa", media_player: "Mediasoitin", medium: "Keskikokoinen",
+    minutes_idle: "minuuttia lepotilassa", mouth_hint: "Puhuva suu näkyy jo vastattaessa; nämä lisäävät loput kasvoista.", mouth_toggle: "Näytä suu (hymy, puhuva, surullinen, tasainen)",
+    music: "Musiikki", music_hint: "Vain satelliitin ollessa lepotilassa — ääni voittaa aina.", music_toggle: "Tanssi taajuuskorjainpalkeilla musiikin soidessa",
+    mute_entity: "Mykistysentiteetti (kytkin / binäärianturi / syöte-boolean)", mute_hint: "Päällä = mykistetty. Näkyy minkä tahansa satelliittitilan päällä.", mute_label_toggle: "Näytä tunniste ”Mykistetty”",
+    mute_toggle: "Näytä mykistysviiva + merkki, kun mikrofoni on mykistetty", muted: "Mykistetty", night_brightness: "Yökirkkaus",
+    night_end: "Yö päättyy", night_hint: "Keskiyön yli menevät ikkunat toimivat, esim. 22:00–07:00.", night_start: "Yö alkaa",
+    night_toggle: "Himmennä silmät yöllä", no_presets: "Ei vielä tallennettuja esiasetuksia. Aseta silmät haluamallasi tavalla, nimeä yllä ja tallenna.", now_playing_toggle: "Näytä kappaleen nimi + esittäjä toiston aikana",
+    offline: "Offline", peek_every: "Kurkkia välein", peek_lasts: "Kurkkiminen kestää",
+    pet_toggle: "Silittely: napauta iloista vilkutusta + sydämiä varten", popup_hint: "Seinätableteille. Peittokuva näkyy vain satelliitin kuunnellessa, ajatellessa tai puhuessa, plus tämä viive.", popup_stay: "Pysy ylhäällä lepotilaan siirtymisen jälkeen",
+    popup_toggle: "Siirry koko näyttöön satelliitin herätessä", preset_builtin_loaded: "Ladattiin sisäänrakennettu ”{name}”. Säädä sitä, tallenna sitten omalla nimelläsi.", preset_cat_desc: "Vihreät kissansilmät, jotka rakastavat silittelyä",
+    preset_cat_name: "Kissa", preset_christmas_desc: "Juhlapyhäteemat automaattisena, lämmin punainen hehku", preset_deleted: "Poistettiin ”{name}”.",
+    preset_exists: "”{name}” on jo olemassa — Tallenna korvaa sen.", preset_full: "Esiasetuslista on täynnä ({max}). Poista yksi tai tallenna olemassa olevan nimen päälle.", preset_hal_desc: "Punaiset silmät, jotka ottavat näytön haltuun",
+    preset_jarvis_desc: "Robottirenkaat, syaani hehku, seuraa sormeasi", preset_loaded: "Ladattiin ”{name}”.", preset_minimal_desc: "Pieni, hiljainen, ei tunnistetta",
+    preset_minimal_name: "Minimaalinen", preset_name_first: "Anna esiasetukselle ensin nimi.", preset_name_placeholder: "esim. Keittiö yö",
+    preset_party_desc: "Tilavärit, musiikkitanssi, syntymäpäiväteema", preset_party_name: "Juhlat", preset_replaced: "Korvattiin ”{name}”.",
+    preset_saved: "Tallennettiin ”{name}”.", preset_sleepy_desc: "Uniset silmät, yöhimmennys, nukahtaa, kello", preset_sleepy_name: "Uninen yö",
+    preset_wall_desc: "Suuret ponnahdussilmät kellolla, huoneella ja kaikilla lisäosilla", preset_wall_name: "Seinätabletti", presets_hint: "Esiasetukset tallennetaan tämän kortin asetuksiin, joten ne kulkevat kojelautasi mukana. Tallentaminen jo käyttämälläsi nimellä korvaa kyseisen esiasetuksen. Enintään {max} esiasetusta.",
+    presets_load_hint: "Yksi napautus lataa sisäänrakennetun. Minkä tahansa esiasetuksen lataaminen muuttaa vain ulkonäköä ja käyttäytymistä — satelliitti- ja entiteettivalintasi, tallennetut esiasetukset ja demotila pysyvät ennallaan. Säädä sisäänrakennettua, tallenna sitten omalla nimelläsi.", presets_save_label: "Tallenna nykyiset asetukset esiasetukseksi", processing: "Ajattelee",
+    responding: "Puhuu", satellite: "Äänisatelliitti", satellite_hint: "Jätä tyhjäksi löytääksesi automaattisesti ensimmäisen assist_satellite.",
+    save: "Tallenna", sec_alert: "Hälytyssilmät", sec_clock: "Kello ja kappaleen nimi",
+    sec_event: "Tapahtumasilta", sec_greeting: "Saapumistervehdys", sec_holiday: "Juhlapyhäteema",
+    sec_label: "Tunniste ja demo", sec_language_country: "Kieli ja maa", sec_look: "Ulkonäkö",
+    sec_mouth: "Suu ja ilmeet", sec_music: "Musiikkisilmät", sec_mute: "Mykistyspeittokuva",
+    sec_night: "Yöhimmennys", sec_popup: "Ponnahdustila", sec_presets: "Esiasetukset",
+    sec_satellite: "Äänisatelliitti", sec_sleep: "Automaattinen uni", sec_state_colors: "Väri tilaa kohti",
+    sec_tap: "Napautustoiminnot", sec_timer: "Ajastinsilmät", sec_touch: "Kosketus",
+    sec_weather: "Sääsilmät", seconds: "sekuntia", show_label: "Näytä tunniste",
+    show_room: "Näytä huoneen nimi (aktiivinen satelliitti)", size: "Koko", sleep: "Nukkuu",
+    sleep_after: "Nuku jälkeen", sleep_hint: "Roikkuvat silmäluomet, hidas hengitys, Z. Herää satelliittiaktiivisuuteen, hälytykseen, tapahtumaan tai napautukseen. Ei koskaan demotilassa.", sleep_toggle: "Nukahda pitkän lepotilan jälkeen",
+    small: "Pieni", state_colors_hint: "Pois = yllä oleva yksi silmien väri (harmaa offline-tilassa).", state_colors_toggle: "Käytä eri väriä jokaiselle tilalle",
+    style_cat: "Kissa", style_robot: "Robottirengas", style_round: "Pyöreä",
+    style_sleepy: "Uninen", tap: "Napautus", timer_entity: "Ajastinentiteetti",
+    timer_hint: "Jätä tyhjäksi löytääksesi automaattisesti: aktiivisen ajastimen tai äänisatelliitin Timer list -entiteetin (Home Assistant 2026.12).", timer_toggle: "Näytä lähtölaskentarengas + jäljellä oleva aika ajastimille", touch_hint: "Silittely tapahtuu alla olevan napautustoiminnon lisäksi — napautus- / pito- / kaksoisnapautustoimintosi suoritetaan silti.",
+    weather: "Sää", weather_cloud: "Pilvinen", weather_entity: "Sääentiteetti",
+    weather_fog: "Sumuinen", weather_hint: "Aurinko- / kuu- / pilvi- / sade- / lumi- / myrsky- / sumu- / tuulikasvot. Ääni, hälytys ja musiikki voittavat aina.", weather_moon: "Kirkas yö",
+    weather_rain: "Sateinen", weather_snow: "Luminen", weather_storm: "Myrskyinen",
+    weather_sun: "Aurinkoinen", weather_toggle: "Kurkkia säätä lepotilassa", weather_wind: "Tuulinen",
+    your_presets: "Omat esiasetukset",
+  },
+  cs: {
+    action_more_info: "Více informací", action_navigate: "Přejít na stránku panelu", action_none: "Nic nedělat",
+    action_path_hint: "Cesta se používá jen pro „Přejít na stránku panelu“. Musí začínat / a zůstat v Home Assistant.", alert: "Výstraha", alert_entity: "Entita výstrahy (zvonek, pohyb, alarm…)",
+    alert_hint: "Zobrazí název entity. Poslech/přemýšlení/mluvení mají stále přednost; výstraha má přednost před hudbou a nečinností.", alert_toggle: "Blikat červeně, když je entita výstrahy zapnutá", background: "Pozadí",
+    bg_card: "Karta", bg_transparent: "Průhledné", blink_speed: "Rychlost mrkání",
+    builtin_presets: "Vestavěné předvolby", clock_date: "Zahrnout datum", clock_hint: "Název skladby používá přehrávač médií pro hudební oči. Dlouhé názvy rolují (pokud není zapnuté omezení pohybu).",
+    clock_toggle: "Zobrazit čas pod očima", colour_blue: "Modrá", colour_green: "Zelená",
+    colour_light: "Světlá", colour_purple: "Fialová", colour_sepia: "Sépie",
+    colour_theme: "Motiv", country: "Země", country_auto: "Automaticky (země v Home Assistant)",
+    country_hint: "Automaticky sleduje zemi v Home Assistant. Sváteční motivy sledují kalendář této země.", country_hint2: "Mezinárodní používá jen široce slavené svátky.", days: "dní",
+    delete: "Smazat", demo_toggle: "Demo režim (střídá stavy, ignoruje satelit)", dim_idle: "Ztlumit při nečinnosti",
+    double_tap: "Dvojité klepnutí", event: "Zpráva", event_hint: "Spusťte tuto událost z automatizace s daty message / expression / color. Viz příklad v README.",
+    event_lasts: "Zpráva trvá", event_toggle: "Dovolit automatizacím zobrazit zprávu na očích", event_type: "Typ události",
+    expressions_toggle: "Zobrazit obočí výrazů (šťastné / výstražné / smutné)", extra_sat_hint: "Vyhrává nejaktivnější satelit: mluvení, pak poslech, pak přemýšlení.", extra_satellites: "Další satelity (oddělené čárkou, volitelné)",
+    eye_colour: "Barva očí", eye_style: "Styl očí", follow_toggle: "Oči sledují prst / kurzor",
+    glow: "Záře", greeting: "Vítejte doma", greeting_entity: "Osoba / sledovač zařízení",
+    greeting_hint: "Pozdraví při změně na doma — ne při prvním načtení.", greeting_lasts: "Pozdrav trvá", greeting_name: "Vítejte doma, {name}!",
+    greeting_text: "Text pozdravu (volitelný)", greeting_text_hint: "Prázdné = „Vítejte doma, <name>!“", greeting_toggle: "Šťastné oči, když někdo přijde domů",
+    hide_idle: "Skrýt při nečinnosti", hol_auto: "Automaticky — mění se automaticky o každém svátku", hol_birthday: "Narozeniny",
+    hol_canada_day: "Den Kanady", hol_celebration: "Oslava", hol_christmas: "Vánoce",
+    hol_easter: "Velikonoce", hol_halloween: "Halloween", hol_manual: "{name} (ručně)",
+    hol_new_year: "Nový rok", hol_off: "Vypnuto", hol_st_patricks: "Den svatého Patrika",
+    hol_summer: "Letní slunce", hol_thanksgiving: "Den díkůvzdání", hol_valentines: "Valentýn",
+    hol_winter: "Zimní sníh", hold: "Podržení (dlouhé stisknutí)", holiday_hint: "Vypnuto = normální oči (výchozí). Automaticky = motiv se mění automaticky o každém svátku ve vaší zemi, zůstane po celý svátek a pak se vrátí přesně k vaší barvě/stylu/nastavení, jak jste je nastavili. Nebo si vyberte jeden svátek sami — ruční volba zůstane, dokud ji nezměníte. Narozeniny jsou jen ručně.",
+    holiday_label: "Sváteční motiv", idle: "Nečinný", international: "Mezinárodní",
+    label_text: "Text štítku (volitelný, přepíše štítek stavu)", language: "Jazyk", language_auto: "Automaticky (jazyk Home Assistant)",
+    language_hint: "Automaticky sleduje jazyk Home Assistant. Vyberte jazyk pro vynucení.", large: "Velká", lead_days: "Automaticky: začít tolik dní před každým svátkem",
+    lead_hint: "0 = jen o samotném svátku. 7 = týden příprav (výchozí). 30 = celý měsíc.", listening: "Poslouchá", load: "Načíst",
+    look_around: "Rozhlížet se při nečinnosti", media_player: "Přehrávač médií", medium: "Střední",
+    minutes_idle: "minut nečinnosti", mouth_hint: "Mluvící ústa se už zobrazují při odpovídání; toto přidá zbytek obličeje.", mouth_toggle: "Zobrazit ústa (úsměv, mluvení, smutná, rovná)",
+    music: "Hudba", music_hint: "Jen když je satelit nečinný — hlas má vždy přednost.", music_toggle: "Tančit s pruhy ekvalizéru, když hraje hudba",
+    mute_entity: "Entita ztlumení (spínač / binární senzor / vstupní boolean)", mute_hint: "Zapnuto = ztlumeno. Zobrazuje se přes jakýkoli stav satelitu.", mute_label_toggle: "Zobrazit štítek „Ztlumeno“",
+    mute_toggle: "Zobrazit přeškrtnutí a odznak, když je mikrofon ztlumený", muted: "Ztlumeno", night_brightness: "Noční jas",
+    night_end: "Noc končí", night_hint: "Přes noc to funguje, např. 22:00 až 07:00.", night_start: "Noc začíná",
+    night_toggle: "Ztlumit oči v noci", no_presets: "Zatím žádné uložené předvolby. Nastavte oči, jak se vám líbí, pojmenujte je výše a uložte.", now_playing_toggle: "Zobrazit název skladby + interpreta při přehrávání",
+    offline: "Offline", peek_every: "Nakouknout každých", peek_lasts: "Nakouknutí trvá",
+    pet_toggle: "Pohladit: klepněte pro šťastné mrknutí + srdíčka", popup_hint: "Pro nástěnné tablety. Překrytí se zobrazuje jen když satelit poslouchá, přemýšlí nebo mluví, plus toto zpoždění.", popup_stay: "Zůstat po přechodu do nečinnosti",
+    popup_toggle: "Přejít na celou obrazovku, když se satelit probudí", preset_builtin_loaded: "Načtena vestavěná „{name}“. Upravte ji a uložte pod vlastním názvem.", preset_cat_desc: "Zelené kočičí oči, které milují pohlazení",
+    preset_cat_name: "Kočka", preset_christmas_desc: "Sváteční motivy automaticky, teplá červená záře", preset_deleted: "Smazáno „{name}“.",
+    preset_exists: "„{name}“ už existuje — Uložit ji nahradí.", preset_full: "Seznam předvoleb je plný ({max}). Smažte jednu, nebo uložte přes existující název.", preset_hal_desc: "Červené oči, které ovládnou obrazovku",
+    preset_jarvis_desc: "Robotické kruhy, azurová záře, sleduje prst", preset_loaded: "Načteno „{name}“.", preset_minimal_desc: "Malé, tiché, bez štítku",
+    preset_minimal_name: "Minimalistická", preset_name_first: "Nejprve dejte předvolbě název.", preset_name_placeholder: "např. Kuchyně v noci",
+    preset_party_desc: "Barvy stavů, hudební tanec, narozeninový motiv", preset_party_name: "Párty", preset_replaced: "Nahrazeno „{name}“.",
+    preset_saved: "Uloženo „{name}“.", preset_sleepy_desc: "Ospalé oči, noční ztlumení, usíná, hodiny", preset_sleepy_name: "Ospalá noc",
+    preset_wall_desc: "Velké vyskakovací oči s hodinami, místností a každou extra funkcí", preset_wall_name: "Nástěnný tablet", presets_hint: "Předvolby jsou uložené v nastavení této karty, takže cestují s vaším panelem. Uložení s už použitým názvem nahradí tu předvolbu. Až {max} předvoleb.",
+    presets_load_hint: "Jedno klepnutí načte vestavěnou. Načtení jakékoli předvolby změní jen vzhled a chování — vaše volby satelitu a entit, uložené předvolby a demo režim zůstanou. Upravte vestavěnou a uložte pod vlastním názvem.", presets_save_label: "Uložit aktuální nastavení jako předvolbu", processing: "Přemýšlí",
+    responding: "Mluví", satellite: "Hlasový satelit", satellite_hint: "Nechte prázdné pro automatické nalezení prvního assist_satellite.",
+    save: "Uložit", sec_alert: "Výstražné oči", sec_clock: "Hodiny a název skladby",
+    sec_event: "Most událostí", sec_greeting: "Pozdrav při příchodu", sec_holiday: "Sváteční motiv",
+    sec_label: "Štítek a demo", sec_language_country: "Jazyk a země", sec_look: "Vzhled",
+    sec_mouth: "Ústa a výrazy", sec_music: "Hudební oči", sec_mute: "Překrytí ztlumení",
+    sec_night: "Noční ztlumení", sec_popup: "Vyskakovací režim", sec_presets: "Předvolby",
+    sec_satellite: "Hlasový satelit", sec_sleep: "Automatické uspání", sec_state_colors: "Barva podle stavu",
+    sec_tap: "Akce klepnutí", sec_timer: "Oči časovače", sec_touch: "Dotyk",
+    sec_weather: "Oči počasí", seconds: "sekund", show_label: "Zobrazit štítek",
+    show_room: "Zobrazit název místnosti (aktivní satelit)", size: "Velikost", sleep: "Spí",
+    sleep_after: "Usnout po", sleep_hint: "Klesající víčka, pomalé dýchání, Z. Probudí se při aktivitě satelitu, výstraze, události nebo klepnutí. Nikdy v demo režimu.", sleep_toggle: "Usnout po dlouhé nečinnosti",
+    small: "Malá", state_colors_hint: "Vypnuto = jedna barva očí výše (šedá offline).", state_colors_toggle: "Použít jinou barvu pro každý stav",
+    style_cat: "Kočka", style_robot: "Robotický kruh", style_round: "Kulaté",
+    style_sleepy: "Ospalé", tap: "Klepnutí", timer_entity: "Entita časovače",
+    timer_hint: "Nechte prázdné pro automatické nalezení: aktivní časovač, nebo entita Timer list hlasového satelitu (Home Assistant 2026.12).", timer_toggle: "Zobrazit kruh odpočtu + zbývající čas pro časovače", touch_hint: "Hlazení probíhá navíc k akci klepnutí níže — vaše akce klepnutí / podržení / dvojitého klepnutí stále běží.",
+    weather: "Počasí", weather_cloud: "Zataženo", weather_entity: "Entita počasí",
+    weather_fog: "Mlha", weather_hint: "Obličeje slunce / měsíce / mraku / deště / sněhu / bouřky / mlhy / větru. Hlas, výstraha a hudba mají vždy přednost.", weather_moon: "Jasná noc",
+    weather_rain: "Déšť", weather_snow: "Sníh", weather_storm: "Bouřka",
+    weather_sun: "Slunečno", weather_toggle: "Nakouknout na počasí při nečinnosti", weather_wind: "Větrno",
+    your_presets: "Vaše předvolby",
+  },
+  uk: {
+    action_more_info: "Більше інформації", action_navigate: "Перейти на сторінку панелі", action_none: "Нічого не робити",
+    action_path_hint: "Шлях використовується лише для «Перейти на сторінку панелі». Він має починатися з / і залишатися в Home Assistant.", alert: "Тривога", alert_entity: "Сутність тривоги (дзвінок, рух, сигналізація…)",
+    alert_hint: "Показує назву сутності. Слухання/міркування/мовлення все одно перемагають; тривога перемагає музику й бездіяльність.", alert_toggle: "Блимати червоним, коли сутність тривоги ввімкнена", background: "Фон",
+    bg_card: "Картка", bg_transparent: "Прозорий", blink_speed: "Швидкість кліпання",
+    builtin_presets: "Вбудовані пресети", clock_date: "Додати дату", clock_hint: "Назва пісні використовує медіаплеєр музичних очей. Довгі назви прокручуються (якщо не ввімкнено зменшення руху).",
+    clock_toggle: "Показувати час під очима", colour_blue: "Синій", colour_green: "Зелений",
+    colour_light: "Світлий", colour_purple: "Фіолетовий", colour_sepia: "Сепія",
+    colour_theme: "Тема", country: "Країна", country_auto: "Авто (країна Home Assistant)",
+    country_hint: "Авто стежить за вашою країною в Home Assistant. Святкові теми стежать за календарем цієї країни.", country_hint2: "Міжнародний використовує лише широко відзначані свята.", days: "днів",
+    delete: "Видалити", demo_toggle: "Демо-режим (циклічно змінює стани, ігнорує сателіт)", dim_idle: "Приглушувати в бездіяльності",
+    double_tap: "Подвійне торкання", event: "Повідомлення", event_hint: "Запустіть цю подію з автоматизації з даними message / expression / color. Див. приклад у README.",
+    event_lasts: "Повідомлення триває", event_toggle: "Дозволити автоматизаціям показувати повідомлення на очах", event_type: "Тип події",
+    expressions_toggle: "Показувати брови виразів (радісні / тривожні / сумні)", extra_sat_hint: "Перемагає найактивніший сателіт: мовлення, потім слухання, потім міркування.", extra_satellites: "Додаткові сателіти (через кому, необов’язково)",
+    eye_colour: "Колір очей", eye_style: "Стиль очей", follow_toggle: "Очі стежать за пальцем / курсором",
+    glow: "Світіння", greeting: "Ласкаво просимо додому", greeting_entity: "Особа / трекер пристрою",
+    greeting_hint: "Вітає при переході додому — не при першому завантаженні.", greeting_lasts: "Привітання триває", greeting_name: "Ласкаво просимо додому, {name}!",
+    greeting_text: "Текст привітання (необов’язково)", greeting_text_hint: "Порожньо = «Ласкаво просимо додому, <name>!»", greeting_toggle: "Радісні очі, коли хтось приходить додому",
+    hide_idle: "Ховати в бездіяльності", hol_auto: "Авто — змінюється автоматично на кожне свято", hol_birthday: "День народження",
+    hol_canada_day: "День Канади", hol_celebration: "Святкування", hol_christmas: "Різдво",
+    hol_easter: "Великдень", hol_halloween: "Гелловін", hol_manual: "{name} (вручну)",
+    hol_new_year: "Новий рік", hol_off: "Вимкнено", hol_st_patricks: "День святого Патрика",
+    hol_summer: "Літнє сонце", hol_thanksgiving: "День подяки", hol_valentines: "День святого Валентина",
+    hol_winter: "Зимовий сніг", hold: "Утримання (довге натискання)", holiday_hint: "Вимкнено = звичайні очі (за замовчуванням). Авто = тема автоматично змінюється на кожне свято у вашій країні, лишається на все свято, а потім повертається саме до вашого кольору/стилю/налаштувань. Або оберіть одне свято самі — ручний вибір лишається, доки не зміните. День народження — лише вручну.",
+    holiday_label: "Святкова тема", idle: "Бездіяльність", international: "Міжнародний",
+    label_text: "Текст мітки (необов’язково, замінює мітку стану)", language: "Мова", language_auto: "Авто (мова Home Assistant)",
+    language_hint: "Авто стежить за мовою Home Assistant. Оберіть мову, щоб примусово встановити її.", large: "Великий", lead_days: "Авто: починати за стільки днів до кожного свята",
+    lead_hint: "0 = лише в саме свято. 7 = тиждень підготовки (за замовчуванням). 30 = цілий місяць.", listening: "Слухає", load: "Завантажити",
+    look_around: "Озиратися в бездіяльності", media_player: "Медіаплеєр", medium: "Середній",
+    minutes_idle: "хвилин бездіяльності", mouth_hint: "Рот, що говорить, уже показується під час відповіді; це додає решту обличчя.", mouth_toggle: "Показувати рот (усмішка, мовлення, сумний, рівний)",
+    music: "Музика", music_hint: "Лише коли сателіт бездіяльний — голос завжди перемагає.", music_toggle: "Танцювати зі смугами еквалайзера, коли грає музика",
+    mute_entity: "Сутність вимкнення звуку (перемикач / бінарний сенсор / input boolean)", mute_hint: "Увімкнено = звук вимкнено. Показується поверх будь-якого стану сателіта.", mute_label_toggle: "Показувати мітку «Без звуку»",
+    mute_toggle: "Показувати перекреслення й значок, коли мікрофон вимкнено", muted: "Без звуку", night_brightness: "Нічна яскравість",
+    night_end: "Ніч закінчується", night_hint: "Нічні періоди працюють, напр. 22:00–07:00.", night_start: "Ніч починається",
+    night_toggle: "Приглушувати очі вночі", no_presets: "Ще немає збережених пресетів. Налаштуйте очі як подобається, назвіть вище й збережіть.", now_playing_toggle: "Показувати назву пісні + виконавця під час відтворення",
+    offline: "Не в мережі", peek_every: "Зазирати кожні", peek_lasts: "Зазірання триває",
+    pet_toggle: "Погладити: торкніться для радісного кліпання + сердечок", popup_hint: "Для настінних планшетів. Накладка показується лише коли сателіт слухає, міркує чи говорить, плюс ця затримка.", popup_stay: "Лишатися після переходу в бездіяльність",
+    popup_toggle: "На весь екран, коли сателіт прокидається", preset_builtin_loaded: "Завантажено вбудований «{name}». Налаштуйте його й збережіть під власною назвою.", preset_cat_desc: "Зелені котячі очі, які люблять, щоб їх гладили",
+    preset_cat_name: "Кіт", preset_christmas_desc: "Святкові теми в авто, тепле червоне світіння", preset_deleted: "Видалено «{name}».",
+    preset_exists: "«{name}» уже існує — Збереження замінить його.", preset_full: "Список пресетів повний ({max}). Видаліть один або збережіть поверх наявної назви.", preset_hal_desc: "Червоні очі, які захоплюють екран",
+    preset_jarvis_desc: "Роботичні кільця, блакитне світіння, стежить за пальцем", preset_loaded: "Завантажено «{name}».", preset_minimal_desc: "Малі, тихі, без мітки",
+    preset_minimal_name: "Мінімальний", preset_name_first: "Спочатку дайте пресету назву.", preset_name_placeholder: "напр. Кухня вночі",
+    preset_party_desc: "Кольори станів, музичний танець, тема дня народження", preset_party_name: "Вечірка", preset_replaced: "Замінено «{name}».",
+    preset_saved: "Збережено «{name}».", preset_sleepy_desc: "Сонні очі, нічне приглушення, дрімає, годинник", preset_sleepy_name: "Сонна ніч",
+    preset_wall_desc: "Великі спливні очі з годинником, кімнатою й усіма додатковими функціями", preset_wall_name: "Настінний планшет", presets_hint: "Пресети зберігаються в налаштуваннях цієї картки, тож подорожують із вашою панеллю. Збереження з уже використаною назвою замінює той пресет. До {max} пресетів.",
+    presets_load_hint: "Одне торкання завантажує вбудований. Завантаження будь-якого пресета змінює лише вигляд і поведінку — ваш вибір сателіта й сутностей, збережені пресети й демо-режим лишаються. Налаштуйте вбудований і збережіть під власною назвою.", presets_save_label: "Зберегти поточні налаштування як пресет", processing: "Міркує",
+    responding: "Говорить", satellite: "Голосовий сателіт", satellite_hint: "Лишіть порожнім, щоб автоматично знайти перший assist_satellite.",
+    save: "Зберегти", sec_alert: "Тривожні очі", sec_clock: "Годинник і назва пісні",
+    sec_event: "Міст подій", sec_greeting: "Привітання з прибуттям", sec_holiday: "Святкова тема",
+    sec_label: "Мітка й демо", sec_language_country: "Мова й країна", sec_look: "Вигляд",
+    sec_mouth: "Рот і вирази", sec_music: "Музичні очі", sec_mute: "Накладка вимкнення звуку",
+    sec_night: "Нічне приглушення", sec_popup: "Спливний режим", sec_presets: "Пресети",
+    sec_satellite: "Голосовий сателіт", sec_sleep: "Автодрімота", sec_state_colors: "Колір за станом",
+    sec_tap: "Дії торкання", sec_timer: "Очі таймера", sec_touch: "Дотик",
+    sec_weather: "Очі погоди", seconds: "секунд", show_label: "Показувати мітку",
+    show_room: "Показувати назву кімнати (активний сателіт)", size: "Розмір", sleep: "Спить",
+    sleep_after: "Спати після", sleep_hint: "Опущені повіки, повільне дихання, Z. Прокидається від активності сателіта, тривоги, події чи торкання. Ніколи в демо-режимі.", sleep_toggle: "Дрімати після довгої бездіяльності",
+    small: "Малий", state_colors_hint: "Вимкнено = один колір очей вище (сірий не в мережі).", state_colors_toggle: "Використовувати інший колір для кожного стану",
+    style_cat: "Кіт", style_robot: "Роботичне кільце", style_round: "Круглі",
+    style_sleepy: "Сонні", tap: "Торкання", timer_entity: "Сутність таймера",
+    timer_hint: "Лишіть порожнім для автопошуку: активний таймер або сутність Timer list голосового сателіта (Home Assistant 2026.12).", timer_toggle: "Показувати кільце зворотного відліку + залишок часу для таймерів", touch_hint: "Глаження відбувається на додаток до дії торкання нижче — ваші дії торкання / утримання / подвійного торкання все одно виконуються.",
+    weather: "Погода", weather_cloud: "Хмарно", weather_entity: "Сутність погоди",
+    weather_fog: "Туманно", weather_hint: "Обличчя сонця / місяця / хмари / дощу / снігу / грози / туману / вітру. Голос, тривога й музика завжди перемагають.", weather_moon: "Ясна ніч",
+    weather_rain: "Дощ", weather_snow: "Сніг", weather_storm: "Гроза",
+    weather_sun: "Сонячно", weather_toggle: "Зазирати на погоду в бездіяльності", weather_wind: "Вітряно",
+    your_presets: "Ваші пресети",
+  },
+  ja: {
+    action_more_info: "詳細情報", action_navigate: "ダッシュボードページへ移動", action_none: "何もしない",
+    action_path_hint: "パスは「ダッシュボードページへ移動」でのみ使われます。/ で始まり、Home Assistant 内である必要があります。", alert: "警報", alert_entity: "警報エンティティ（ドアベル、モーション、アラーム…）",
+    alert_hint: "エンティティ名を表示します。聞き取り／考え中／話し中が優先され、警報は音楽と待機より優先されます。", alert_toggle: "警報エンティティがオンのとき赤く点滅", background: "背景",
+    bg_card: "カード", bg_transparent: "透明", blink_speed: "まばたきの速さ",
+    builtin_presets: "組み込みプリセット", clock_date: "日付を含める", clock_hint: "曲名には音楽の目のメディアプレーヤーを使います。長いタイトルはスクロールします（動きを減らす設定がオンの場合を除く）。",
+    clock_toggle: "目の下に時刻を表示", colour_blue: "青", colour_green: "緑",
+    colour_light: "ライト", colour_purple: "紫", colour_sepia: "セピア",
+    colour_theme: "テーマ", country: "国", country_auto: "自動（Home Assistant の国）",
+    country_hint: "自動では Home Assistant の国に従います。祝日テーマはその国の暦に従います。", country_hint2: "国際では広く祝われる祝日のみを使います。", days: "日",
+    delete: "削除", demo_toggle: "デモモード（状態を循環し、サテライトを無視）", dim_idle: "待機時に暗くする",
+    double_tap: "ダブルタップ", event: "メッセージ", event_hint: "オートメーションから message / expression / color データ付きでこのイベントを発火します。README の例を参照。",
+    event_lasts: "メッセージの表示時間", event_toggle: "オートメーションで目にメッセージを表示できるようにする", event_type: "イベントタイプ",
+    expressions_toggle: "表情の眉を表示（うれしい／警戒／悲しい）", extra_sat_hint: "最もアクティブなサテライトが優先：話し中、次に聞き取り、次に考え中。", extra_satellites: "追加のサテライト（カンマ区切り、任意）",
+    eye_colour: "目の色", eye_style: "目のスタイル", follow_toggle: "目が指／カーソルを追う",
+    glow: "光彩", greeting: "お帰りなさい", greeting_entity: "人物／デバイストラッカー",
+    greeting_hint: "帰宅への変化時に挨拶します — 初回読み込み時ではありません。", greeting_lasts: "挨拶の表示時間", greeting_name: "お帰りなさい、{name}！",
+    greeting_text: "挨拶文（任意）", greeting_text_hint: "空欄 =「お帰りなさい、<name>！」", greeting_toggle: "誰かが帰宅したらうれしい目",
+    hide_idle: "待機時に隠す", hol_auto: "自動 — 祝日ごとに自動で切り替え", hol_birthday: "誕生日",
+    hol_canada_day: "カナダの日", hol_celebration: "お祝い", hol_christmas: "クリスマス",
+    hol_easter: "イースター", hol_halloween: "ハロウィン", hol_manual: "{name}（手動）",
+    hol_new_year: "元日", hol_off: "オフ", hol_st_patricks: "聖パトリックの日",
+    hol_summer: "夏の太陽", hol_thanksgiving: "感謝祭", hol_valentines: "バレンタインデー",
+    hol_winter: "冬の雪", hold: "長押し", holiday_hint: "オフ = 通常の目（デフォルト）。自動 = お住まいの国の祝日ごとにテーマが自動で変わり、祝日の間ずっと続き、その後あなたの色／スタイル／設定に正確に戻ります。または祝日を1つ自分で選べます — 手動の選択は変更するまで続きます。誕生日は手動のみです。",
+    holiday_label: "祝日テーマ", idle: "待機中", international: "国際",
+    label_text: "ラベル文（任意、状態ラベルを上書き）", language: "言語", language_auto: "自動（Home Assistant の言語）",
+    language_hint: "自動では Home Assistant の言語に従います。言語を選ぶと固定されます。", large: "大", lead_days: "自動：各祝日の何日前から始めるか",
+    lead_hint: "0 = 祝日当日のみ。7 = 1週間の盛り上げ（デフォルト）。30 = まる1か月。", listening: "聞き取り中", load: "読み込む",
+    look_around: "待機時に見回す", media_player: "メディアプレーヤー", medium: "中",
+    minutes_idle: "分待機", mouth_hint: "話す口は応答中にすでに表示されます。これで顔の残りが加わります。", mouth_toggle: "口を表示（笑顔、話す、悲しい、真一文字）",
+    music: "音楽", music_hint: "サテライトが待機中のときのみ — 音声が常に優先されます。", music_toggle: "音楽再生中にイコライザーバーで踊る",
+    mute_entity: "ミュートエンティティ（スイッチ／バイナリセンサー／入力ブール値）", mute_hint: "オン = ミュート中。サテライトのどの状態よりも上に表示されます。", mute_label_toggle: "「ミュート中」ラベルを表示",
+    mute_toggle: "マイクがミュートのとき斜線＋バッジを表示", muted: "ミュート中", night_brightness: "夜の明るさ",
+    night_end: "夜の終了", night_hint: "夜をまたぐ時間も使えます（例：22:00～07:00）。", night_start: "夜の開始",
+    night_toggle: "夜に目を暗くする", no_presets: "保存済みプリセットはまだありません。目を好みに設定し、上で名前を付けて保存してください。", now_playing_toggle: "再生中に曲名＋アーティストを表示",
+    offline: "オフライン", peek_every: "のぞく間隔", peek_lasts: "のぞく時間",
+    pet_toggle: "なでる：タップでうれしいまばたき＋ハート", popup_hint: "壁掛けタブレット用。オーバーレイはサテライトが聞き取り中・考え中・話し中の間と、この遅延の間だけ表示されます。", popup_stay: "待機になってから表示し続ける時間",
+    popup_toggle: "サテライトが起きたら全画面にする", preset_builtin_loaded: "組み込み「{name}」を読み込みました。調整して、自分の名前で保存してください。", preset_cat_desc: "なでられるのが大好きな緑の猫の目",
+    preset_cat_name: "猫", preset_christmas_desc: "祝日テーマ自動、暖かい赤い光彩", preset_deleted: "「{name}」を削除しました。",
+    preset_exists: "「{name}」はすでにあります — 保存すると置き換わります。", preset_full: "プリセット一覧がいっぱいです（{max}）。1つ削除するか、既存の名前で上書き保存してください。", preset_hal_desc: "画面を乗っ取る赤い目",
+    preset_jarvis_desc: "ロボットの輪、シアンの光彩、指を追う", preset_loaded: "「{name}」を読み込みました。", preset_minimal_desc: "小さく静か、ラベルなし",
+    preset_minimal_name: "ミニマル", preset_name_first: "まずプリセットに名前を付けてください。", preset_name_placeholder: "例：夜のキッチン",
+    preset_party_desc: "状態カラー、音楽ダンス、誕生日テーマ", preset_party_name: "パーティー", preset_replaced: "「{name}」を置き換えました。",
+    preset_saved: "「{name}」を保存しました。", preset_sleepy_desc: "眠そうな目、夜の減光、うとうと、時計", preset_sleepy_name: "眠い夜",
+    preset_wall_desc: "時計・部屋・すべての追加機能付きの大きなポップアップの目", preset_wall_name: "壁掛けタブレット", presets_hint: "プリセットはこのカードの設定内に保存されるため、ダッシュボードと一緒に移動します。すでに使った名前で保存するとそのプリセットが置き換わります。最大 {max} 件。",
+    presets_load_hint: "ワンタップで組み込みを読み込みます。どのプリセットを読み込んでも変わるのは見た目と動作だけです — サテライトとエンティティの選択、保存済みプリセット、デモモードはそのままです。組み込みを調整して、自分の名前で保存してください。", presets_save_label: "現在の設定をプリセットとして保存", processing: "考え中",
+    responding: "話し中", satellite: "音声サテライト", satellite_hint: "空欄にすると最初の assist_satellite を自動で探します。",
+    save: "保存", sec_alert: "警報の目", sec_clock: "時計と曲名",
+    sec_event: "イベントブリッジ", sec_greeting: "帰宅の挨拶", sec_holiday: "祝日テーマ",
+    sec_label: "ラベルとデモ", sec_language_country: "言語と国", sec_look: "見た目",
+    sec_mouth: "口と表情", sec_music: "音楽の目", sec_mute: "ミュートオーバーレイ",
+    sec_night: "夜の減光", sec_popup: "ポップアップモード", sec_presets: "プリセット",
+    sec_satellite: "音声サテライト", sec_sleep: "自動スリープ", sec_state_colors: "状態ごとの色",
+    sec_tap: "タップアクション", sec_timer: "タイマーの目", sec_touch: "タッチ",
+    sec_weather: "天気の目", seconds: "秒", show_label: "ラベルを表示",
+    show_room: "部屋名を表示（アクティブなサテライト）", size: "サイズ", sleep: "睡眠中",
+    sleep_after: "この時間後に眠る", sleep_hint: "たれたまぶた、ゆっくりした呼吸、Z。サテライトの活動・警報・イベント・タップで起きます。デモモードでは決して眠りません。", sleep_toggle: "長い待機のあとうとうとする",
+    small: "小", state_colors_hint: "オフ = 上の1色の目（オフライン時はグレー）。", state_colors_toggle: "状態ごとに違う色を使う",
+    style_cat: "猫", style_robot: "ロボットの輪", style_round: "丸い",
+    style_sleepy: "眠そう", tap: "タップ", timer_entity: "タイマーエンティティ",
+    timer_hint: "空欄で自動検索：アクティブなタイマー、または音声サテライトの Timer list エンティティ（Home Assistant 2026.12）。", timer_toggle: "タイマーのカウントダウンリング＋残り時間を表示", touch_hint: "なでる動作は下のタップアクションに加えて行われます — タップ／長押し／ダブルタップのアクションはそのまま実行されます。",
+    weather: "天気", weather_cloud: "曇り", weather_entity: "天気エンティティ",
+    weather_fog: "霧", weather_hint: "太陽／月／雲／雨／雪／嵐／霧／風の顔。音声・警報・音楽が常に優先されます。", weather_moon: "晴れた夜",
+    weather_rain: "雨", weather_snow: "雪", weather_storm: "嵐",
+    weather_sun: "晴れ", weather_toggle: "待機中に天気をのぞく", weather_wind: "風が強い",
+    your_presets: "あなたのプリセット",
+  },
+  zh: {
+    action_more_info: "更多信息", action_navigate: "前往仪表板页面", action_none: "不做任何操作",
+    action_path_hint: "路径仅用于“前往仪表板页面”。必须以 / 开头并位于 Home Assistant 内。", alert: "警报", alert_entity: "警报实体（门铃、移动、报警…）",
+    alert_hint: "显示实体名称。聆听/思考/说话仍然优先；警报优先于音乐和空闲。", alert_toggle: "警报实体开启时闪烁红色", background: "背景",
+    bg_card: "卡片", bg_transparent: "透明", blink_speed: "眨眼速度",
+    builtin_presets: "内置预设", clock_date: "包含日期", clock_hint: "歌曲标题使用音乐眼睛的媒体播放器。长标题会滚动（除非开启减少动态效果）。",
+    clock_toggle: "在眼睛下方显示时间", colour_blue: "蓝色", colour_green: "绿色",
+    colour_light: "浅色", colour_purple: "紫色", colour_sepia: "棕褐色",
+    colour_theme: "主题", country: "国家", country_auto: "自动（Home Assistant 国家）",
+    country_hint: "自动跟随您的 Home Assistant 国家。节日主题跟随该国日历。", country_hint2: "国际仅使用广为庆祝的节日。", days: "天",
+    delete: "删除", demo_toggle: "演示模式（循环状态，忽略卫星）", dim_idle: "空闲时变暗",
+    double_tap: "双击", event: "消息", event_hint: "从自动化中以 message / expression / color 数据触发此事件。见 README 示例。",
+    event_lasts: "消息持续时间", event_toggle: "允许自动化在眼睛上显示消息", event_type: "事件类型",
+    expressions_toggle: "显示表情眉毛（开心 / 警觉 / 难过）", extra_sat_hint: "最活跃的卫星优先：说话，然后聆听，然后思考。", extra_satellites: "额外卫星（逗号分隔，可选）",
+    eye_colour: "眼睛颜色", eye_style: "眼睛样式", follow_toggle: "眼睛跟随手指 / 光标",
+    glow: "光晕", greeting: "欢迎回家", greeting_entity: "人员 / 设备跟踪器",
+    greeting_hint: "在变为在家时问候 — 首次加载时不会。", greeting_lasts: "问候持续时间", greeting_name: "欢迎回家，{name}！",
+    greeting_text: "问候文本（可选）", greeting_text_hint: "空 = “欢迎回家，<name>！”", greeting_toggle: "有人回家时露出开心眼睛",
+    hide_idle: "空闲时隐藏", hol_auto: "自动 — 每个节日自动切换", hol_birthday: "生日",
+    hol_canada_day: "加拿大日", hol_celebration: "庆祝", hol_christmas: "圣诞节",
+    hol_easter: "复活节", hol_halloween: "万圣节", hol_manual: "{name}（手动）",
+    hol_new_year: "元旦", hol_off: "关闭", hol_st_patricks: "圣帕特里克节",
+    hol_summer: "夏日阳光", hol_thanksgiving: "感恩节", hol_valentines: "情人节",
+    hol_winter: "冬雪", hold: "长按", holiday_hint: "关闭 = 普通眼睛（默认）。自动 = 主题在您所在国家的每个节日自动切换，持续整个节日，然后完全恢复您自己的颜色/样式/设置。或自己选择一个节日 — 手动选择会保持不变，直到您更改。生日仅限手动。",
+    holiday_label: "节日主题", idle: "空闲", international: "国际",
+    label_text: "标签文本（可选，覆盖状态标签）", language: "语言", language_auto: "自动（Home Assistant 语言）",
+    language_hint: "自动跟随您的 Home Assistant 语言。选择语言可强制使用。", large: "大", lead_days: "自动：在每个节日前多少天开始",
+    lead_hint: "0 = 仅节日当天。7 = 一周预热（默认）。30 = 整整一个月。", listening: "聆听中", load: "加载",
+    look_around: "空闲时四处张望", media_player: "媒体播放器", medium: "中",
+    minutes_idle: "分钟空闲", mouth_hint: "回应时已经会显示说话的嘴；这些会补上脸的其余部分。", mouth_toggle: "显示嘴巴（微笑、说话、难过、平直）",
+    music: "音乐", music_hint: "仅当卫星空闲时 — 语音始终优先。", music_toggle: "播放音乐时随均衡器条跳舞",
+    mute_entity: "静音实体（开关 / 二进制传感器 / input boolean）", mute_hint: "开启 = 已静音。显示在任何卫星状态之上。", mute_label_toggle: "显示“已静音”标签",
+    mute_toggle: "麦克风静音时显示斜线 + 徽标", muted: "已静音", night_brightness: "夜间亮度",
+    night_end: "夜间结束", night_hint: "支持跨夜时段，例如 22:00 至 07:00。", night_start: "夜间开始",
+    night_toggle: "夜间让眼睛变暗", no_presets: "尚无保存的预设。把眼睛调成您喜欢的样子，在上方命名并保存。", now_playing_toggle: "播放时显示歌曲标题 + 艺人",
+    offline: "离线", peek_every: "每隔多久瞄一眼", peek_lasts: "瞄一眼持续时间",
+    pet_toggle: "摸摸它：点按露出开心眨眼 + 爱心", popup_hint: "适用于壁挂平板。覆盖层仅在卫星聆听、思考或说话时加上此延迟期间显示。", popup_stay: "变为空闲后继续显示",
+    popup_toggle: "卫星唤醒时全屏显示", preset_builtin_loaded: "已加载内置“{name}”。调整后以您自己的名称保存。", preset_cat_desc: "喜欢被摸的绿色猫眼",
+    preset_cat_name: "猫", preset_christmas_desc: "节日主题自动，温暖的红色光晕", preset_deleted: "已删除“{name}”。",
+    preset_exists: "“{name}”已存在 — 保存将替换它。", preset_full: "预设列表已满（{max}）。请删除一个，或以现有名称覆盖保存。", preset_hal_desc: "接管屏幕的红眼睛",
+    preset_jarvis_desc: "机器人圆环，青色光晕，跟随手指", preset_loaded: "已加载“{name}”。", preset_minimal_desc: "小巧、安静、无标签",
+    preset_minimal_name: "极简", preset_name_first: "请先给预设命名。", preset_name_placeholder: "例如：夜间厨房",
+    preset_party_desc: "状态颜色、音乐舞蹈、生日主题", preset_party_name: "派对", preset_replaced: "已替换“{name}”。",
+    preset_saved: "已保存“{name}”。", preset_sleepy_desc: "困倦的眼睛、夜间变暗、打瞌睡、时钟", preset_sleepy_name: "困倦之夜",
+    preset_wall_desc: "带时钟、房间和所有额外功能的大弹出眼睛", preset_wall_name: "壁挂平板", presets_hint: "预设保存在此卡片的设置中，因此会随仪表板一起移动。以已用过的名称保存会替换该预设。最多 {max} 个预设。",
+    presets_load_hint: "一点即可加载内置预设。加载任何预设仅改变外观和行为 — 您的卫星和实体选择、已保存预设和演示模式保持不变。调整内置预设后以您自己的名称保存。", presets_save_label: "将当前设置保存为预设", processing: "思考中",
+    responding: "说话中", satellite: "语音卫星", satellite_hint: "留空可自动查找第一个 assist_satellite。",
+    save: "保存", sec_alert: "警报眼睛", sec_clock: "时钟与歌曲标题",
+    sec_event: "事件桥", sec_greeting: "到家问候", sec_holiday: "节日主题",
+    sec_label: "标签与演示", sec_language_country: "语言与国家", sec_look: "外观",
+    sec_mouth: "嘴巴与表情", sec_music: "音乐眼睛", sec_mute: "静音覆盖层",
+    sec_night: "夜间变暗", sec_popup: "弹出模式", sec_presets: "预设",
+    sec_satellite: "语音卫星", sec_sleep: "自动睡眠", sec_state_colors: "各状态颜色",
+    sec_tap: "点按操作", sec_timer: "计时器眼睛", sec_touch: "触摸",
+    sec_weather: "天气眼睛", seconds: "秒", show_label: "显示标签",
+    show_room: "显示房间名称（活跃卫星）", size: "大小", sleep: "睡眠中",
+    sleep_after: "多久后睡觉", sleep_hint: "眼皮下垂、缓慢呼吸、Z。在卫星活动、警报、事件或点按时醒来。演示模式下绝不睡觉。", sleep_toggle: "长时间空闲后打瞌睡",
+    small: "小", state_colors_hint: "关闭 = 上方单一眼睛颜色（离线时为灰色）。", state_colors_toggle: "每个状态使用不同颜色",
+    style_cat: "猫", style_robot: "机器人圆环", style_round: "圆形",
+    style_sleepy: "困倦", tap: "点按", timer_entity: "计时器实体",
+    timer_hint: "留空可自动查找：活跃的计时器，或语音卫星的 Timer list 实体（Home Assistant 2026.12）。", timer_toggle: "显示计时器的倒计时圆环 + 剩余时间", touch_hint: "摸摸是在下方点按操作之外进行的 — 您的点按 / 长按 / 双击操作仍会运行。",
+    weather: "天气", weather_cloud: "多云", weather_entity: "天气实体",
+    weather_fog: "有雾", weather_hint: "太阳 / 月亮 / 云 / 雨 / 雪 / 风暴 / 雾 / 风的面孔。语音、警报和音乐始终优先。", weather_moon: "晴朗夜晚",
+    weather_rain: "下雨", weather_snow: "下雪", weather_storm: "风暴",
+    weather_sun: "晴天", weather_toggle: "空闲时瞄一眼天气", weather_wind: "有风",
+    your_presets: "您的预设",
+  },
+};
+
+// Supported UI languages. 'auto' (the default) follows the Home
+// Assistant language; anything unsupported falls back to English.
+const ASSIST_EYES_LANGUAGES = [
+  { code: 'en', name: 'English' },
+  { code: 'fr', name: 'Français' },
+  { code: 'de', name: 'Deutsch' },
+  { code: 'es', name: 'Español' },
+  { code: 'pt', name: 'Português' },
+  { code: 'it', name: 'Italiano' },
+  { code: 'nl', name: 'Nederlands' },
+  { code: 'pl', name: 'Polski' },
+  { code: 'sv', name: 'Svenska' },
+  { code: 'da', name: 'Dansk' },
+  { code: 'nb', name: 'Norsk' },
+  { code: 'fi', name: 'Suomi' },
+  { code: 'cs', name: 'Čeština' },
+  { code: 'uk', name: 'Українська' },
+  { code: 'ja', name: '日本語' },
+  { code: 'zh', name: '简体中文' },
+];
+const ASSIST_EYES_LANGUAGE_CODES = ASSIST_EYES_LANGUAGES.map((l) => l.code);
+// BCP-47 locale per language, for the clock date.
+const ASSIST_EYES_LOCALES = {
+  en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-ES', pt: 'pt-PT',
+  it: 'it-IT', nl: 'nl-NL', pl: 'pl-PL', sv: 'sv-SE', da: 'da-DK',
+  nb: 'nb-NO', fi: 'fi-FI', cs: 'cs-CZ', uk: 'uk-UA', ja: 'ja-JP',
+  zh: 'zh-CN',
+};
+
+// Countries with their own holiday calendar (see the holiday section).
+// 'INTL' = widely celebrated holidays only. '' (auto with no country
+// info anywhere) keeps the pre-country worldwide set, so existing
+// configs behave exactly as before.
+const ASSIST_EYES_COUNTRIES = [
+  'CA', 'US', 'GB', 'IE', 'AU', 'NZ', 'DE', 'FR', 'ES', 'IT', 'NL',
+  'BE', 'PL', 'SE', 'DK', 'NO', 'FI', 'PT', 'BR', 'MX', 'JP', 'IN',
+  'ZA', 'CZ', 'UA', 'INTL',
+];
+const ASSIST_EYES_COUNTRY_NAMES = {
+  CA: 'Canada', US: 'United States', GB: 'United Kingdom', IE: 'Ireland',
+  AU: 'Australia', NZ: 'New Zealand', DE: 'Germany', FR: 'France',
+  ES: 'Spain', IT: 'Italy', NL: 'Netherlands', BE: 'Belgium',
+  PL: 'Poland', SE: 'Sweden', DK: 'Denmark', NO: 'Norway',
+  FI: 'Finland', PT: 'Portugal', BR: 'Brazil', MX: 'Mexico',
+  JP: 'Japan', IN: 'India', ZA: 'South Africa', CZ: 'Czechia',
+  UA: 'Ukraine', INTL: 'International',
+};
+
+// 'fr-CA' / 'pt_BR' / 'zh-Hans' -> supported code or ''.
+function assistEyesNormalizeLanguageCode(value) {
+  if (typeof value !== 'string') return '';
+  const tag = value.trim().toLowerCase().replace(/_/g, '-');
+  if (!tag) return '';
+  let base = tag.split('-')[0];
+  if (base === 'no' || base === 'nn') base = 'nb';
+  if (base === 'in') base = 'id';
+  return ASSIST_EYES_LANGUAGE_CODES.includes(base) ? base : '';
+}
+
+function assistEyesHassLanguageTag(hass) {
+  if (!hass || typeof hass !== 'object') return '';
+  if (typeof hass.language === 'string' && hass.language) return hass.language;
+  if (hass.locale && typeof hass.locale.language === 'string') {
+    return hass.locale.language;
+  }
+  if (hass.config && typeof hass.config.language === 'string') {
+    return hass.config.language;
+  }
+  return '';
+}
+
+// The language actually shown: manual pick, else Home Assistant's,
+// else English. Never blank, never unsupported.
+function assistEyesResolveLanguage(config, hass) {
+  const cfg = config && typeof config === 'object' ? config : {};
+  const manual = assistEyesNormalizeLanguageCode(cfg.language);
+  if (cfg.language && cfg.language !== 'auto' && manual) return manual;
+  return assistEyesNormalizeLanguageCode(assistEyesHassLanguageTag(hass)) || 'en';
+}
+
+// Translate one key. Missing/unknown keys fall back to English, then
+// to the key itself — a label is never blank.
+function assistEyesTranslate(lang, key, vars) {
+  const table = ASSIST_EYES_I18N[lang] || ASSIST_EYES_I18N.en;
+  let text = table[key] || ASSIST_EYES_I18N.en[key] || key;
+  if (vars) {
+    Object.keys(vars).forEach((name) => {
+      text = text.split('{' + name + '}').join(String(vars[name]));
+    });
+  }
+  return text;
+}
+
+function assistEyesNormalizeCountryCode(value) {
+  if (typeof value !== 'string') return '';
+  const code = value.trim().toUpperCase();
+  return ASSIST_EYES_COUNTRIES.includes(code) ? code : '';
+}
+
+// The country whose holiday calendar Auto follows: manual pick, else
+// Home Assistant's country, else the region in the language tag
+// (fr-CA -> CA), else '' = the pre-country worldwide set.
+function assistEyesResolveCountry(config, hass) {
+  const cfg = config && typeof config === 'object' ? config : {};
+  if (cfg.country && cfg.country !== 'auto') {
+    const manual = assistEyesNormalizeCountryCode(cfg.country);
+    if (manual) return manual;
+  }
+  const fromHass =
+    hass && hass.config ? assistEyesNormalizeCountryCode(hass.config.country) : '';
+  if (fromHass) return fromHass;
+  const tag = assistEyesHassLanguageTag(hass).replace(/_/g, '-');
+  const parts = tag.split('-');
+  for (let i = 1; i < parts.length; i += 1) {
+    const region = assistEyesNormalizeCountryCode(parts[i]);
+    if (region && region !== 'INTL') return region;
+  }
+  return '';
+}
 
 const ASSIST_EYES_PRESETS = [
   { name: 'Blue', value: '#38bdf8' },
@@ -126,6 +1323,10 @@ const ASSIST_EYES_DEFAULTS = {
   holiday_lead_days: 7,
   follow_pointer: false,
   pet_eyes: false,
+  // Language + country: 'auto' follows Home Assistant (language /
+  // country), or pick one yourself. Defaults keep old configs as-is.
+  language: 'auto',
+  country: 'auto',
   // Saved settings presets: { name: { ...look/behaviour settings } }.
   // Stored in the card config so they travel with the dashboard.
   presets: {},
@@ -136,7 +1337,7 @@ const ASSIST_EYES_DEFAULTS = {
 const ASSIST_EYES_SEASONAL_THEMES = [
   'off', 'auto', 'christmas', 'new_year', 'valentines', 'st_patricks',
   'easter', 'halloween', 'canada_day', 'thanksgiving', 'birthday',
-  'winter', 'summer',
+  'winter', 'summer', 'celebration',
 ];
 
 // Eye tint per theme. Applied over the main colour only: alert red, an
@@ -153,6 +1354,7 @@ const ASSIST_EYES_SEASONAL_COLORS = {
   birthday: '#38bdf8',
   winter: '#bae6fd',
   summer: '#fbbf24',
+  celebration: '#facc15',
 };
 
 /* ---------------- Settings presets ---------------- */
@@ -662,6 +1864,16 @@ function assistEyesNormalizeConfig(raw) {
   );
   cfg.follow_pointer = assistEyesBool(src.follow_pointer, d.follow_pointer);
   cfg.pet_eyes = assistEyesBool(src.pet_eyes, d.pet_eyes);
+  cfg.language =
+    src.language && src.language !== 'auto' &&
+    assistEyesNormalizeLanguageCode(src.language)
+      ? assistEyesNormalizeLanguageCode(src.language)
+      : 'auto';
+  cfg.country =
+    src.country && src.country !== 'auto' &&
+    assistEyesNormalizeCountryCode(src.country)
+      ? assistEyesNormalizeCountryCode(src.country)
+      : 'auto';
   cfg.presets = assistEyesNormalizePresets(src.presets);
   return cfg;
 }
@@ -744,10 +1956,12 @@ function assistEyesFriendlyName(entityId, hass) {
     .join(' ');
 }
 
-function assistEyesLabelFor(config, state) {
+function assistEyesLabelFor(config, state, hass) {
   const cfg = assistEyesNormalizeConfig(config);
   if (cfg.label) return cfg.label;
-  return ASSIST_EYES_LABELS[state] || ASSIST_EYES_LABELS[assistEyesNormalizeState(state)] || 'Offline';
+  const lang = assistEyesResolveLanguage(cfg, hass);
+  const key = ASSIST_EYES_LABELS[state] ? state : assistEyesNormalizeState(state);
+  return assistEyesTranslate(lang, key === 'unavailable' ? 'offline' : key);
 }
 
 // hide_when_idle collapses the whole card (host element included) so no
@@ -1007,7 +2221,8 @@ function assistEyesResolveWeather(config, hass) {
   return {
     condition,
     face,
-    label: ASSIST_EYES_WEATHER_LABELS[face] || 'Weather',
+    label: assistEyesTranslate(
+      assistEyesResolveLanguage(cfg, hass), 'weather_' + face),
     color: ASSIST_EYES_WEATHER_COLORS[face] || '',
   };
 }
@@ -1055,8 +2270,11 @@ function assistEyesIsArrival(previousState, nextState) {
 function assistEyesGreetingLabel(config, hass) {
   const cfg = assistEyesNormalizeConfig(config);
   if (cfg.greeting_text) return cfg.greeting_text;
+  const lang = assistEyesResolveLanguage(cfg, hass);
   const name = assistEyesFriendlyName(cfg.greeting_entity, hass);
-  return name ? 'Welcome home, ' + name + '!' : 'Welcome home!';
+  return name
+    ? assistEyesTranslate(lang, 'greeting_name', { name })
+    : assistEyesTranslate(lang, 'greeting') + '!';
 }
 
 /* ---------------- Event bridge / clock / now playing ---------------- */
@@ -1083,8 +2301,23 @@ const ASSIST_EYES_DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const ASSIST_EYES_MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-function assistEyesFormatClock(nowMs, showDate) {
+function assistEyesFormatClock(nowMs, showDate, locale) {
   const d = new Date(Number.isFinite(nowMs) ? nowMs : Date.now());
+  // A chosen language formats the date/time its own way (24h where
+  // that is normal, local month/day names). No locale = the original
+  // English format, unchanged.
+  if (locale && typeof Intl !== 'undefined' && Intl.DateTimeFormat) {
+    try {
+      const time = new Intl.DateTimeFormat(locale, {
+        hour: 'numeric', minute: '2-digit',
+      }).format(d);
+      if (!showDate) return time;
+      const date = new Intl.DateTimeFormat(locale, {
+        weekday: 'short', month: 'short', day: 'numeric',
+      }).format(d);
+      return date + ' · ' + time;
+    } catch (e) { /* fall through to the English format */ }
+  }
   let h = d.getHours();
   const ampm = h >= 12 ? 'PM' : 'AM';
   h = h % 12 || 12;
@@ -1147,74 +2380,202 @@ function assistEyesNthWeekday(year, month, weekday, n) {
   return 1 + offset + (n - 1) * 7;
 }
 
+// Orthodox Easter Sunday (Julian computus + 13 days, valid 1900-2099).
+// Returns a Date at local midnight.
+function assistEyesOrthodoxEaster(year) {
+  const y = Math.floor(Number(year));
+  const a = y % 4;
+  const b = y % 7;
+  const c = y % 19;
+  const d = (19 * c + 15) % 30;
+  const e = (2 * a + 4 * b - d + 34) % 7;
+  const month = Math.floor((d + e + 114) / 31);
+  const day = ((d + e + 114) % 31) + 1;
+  return new Date(y, month - 1, day + 13);
+}
+
+// National / celebration days per country: [month, day, eye tint].
+// Shown with the generic celebration art (party hat + confetti).
+const ASSIST_EYES_NATIONAL_DAYS = {
+  US: [[7, 4, '#60a5fa']],            // Independence Day
+  GB: [[4, 23, '#f87171'], [11, 5, '#fb923c']], // St George's Day, Bonfire Night
+  AU: [[1, 26, '#facc15']],           // Australia Day
+  NZ: [[2, 6, '#4ade80']],            // Waitangi Day
+  DE: [[10, 3, '#facc15']],           // German Unity Day
+  FR: [[7, 14, '#60a5fa']],           // Bastille Day
+  ES: [[10, 12, '#f87171']],          // National Day
+  IT: [[6, 2, '#4ade80']],            // Republic Day
+  NL: [[4, 27, '#fb923c']],           // King's Day
+  BE: [[7, 21, '#facc15']],           // National Day
+  PL: [[5, 3, '#f87171'], [11, 11, '#f87171']], // Constitution, Independence
+  SE: [[6, 6, '#facc15']],            // National Day
+  DK: [[6, 5, '#f87171']],            // Constitution Day
+  NO: [[5, 17, '#f87171']],           // Constitution Day
+  FI: [[12, 6, '#60a5fa']],           // Independence Day
+  PT: [[6, 10, '#4ade80']],           // Portugal Day
+  BR: [[9, 7, '#4ade80']],            // Independence Day
+  MX: [[9, 16, '#4ade80']],           // Independence Day
+  JP: [[2, 3, '#f472b6'], [2, 11, '#f87171'], [7, 7, '#c4b5fd']],
+  //   Setsubun, National Foundation Day, Tanabata
+  IN: [[1, 26, '#fb923c'], [8, 15, '#fb923c']], // Republic, Independence
+  ZA: [[4, 27, '#4ade80'], [9, 24, '#facc15']], // Freedom, Heritage
+  CZ: [[10, 28, '#60a5fa']],          // Czechoslovak Independence
+  UA: [[8, 24, '#facc15']],           // Independence Day
+};
+const ASSIST_EYES_HALLOWEEN_COUNTRIES = [
+  'INTL', 'CA', 'US', 'GB', 'IE', 'AU', 'NZ', 'DE', 'FR', 'ES', 'IT',
+  'NL', 'BE', 'PL', 'SE', 'DK', 'NO', 'FI', 'PT', 'BR', 'MX', 'JP',
+  'CZ', 'UA',
+];
+const ASSIST_EYES_PATRICK_COUNTRIES = ['IE', 'GB', 'US', 'CA', 'AU', 'NZ'];
+const ASSIST_EYES_CARNIVAL_COUNTRIES = ['DE', 'NL', 'BE', 'BR', 'IT', 'ES', 'PT', 'FR'];
+const ASSIST_EYES_EPIPHANY_COUNTRIES = ['ES', 'IT', 'DE', 'PL', 'SE', 'FI', 'CZ'];
+const ASSIST_EYES_LUCIA_COUNTRIES = ['SE', 'NO', 'FI', 'DK'];
+const ASSIST_EYES_SOUTHERN_COUNTRIES = ['AU', 'NZ', 'ZA', 'BR'];
+
+// Holiday windows for one year + country. Each entry:
+// [theme, startMs, endMs, leadApplies, tint, rank] — lower rank wins
+// when lead days make windows overlap. Country '' is the pre-country
+// worldwide set (existing configs unchanged); 'INTL' is the widely
+// celebrated set only. Movable feasts are computed (Easter computus,
+// nth-weekday, carnival = Easter-47, midsummer weekday rules).
+// Lunar/religious dates that cannot be computed reliably (Diwali,
+// Holi, Ramadan/Eid, Lunar New Year, Matariki) are deliberately not
+// guessed — see README.
+function assistEyesHolidayWindows(year, country) {
+  const y = year;
+  const DAY = 86400000;
+  const at = (yy, m, day) => new Date(yy, m - 1, day).getTime();
+  const legacy = country === '';
+  const intl = country === 'INTL';
+  const windows = [];
+  const add = (theme, start, end, lead, tint, rank) =>
+    windows.push([theme, start, end, lead, tint || '', rank]);
+
+  // Widely celebrated core.
+  add('christmas', at(y, 12, 24), at(y, 12, 26), true, '', 0);
+  add('new_year', at(y, 12, 31), at(y + 1, 1, country === 'JP' ? 3 : 1), true, '', 1);
+  add('valentines', at(y, 2, 14), at(y, 2, 14), true, '', 2);
+  const easterMs = country === 'UA'
+    ? assistEyesOrthodoxEaster(y).getTime()
+    : (() => { const e = assistEyesEasterSunday(y); return at(y, e.month, e.day); })();
+  add('easter', easterMs - 2 * DAY, easterMs + DAY, true, '', 4);
+
+  if (legacy || ASSIST_EYES_PATRICK_COUNTRIES.includes(country)) {
+    add('st_patricks', at(y, 3, 17), at(y, 3, 17), true, '', 3);
+  }
+  if (legacy || country === 'CA') {
+    add('canada_day', at(y, 7, 1), at(y, 7, 1), true, '', 5);
+  }
+  if (legacy || ASSIST_EYES_HALLOWEEN_COUNTRIES.includes(country)) {
+    add('halloween', at(y, 10, 31), at(y, 10, 31), true, '', 6);
+  }
+  if (country === 'MX') {
+    // Day of the Dead, same art, right after Halloween.
+    add('halloween', at(y, 11, 1), at(y, 11, 2), true, '', 6);
+  }
+  if (legacy || country === 'CA') {
+    const ca = assistEyesNthWeekday(y, 10, 1, 2);
+    add('thanksgiving', at(y, 10, ca - 2), at(y, 10, ca), true, '', 7);
+  }
+  if (legacy || country === 'US') {
+    const us = assistEyesNthWeekday(y, 11, 4, 4);
+    add('thanksgiving', at(y, 11, us), at(y, 11, us + 3), true, '', 7);
+  }
+
+  if (!legacy && !intl) {
+    (ASSIST_EYES_NATIONAL_DAYS[country] || []).forEach(([m, day, tint]) => {
+      add('celebration', at(y, m, day), at(y, m, day), true, tint, 8);
+    });
+    if (ASSIST_EYES_CARNIVAL_COUNTRIES.includes(country)) {
+      // Carnival Monday-Tuesday (Shrove Tuesday = Easter - 47 days).
+      add('celebration', easterMs - 48 * DAY, easterMs - 47 * DAY, true, '#c4b5fd', 8);
+    }
+    if (ASSIST_EYES_EPIPHANY_COUNTRIES.includes(country)) {
+      // Epiphany / Three Kings: Christmas art, but never beats New Year.
+      add('christmas', at(y, 1, 6), at(y, 1, 6), true, '', 9);
+    }
+    if (country === 'NL') add('christmas', at(y, 12, 5), at(y, 12, 5), true, '', 9);
+    if (country === 'BE' || country === 'CZ') {
+      add('christmas', at(y, 12, 6), at(y, 12, 6), true, '', 9);
+    }
+    if (ASSIST_EYES_LUCIA_COUNTRIES.includes(country)) {
+      add('christmas', at(y, 12, 13), at(y, 12, 13), true, '', 9);
+    }
+    if (country === 'SE') {
+      // Midsummer Eve: Friday between Jun 19-25.
+      let day = 19;
+      while (new Date(y, 5, day).getDay() !== 5) day += 1;
+      add('summer', at(y, 6, day), at(y, 6, day + 1), true, '', 8);
+    }
+    if (country === 'FI') {
+      // Midsummer Day: Saturday between Jun 20-26.
+      let day = 20;
+      while (new Date(y, 5, day).getDay() !== 6) day += 1;
+      add('summer', at(y, 6, day - 1), at(y, 6, day), true, '', 8);
+    }
+  }
+
+  // Seasons (no lead days). Southern hemisphere seasons are swapped.
+  if (ASSIST_EYES_SOUTHERN_COUNTRIES.includes(country)) {
+    add('summer', at(y, 12, 1), at(y + 1, 3, 1) - DAY, false, '', 10);
+    add('winter', at(y, 6, 21), at(y, 8, 31), false, '', 11);
+  } else {
+    add('summer', at(y, 6, 21), at(y, 8, 31), false, '', 10);
+    add('winter', at(y, 12, 1), at(y + 1, 3, 1) - DAY, false, '', 11);
+  }
+  return windows;
+}
+
 // Auto theme for a date. Each holiday has a base window (the holiday
 // itself); `leadDays` (0-30, default 7) extends the start earlier, so
 // the theme stays on for the whole holiday plus however many lead days
-// the user picked. Base windows:
-//   Christmas Dec 24-26 · New Year Dec 31-Jan 1 · Valentine's Feb 14 ·
-//   St Patrick's Mar 17 · Easter Good Friday-Easter Monday ·
-//   Canada Day Jul 1 · Halloween Oct 31 ·
-//   Thanksgiving Canada Sat-2nd Mon Oct, US 4th Thu Nov-Sun
-// Summer (Jun 21-Aug 31) and Winter (Dec-Feb) are seasons, not holidays:
-// lead days do not extend them. Birthday is manual only, and a manual
-// pick stays until the user changes it. When windows overlap (big lead
-// days), the holiday listed first below wins.
-function assistEyesSeasonalThemeForDate(date, leadDays) {
+// the user picked. `country` picks the calendar ('' = the original
+// worldwide set, so old configs and old callers behave as before).
+// Birthday is manual only. Returns {theme, color} — color is a
+// per-holiday tint (e.g. King's Day orange) or '' for the theme tint.
+function assistEyesSeasonalInfoForDate(date, leadDays, country) {
   const d = date instanceof Date ? date : new Date(date);
-  if (!Number.isFinite(d.getTime())) return '';
+  if (!Number.isFinite(d.getTime())) return { theme: '', color: '' };
   const lead = Math.round(assistEyesClampNumber(leadDays, 0, 30, 7));
+  const code = country === undefined || country === null
+    ? ''
+    : assistEyesNormalizeCountryCode(country) || (country === '' ? '' : 'INTL');
   const dayMs = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
   const DAY = 86400000;
-  const at = (y, m, day) => new Date(y, m - 1, day).getTime();
-
-  // [theme, startMs, endMs, leadApplies] for the years around the date,
-  // in priority order.
-  const windows = [];
+  let best = null;
   for (const y of [d.getFullYear() - 1, d.getFullYear(), d.getFullYear() + 1]) {
-    const easter = assistEyesEasterSunday(y);
-    const easterMs = at(y, easter.month, easter.day);
-    const caThanks = assistEyesNthWeekday(y, 10, 1, 2);
-    const usThanks = assistEyesNthWeekday(y, 11, 4, 4);
-    windows.push(
-      ['christmas', at(y, 12, 24), at(y, 12, 26), true],
-      ['new_year', at(y, 12, 31), at(y + 1, 1, 1), true],
-      ['valentines', at(y, 2, 14), at(y, 2, 14), true],
-      ['st_patricks', at(y, 3, 17), at(y, 3, 17), true],
-      ['easter', easterMs - 2 * DAY, easterMs + DAY, true],
-      ['canada_day', at(y, 7, 1), at(y, 7, 1), true],
-      ['halloween', at(y, 10, 31), at(y, 10, 31), true],
-      ['thanksgiving', at(y, 10, caThanks - 2), at(y, 10, caThanks), true],
-      ['thanksgiving', at(y, 11, usThanks), at(y, 11, usThanks + 3), true],
-      ['summer', at(y, 6, 21), at(y, 8, 31), false],
-      ['winter', at(y, 12, 1), at(y + 1, 3, 1) - DAY, false]
-    );
-  }
-  // Priority is list order within a year; check themes in that order
-  // across all three years so an overlapping window from a neighbouring
-  // year (e.g. New Year) cannot beat this year's Christmas.
-  const order = ['christmas', 'new_year', 'valentines', 'st_patricks',
-    'easter', 'canada_day', 'halloween', 'thanksgiving', 'summer', 'winter'];
-  for (const theme of order) {
-    for (const [name, start, end, leadApplies] of windows) {
-      if (name !== theme) continue;
+    for (const [theme, start, end, leadApplies, tint, rank] of
+      assistEyesHolidayWindows(y, code)) {
       const from = leadApplies ? start - lead * DAY : start;
-      if (dayMs >= from && dayMs <= end) return theme;
+      if (dayMs >= from && dayMs <= end && (!best || rank < best.rank)) {
+        best = { theme, color: tint, rank };
+      }
     }
   }
-  return '';
+  return best ? { theme: best.theme, color: best.color } : { theme: '', color: '' };
 }
 
-function assistEyesResolveSeasonal(config, nowMs) {
+function assistEyesSeasonalThemeForDate(date, leadDays, country) {
+  return assistEyesSeasonalInfoForDate(date, leadDays, country).theme;
+}
+
+function assistEyesResolveSeasonalInfo(config, nowMs, hass) {
   const cfg = assistEyesNormalizeConfig(config);
-  if (cfg.seasonal_theme === 'off') return '';
+  if (cfg.seasonal_theme === 'off') return { theme: '', color: '' };
   if (cfg.seasonal_theme === 'auto') {
-    return assistEyesSeasonalThemeForDate(
+    return assistEyesSeasonalInfoForDate(
       new Date(Number.isFinite(nowMs) ? nowMs : Date.now()),
-      cfg.holiday_lead_days
+      cfg.holiday_lead_days,
+      assistEyesResolveCountry(cfg, hass)
     );
   }
   // Manual pick: stays until the user changes it.
-  return cfg.seasonal_theme;
+  return { theme: cfg.seasonal_theme, color: '' };
+}
+
+function assistEyesResolveSeasonal(config, nowMs, hass) {
+  return assistEyesResolveSeasonalInfo(config, nowMs, hass).theme;
 }
 
 /* ---------------- Display resolution ---------------- */
@@ -1280,19 +2641,23 @@ function assistEyesResolveDisplay(config, hass, options) {
     : state;
 
   const muted = assistEyesIsMuted(cfg, hass);
-  const seasonal = assistEyesResolveSeasonal(cfg, nowMs);
+  const language = assistEyesResolveLanguage(cfg, hass);
+  const country = assistEyesResolveCountry(cfg, hass);
+  const seasonalInfo = assistEyesResolveSeasonalInfo(cfg, nowMs, hass);
+  const seasonal = seasonalInfo.theme;
+  const t = (key, vars) => assistEyesTranslate(language, key, vars);
 
   let label;
   // Event and greeting messages beat even a custom label, or the feature
   // would be invisible. Mute label shows unless something more important
   // is on screen (busy / alert / event / greeting).
-  if (eventMsg) label = eventMsg.message || ASSIST_EYES_LABELS.event;
-  else if (greeting) label = greeting.label || ASSIST_EYES_LABELS.greeting;
+  if (eventMsg) label = eventMsg.message || t('event');
+  else if (greeting) label = greeting.label || t('greeting');
   else if (cfg.label) label = cfg.label;
-  else if (alert) label = assistEyesFriendlyName(cfg.alert_entity, hass) || ASSIST_EYES_LABELS.alert;
+  else if (alert) label = assistEyesFriendlyName(cfg.alert_entity, hass) || t('alert');
   else if (weather) label = weather.label;
-  else if (muted && cfg.mute_show_label && !busy) label = 'Muted';
-  else label = ASSIST_EYES_LABELS[mode] || 'Offline';
+  else if (muted && cfg.mute_show_label && !busy) label = t('muted');
+  else label = t(mode === 'unavailable' ? 'offline' : mode);
 
   let color;
   if (alert || (eventMsg && eventMsg.expression === 'alert' && !eventMsg.color)) {
@@ -1305,8 +2670,8 @@ function assistEyesResolveDisplay(config, hass, options) {
   } else if (mode === 'unavailable') color = ASSIST_EYES_OFFLINE_COLOR;
   else if (greeting) color = '#4ade80';
   else if (weather && weather.color) color = weather.color;
-  else if (seasonal && ASSIST_EYES_SEASONAL_COLORS[seasonal]) {
-    color = ASSIST_EYES_SEASONAL_COLORS[seasonal];
+  else if (seasonal && (seasonalInfo.color || ASSIST_EYES_SEASONAL_COLORS[seasonal])) {
+    color = seasonalInfo.color || ASSIST_EYES_SEASONAL_COLORS[seasonal];
   } else color = cfg.color;
 
   const expression = eventMsg ? eventMsg.expression
@@ -1337,7 +2702,12 @@ function assistEyesResolveDisplay(config, hass, options) {
     expression,
     event: eventMsg,
     greeting,
-    clock: cfg.show_clock ? assistEyesFormatClock(nowMs, cfg.clock_show_date) : '',
+    clock: cfg.show_clock
+      ? assistEyesFormatClock(nowMs, cfg.clock_show_date,
+          language === 'en' ? '' : ASSIST_EYES_LOCALES[language])
+      : '',
+    language,
+    country,
     nowPlaying: assistEyesNowPlaying(cfg, hass),
     timer: assistEyesResolveTimer(cfg, hass, nowMs),
     roomName: cfg.show_room_name ? assistEyesFriendlyName(entityId, hass) : '',
@@ -1393,6 +2763,20 @@ const AssistEyesLogic = {
   isAlertActive: assistEyesIsAlertActive,
   seasonalThemes: ASSIST_EYES_SEASONAL_THEMES,
   seasonalColors: ASSIST_EYES_SEASONAL_COLORS,
+  languages: ASSIST_EYES_LANGUAGES,
+  languageCodes: ASSIST_EYES_LANGUAGE_CODES,
+  i18n: ASSIST_EYES_I18N,
+  countries: ASSIST_EYES_COUNTRIES,
+  countryNames: ASSIST_EYES_COUNTRY_NAMES,
+  normalizeLanguageCode: assistEyesNormalizeLanguageCode,
+  resolveLanguage: assistEyesResolveLanguage,
+  translate: assistEyesTranslate,
+  normalizeCountryCode: assistEyesNormalizeCountryCode,
+  resolveCountry: assistEyesResolveCountry,
+  orthodoxEaster: assistEyesOrthodoxEaster,
+  holidayWindows: assistEyesHolidayWindows,
+  seasonalInfoForDate: assistEyesSeasonalInfoForDate,
+  resolveSeasonalInfo: assistEyesResolveSeasonalInfo,
   expressions: ASSIST_EYES_EXPRESSIONS,
   isMuted: assistEyesIsMuted,
   weatherFace: assistEyesWeatherFace,
@@ -1645,7 +3029,8 @@ if (ASSIST_EYES_HAS_DOM) {
     .stage[data-season="thanksgiving"] .season-thanksgiving,
     .stage[data-season="birthday"] .season-birthday,
     .stage[data-season="winter"] .season-winter,
-    .stage[data-season="summer"] .season-summer { display: block; }
+    .stage[data-season="summer"] .season-summer,
+    .stage[data-season="celebration"] .season-new_year { display: block; }
     .season-snow-dots { fill: #e0f2fe; }
     .season-heart { fill: #f472b6; }
     .season-confetti { stroke-width: 5; stroke-linecap: round; fill: none; }
@@ -2960,6 +4345,11 @@ if (ASSIST_EYES_HAS_DOM) {
       this.shadowRoot.querySelectorAll('ha-entity-picker').forEach((picker) => {
         picker.hass = this._hass;
       });
+      // Auto language/country follow Home Assistant: if they just
+      // changed, redraw the editor in the new language.
+      const lang = assistEyesResolveLanguage(
+        assistEyesNormalizeConfig(this._config), this._hass);
+      if (this._built && lang !== this._renderedLang) this._render();
     }
 
     get hass() {
@@ -2992,17 +4382,34 @@ if (ASSIST_EYES_HAS_DOM) {
       const cfg = assistEyesNormalizeConfig(this._config);
       this._built = true;
       const esc = assistEyesEscapeAttr;
-      // Re-renders (preset save/load/delete) keep the sections the
-      // user had open, so the editor does not fold up under them.
+      const lang = assistEyesResolveLanguage(cfg, this._hass);
+      this._renderedLang = lang;
+      const t = (key, vars) => assistEyesTranslate(lang, key, vars);
+      const countryName = (code) => {
+        if (code === 'INTL') return t('international');
+        try {
+          const dn = new Intl.DisplayNames([ASSIST_EYES_LOCALES[lang] || lang],
+            { type: 'region' });
+          return dn.of(code) || ASSIST_EYES_COUNTRY_NAMES[code] || code;
+        } catch (e) {
+          return ASSIST_EYES_COUNTRY_NAMES[code] || code;
+        }
+      };
+      // Re-renders (preset save/load/delete, language change) keep the
+      // sections the user had open, tracked by position so a language
+      // change does not fold the editor up.
       const openSections = new Set();
-      this.shadowRoot.querySelectorAll('details[open ] > summary').forEach((s) => {
-        openSections.add(s.textContent);
+      this.shadowRoot.querySelectorAll('details').forEach((d, i) => {
+        if (d.hasAttribute('open')) openSections.add(i);
       });
-
-      const section = (title, body, open) =>
-        '<details' + (open || openSections.has(title) ? ' open' : '') +
-        '><summary>' + title +
-        '</summary><div class="section-body">' + body + '</div></details>';
+      let sectionIndex = 0;
+      const section = (title, body, open) => {
+        const i = sectionIndex;
+        sectionIndex += 1;
+        return '<details' + (open || openSections.has(i) ? ' open' : '') +
+          '><summary>' + title +
+          '</summary><div class="section-body">' + body + '</div></details>';
+      };
       const check = (id, label, checked) =>
         '<label class="check"><input type="checkbox" id="' + id + '"' +
         (checked ? ' checked' : '') + '> ' + label + '</label>';
@@ -3015,15 +4422,14 @@ if (ASSIST_EYES_HAS_DOM) {
       const actionRow = (prefix, label, action) =>
         '<div class="row"><label>' + label + '</label>' +
         '<select id="' + prefix + '-action">' +
-        [['more-info', 'More info'], ['navigate', 'Go to dashboard page'], ['none', 'Do nothing']]
+        [['more-info', t('action_more_info')], ['navigate', t('action_navigate')], ['none', t('action_none')]]
           .map(([v, t]) => '<option value="' + v + '"' +
             (action.action === v ? ' selected' : '') + '>' + t + '</option>')
           .join('') +
         '</select>' +
         '<input type="text" id="' + prefix + '-path" placeholder="/lovelace/voice" ' +
         'style="margin-top:8px" value="' + esc(action.navigation_path || '') + '">' +
-        '<div class="hint">Path is only used for "Go to dashboard page". ' +
-        'It must start with / and stay inside Home Assistant.</div></div>';
+        '<div class="hint">' + t('action_path_hint') + '</div></div>';
 
       const slider = (id, label, min, max, step, value, unit) =>
         '<div class="row"><label>' + label + ': <span id="' + id + '-value">' +
@@ -3038,19 +4444,44 @@ if (ASSIST_EYES_HAS_DOM) {
 
       const presetButtons = ASSIST_EYES_PRESETS.map(
         (p) =>
-          '<button type="button" class="preset" data-color="' + p.value + '" title="' + p.name +
-          '" aria-label="' + p.name + '" aria-pressed="' + (cfg.color === p.value) +
+          '<button type="button" class="preset" data-color="' + p.value + '" title="' +
+          t('colour_' + p.name.toLowerCase()) +
+          '" aria-label="' + t('colour_' + p.name.toLowerCase()) +
+          '" aria-pressed="' + (cfg.color === p.value) +
           '" style="background:' + (p.value.startsWith('var(') ? 'var(--primary-color,#03a9f4)' : p.value) +
           '"></button>'
       ).join('');
 
-      const satelliteSection = section('Voice satellite',
-        '<div class="row"><label>Voice satellite</label><div id="entity-slot"></div>' +
-        '<div class="hint">Leave empty to auto-find the first assist_satellite.</div></div>' +
-        '<div class="row"><label>Extra satellites (comma separated, optional)</label>' +
+      const languageSection = section(t('sec_language_country'),
+        '<div class="row"><label>' + t('language') + '</label>' +
+        '<select id="language">' +
+        '<option value="auto"' + (cfg.language === 'auto' ? ' selected' : '') +
+        '>' + t('language_auto') + '</option>' +
+        ASSIST_EYES_LANGUAGES.map((l) =>
+          '<option value="' + l.code + '"' +
+          (cfg.language === l.code ? ' selected' : '') + '>' + l.name + '</option>'
+        ).join('') +
+        '</select><div class="hint">' + t('language_hint') + '</div></div>' +
+        '<div class="row"><label>' + t('country') + '</label>' +
+        '<select id="country">' +
+        '<option value="auto"' + (cfg.country === 'auto' ? ' selected' : '') +
+        '>' + t('country_auto') + '</option>' +
+        ASSIST_EYES_COUNTRIES.map((code) =>
+          '<option value="' + code + '"' +
+          (cfg.country === code ? ' selected' : '') + '>' +
+          esc(countryName(code)) + '</option>'
+        ).join('') +
+        '</select><div class="hint">' + t('country_hint') + ' ' +
+        t('country_hint2') + '</div></div>',
+        true);
+
+      const satelliteSection = section(t('sec_satellite'),
+        '<div class="row"><label>' + t('satellite') + '</label><div id="entity-slot"></div>' +
+        '<div class="hint">' + t('satellite_hint') + '</div></div>' +
+        '<div class="row"><label>' + t('extra_satellites') + '</label>' +
         '<input type="text" id="entities" placeholder="assist_satellite.kitchen, assist_satellite.bedroom" value="' +
         esc(cfg.entities.join(', ')) + '">' +
-        '<div class="hint">Most active satellite wins: speaking, then listening, then thinking.</div></div>',
+        '<div class="hint">' + t('extra_sat_hint') + '</div></div>',
         true);
 
       const savedPresetNames = Object.keys(cfg.presets);
@@ -3058,211 +4489,214 @@ if (ASSIST_EYES_HAS_DOM) {
         ? savedPresetNames.map((name, i) =>
             '<div class="preset-row"><span class="preset-name">' + esc(name) +
             '</span><button type="button" class="btn small" data-preset-load="' + i +
-            '">Load</button><button type="button" class="btn small danger" ' +
-            'data-preset-delete="' + i + '">Delete</button></div>'
+            '">' + t('load') + '</button><button type="button" class="btn small danger" ' +
+            'data-preset-delete="' + i + '">' + t('delete') + '</button></div>'
           ).join('')
-        : '<div class="hint">No saved presets yet. Set the eyes up how you ' +
-          'like them, name it above, and save.</div>';
+        : '<div class="hint">' + t('no_presets') + '</div>';
+      const builtinName = (p) => {
+        const key = {
+          Cat: 'preset_cat_name', 'Sleepy Night': 'preset_sleepy_name',
+          Party: 'preset_party_name', Minimal: 'preset_minimal_name',
+          'Wall Tablet': 'preset_wall_name', Christmas: 'hol_christmas',
+        }[p.name];
+        return key ? t(key) : p.name;
+      };
+      const builtinDesc = (p) => {
+        const key = 'preset_' + p.name.toLowerCase().replace(/[^a-z]+/g, '_')
+          .replace(/^_|_$/g, '').replace('sleepy_night', 'sleepy')
+          .replace('wall_tablet', 'wall') + '_desc';
+        const text = t(key);
+        return text === key ? p.description : text;
+      };
       const builtinPresetRows = ASSIST_EYES_BUILTIN_PRESETS.map((p, i) =>
-        '<div class="preset-row"><span class="preset-name">' + esc(p.name) +
-        '<span class="preset-desc">' + esc(p.description) + '</span></span>' +
+        '<div class="preset-row"><span class="preset-name">' + esc(builtinName(p)) +
+        '<span class="preset-desc">' + esc(builtinDesc(p)) + '</span></span>' +
         '<button type="button" class="btn small" data-builtin-load="' + i +
-        '">Load</button></div>'
+        '">' + t('load') + '</button></div>'
       ).join('');
-      const presetsSection = section('Presets',
-        '<div class="row"><label>Save the current settings as a preset</label>' +
+      const presetsSection = section(t('sec_presets'),
+        '<div class="row"><label>' + t('presets_save_label') + '</label>' +
         '<div class="inline"><input type="text" id="preset-name" ' +
-        'placeholder="e.g. Kitchen night" maxlength="' + ASSIST_EYES_PRESET_NAME_MAX + '">' +
-        '<button type="button" class="btn primary" id="preset-save">Save</button></div>' +
-        '<div class="hint">Presets are saved inside this card\'s settings, so ' +
-        'they travel with your dashboard. Saving with a name you already used ' +
-        'replaces that preset. Up to ' + ASSIST_EYES_PRESET_MAX + ' presets.</div>' +
+        'placeholder="' + esc(t('preset_name_placeholder')) + '" maxlength="' + ASSIST_EYES_PRESET_NAME_MAX + '">' +
+        '<button type="button" class="btn primary" id="preset-save">' + t('save') + '</button></div>' +
+        '<div class="hint">' + t('presets_hint', { max: ASSIST_EYES_PRESET_MAX }) + '</div>' +
         '<div class="preset-status" id="preset-status" aria-live="polite"></div></div>' +
-        '<div class="row"><label>Your presets</label>' + savedPresetRows + '</div>' +
-        '<div class="row"><label>Built-in presets</label>' + builtinPresetRows +
-        '<div class="hint">One tap loads a built-in. Loading any preset changes ' +
-        'the look and behaviour only — your satellite and entity picks, your ' +
-        'saved presets and demo mode stay as they are. Tweak a built-in, then ' +
-        'save it under your own name.</div></div>',
+        '<div class="row"><label>' + t('your_presets') + '</label>' + savedPresetRows + '</div>' +
+        '<div class="row"><label>' + t('builtin_presets') + '</label>' + builtinPresetRows +
+        '<div class="hint">' + t('presets_load_hint') + '</div></div>',
         true);
 
-      const lookSection = section('Look',
-        '<div class="row"><label>Eye style</label><select id="eye_style">' +
-        [['round', 'Round'], ['robot', 'Robot ring'], ['cat', 'Cat'], ['sleepy', 'Sleepy']]
-          .map(([v, t]) => '<option value="' + v + '"' +
-            (cfg.eye_style === v ? ' selected' : '') + '>' + t + '</option>')
+      const lookSection = section(t('sec_look'),
+        '<div class="row"><label>' + t('eye_style') + '</label><select id="eye_style">' +
+        [['round', t('style_round')], ['robot', t('style_robot')],
+         ['cat', t('style_cat')], ['sleepy', t('style_sleepy')]]
+          .map(([v, txt]) => '<option value="' + v + '"' +
+            (cfg.eye_style === v ? ' selected' : '') + '>' + txt + '</option>')
           .join('') +
         '</select></div>' +
-        colorRow('color', 'Eye colour', cfg.color) +
+        colorRow('color', t('eye_colour'), cfg.color) +
         '<div class="presets" style="margin:-6px 0 14px">' + presetButtons + '</div>' +
-        '<div class="row"><label>Glow: <span id="glow-value">' + cfg.glow + '</span></label>' +
+        '<div class="row"><label>' + t('glow') + ': <span id="glow-value">' + cfg.glow + '</span></label>' +
         '<input type="range" id="glow" min="0" max="40" step="1" value="' + cfg.glow + '"></div>' +
-        '<div class="row"><label>Blink speed: <span id="blink-value">' + cfg.blink_speed + '×</span></label>' +
+        '<div class="row"><label>' + t('blink_speed') + ': <span id="blink-value">' + cfg.blink_speed + '×</span></label>' +
         '<input type="range" id="blink_speed" min="0.25" max="3" step="0.25" value="' + cfg.blink_speed + '"></div>' +
-        check('look_around', 'Look around when idle', cfg.look_around) +
-        '<div class="row"><label>Size</label><select id="size">' +
+        check('look_around', t('look_around'), cfg.look_around) +
+        '<div class="row"><label>' + t('size') + '</label><select id="size">' +
         ['small', 'medium', 'large']
-          .map((s) => '<option value="' + s + '"' + (cfg.size === s ? ' selected' : '') + '>' +
-            s[0].toUpperCase() + s.slice(1) + '</option>')
+          .map((sz) => '<option value="' + sz + '"' + (cfg.size === sz ? ' selected' : '') + '>' +
+            t(sz) + '</option>')
           .join('') +
         '</select></div>' +
-        '<div class="row"><label>Background</label><select id="background">' +
-        '<option value="card"' + (cfg.background === 'card' ? ' selected' : '') + '>Card</option>' +
+        '<div class="row"><label>' + t('background') + '</label><select id="background">' +
+        '<option value="card"' + (cfg.background === 'card' ? ' selected' : '') + '>' + t('bg_card') + '</option>' +
         '<option value="transparent"' + (cfg.background === 'transparent' ? ' selected' : '') +
-        '>Transparent</option></select></div>' +
-        check('dim_when_idle', 'Dim when idle', cfg.dim_when_idle) +
-        check('hide_when_idle', 'Hide when idle', cfg.hide_when_idle),
+        '>' + t('bg_transparent') + '</option></select></div>' +
+        check('dim_when_idle', t('dim_idle'), cfg.dim_when_idle) +
+        check('hide_when_idle', t('hide_idle'), cfg.hide_when_idle),
         true);
 
-      const stateColorsSection = section('Colour per state',
-        check('state_colors', 'Use a different colour for each state', cfg.state_colors) +
-        '<div class="hint" style="margin-bottom:12px">Off = the one eye colour above ' +
-        '(grey when offline).</div>' +
-        colorRow('color_idle', 'Idle', cfg.color_idle) +
-        colorRow('color_listening', 'Listening', cfg.color_listening) +
-        colorRow('color_processing', 'Thinking', cfg.color_processing) +
-        colorRow('color_responding', 'Speaking', cfg.color_responding) +
-        colorRow('color_offline', 'Offline', cfg.color_offline));
+      const stateColorsSection = section(t('sec_state_colors'),
+        check('state_colors', t('state_colors_toggle'), cfg.state_colors) +
+        '<div class="hint" style="margin-bottom:12px">' + t('state_colors_hint') + '</div>' +
+        colorRow('color_idle', t('idle'), cfg.color_idle) +
+        colorRow('color_listening', t('listening'), cfg.color_listening) +
+        colorRow('color_processing', t('processing'), cfg.color_processing) +
+        colorRow('color_responding', t('responding'), cfg.color_responding) +
+        colorRow('color_offline', t('offline'), cfg.color_offline));
 
-      const timerSection = section('Timer eyes',
-        check('timer_eyes', 'Show countdown ring + time left for timers', cfg.timer_eyes) +
-        '<div class="row"><label>Timer entity</label><div id="timer_entity-slot"></div>' +
-        '<div class="hint">Leave empty to auto-find: an active timer, or a voice ' +
-        'satellite Timer list entity (Home Assistant 2026.12).</div></div>');
+      const timerSection = section(t('sec_timer'),
+        check('timer_eyes', t('timer_toggle'), cfg.timer_eyes) +
+        '<div class="row"><label>' + t('timer_entity') + '</label><div id="timer_entity-slot"></div>' +
+        '<div class="hint">' + t('timer_hint') + '</div></div>');
 
-      const musicSection = section('Music eyes',
-        check('music_eyes', 'Dance with equalizer bars while music plays', cfg.music_eyes) +
-        '<div class="row"><label>Media player</label><div id="media_player_entity-slot"></div>' +
-        '<div class="hint">Only while the satellite is idle — voice always wins.</div></div>');
+      const musicSection = section(t('sec_music'),
+        check('music_eyes', t('music_toggle'), cfg.music_eyes) +
+        '<div class="row"><label>' + t('media_player') + '</label><div id="media_player_entity-slot"></div>' +
+        '<div class="hint">' + t('music_hint') + '</div></div>');
 
-      const alertSection = section('Alert eyes',
-        check('alert_eyes', 'Flash red when an alert entity is on', cfg.alert_eyes) +
-        '<div class="row"><label>Alert entity (doorbell, motion, alarm…)</label>' +
+      const alertSection = section(t('sec_alert'),
+        check('alert_eyes', t('alert_toggle'), cfg.alert_eyes) +
+        '<div class="row"><label>' + t('alert_entity') + '</label>' +
         '<div id="alert_entity-slot"></div>' +
-        '<div class="hint">Shows the entity name. Listening/thinking/speaking still win; ' +
-        'alert beats music and idle.</div></div>');
+        '<div class="hint">' + t('alert_hint') + '</div></div>');
 
-      const muteSection = section('Mute overlay',
-        check('mute_overlay', 'Show muted slash + badge when the mic is muted', cfg.mute_overlay) +
-        '<div class="row"><label>Mute entity (switch / binary sensor / input boolean)</label>' +
+      const muteSection = section(t('sec_mute'),
+        check('mute_overlay', t('mute_toggle'), cfg.mute_overlay) +
+        '<div class="row"><label>' + t('mute_entity') + '</label>' +
         '<div id="mute_entity-slot"></div>' +
-        '<div class="hint">On = muted. Shows over any satellite state.</div></div>' +
-        check('mute_show_label', 'Show "Muted" label', cfg.mute_show_label));
+        '<div class="hint">' + t('mute_hint') + '</div></div>' +
+        check('mute_show_label', t('mute_label_toggle'), cfg.mute_show_label));
 
-      const weatherSection = section('Weather eyes',
-        check('weather_eyes', 'Peek at the weather while idle', cfg.weather_eyes) +
-        '<div class="row"><label>Weather entity</label><div id="weather_entity-slot"></div>' +
-        '<div class="hint">Sun / moon / cloud / rain / snow / storm / fog / wind faces. ' +
-        'Voice, alert and music always win.</div></div>' +
-        slider('weather_peek_interval', 'Peek every', 10, 300, 10, cfg.weather_peek_interval, ' seconds') +
-        slider('weather_peek_seconds', 'Peek lasts', 2, 20, 1, cfg.weather_peek_seconds, ' seconds'));
+      const weatherSection = section(t('sec_weather'),
+        check('weather_eyes', t('weather_toggle'), cfg.weather_eyes) +
+        '<div class="row"><label>' + t('weather_entity') + '</label><div id="weather_entity-slot"></div>' +
+        '<div class="hint">' + t('weather_hint') + '</div></div>' +
+        slider('weather_peek_interval', t('peek_every'), 10, 300, 10, cfg.weather_peek_interval, ' ' + t('seconds')) +
+        slider('weather_peek_seconds', t('peek_lasts'), 2, 20, 1, cfg.weather_peek_seconds, ' ' + t('seconds')));
 
-      const sleepSection = section('Auto-sleep',
-        check('auto_sleep', 'Doze off after long idle', cfg.auto_sleep) +
-        slider('auto_sleep_minutes', 'Sleep after', 1, 60, 1, cfg.auto_sleep_minutes, ' minutes idle') +
-        '<div class="hint">Droopy lids, slow breathing, Z. Wakes on satellite ' +
-        'activity, alert, event or tap. Never in demo mode.</div>');
+      const sleepSection = section(t('sec_sleep'),
+        check('auto_sleep', t('sleep_toggle'), cfg.auto_sleep) +
+        slider('auto_sleep_minutes', t('sleep_after'), 1, 60, 1, cfg.auto_sleep_minutes, ' ' + t('minutes_idle')) +
+        '<div class="hint">' + t('sleep_hint') + '</div>');
 
-      const greetingSection = section('Arrival greeting',
-        check('arrival_greeting', 'Happy eyes when someone comes home', cfg.arrival_greeting) +
-        '<div class="row"><label>Person / device tracker</label>' +
+      const greetingSection = section(t('sec_greeting'),
+        check('arrival_greeting', t('greeting_toggle'), cfg.arrival_greeting) +
+        '<div class="row"><label>' + t('greeting_entity') + '</label>' +
         '<div id="greeting_entity-slot"></div>' +
-        '<div class="hint">Greets on the change to home — not on first load.</div></div>' +
-        slider('greeting_seconds', 'Greeting lasts', 3, 60, 1, cfg.greeting_seconds, ' seconds') +
-        textRow('greeting_text', 'Greeting text (optional)', cfg.greeting_text,
-          'Welcome home!', 'Empty = "Welcome home, <name>!"'));
+        '<div class="hint">' + t('greeting_hint') + '</div></div>' +
+        slider('greeting_seconds', t('greeting_lasts'), 3, 60, 1, cfg.greeting_seconds, ' ' + t('seconds')) +
+        textRow('greeting_text', t('greeting_text'), cfg.greeting_text,
+          t('greeting') + '!', t('greeting_text_hint')));
 
-      const mouthSection = section('Mouth & expressions',
-        check('show_mouth', 'Show a mouth (smile, talking, sad, flat)', cfg.show_mouth) +
-        check('show_expressions', 'Show expression brows (happy / alert / sad)', cfg.show_expressions) +
-        '<div class="hint">The speaking mouth already shows while responding; ' +
-        'these add the rest of the face.</div>');
+      const mouthSection = section(t('sec_mouth'),
+        check('show_mouth', t('mouth_toggle'), cfg.show_mouth) +
+        check('show_expressions', t('expressions_toggle'), cfg.show_expressions) +
+        '<div class="hint">' + t('mouth_hint') + '</div>');
 
-      const clockSection = section('Clock & song title',
-        check('show_clock', 'Show the time under the eyes', cfg.show_clock) +
-        check('clock_show_date', 'Include the date', cfg.clock_show_date) +
-        check('show_now_playing', 'Show song title + artist while playing', cfg.show_now_playing) +
-        '<div class="hint">Song title uses the Music eyes media player. ' +
-        'Long titles scroll (unless reduced motion is on).</div>');
+      const clockSection = section(t('sec_clock'),
+        check('show_clock', t('clock_toggle'), cfg.show_clock) +
+        check('clock_show_date', t('clock_date'), cfg.clock_show_date) +
+        check('show_now_playing', t('now_playing_toggle'), cfg.show_now_playing) +
+        '<div class="hint">' + t('clock_hint') + '</div>');
 
-      const eventSection = section('Event bridge',
-        check('event_bridge', 'Let automations put a message on the eyes', cfg.event_bridge) +
-        textRow('event_type', 'Event type', cfg.event_type, 'assist_eyes_message',
-          'Fire this event from an automation with message / expression / color data. ' +
-          'See the README example.') +
-        slider('event_seconds', 'Message lasts', 2, 60, 1, cfg.event_seconds, ' seconds'));
+      const eventSection = section(t('sec_event'),
+        check('event_bridge', t('event_toggle'), cfg.event_bridge) +
+        textRow('event_type', t('event_type'), cfg.event_type, 'assist_eyes_message',
+          t('event_hint')) +
+        slider('event_seconds', t('event_lasts'), 2, 60, 1, cfg.event_seconds, ' ' + t('seconds')));
 
-      const seasonalSection = section('Holiday theme',
-        '<div class="row"><label>Holiday theme</label><select id="seasonal_theme">' +
-        [['off', 'Off'], ['auto', 'Auto — changes automatically on each holiday'],
-         ['christmas', 'Christmas (manual)'],
-         ['new_year', 'New Year (manual)'], ['valentines', "Valentine's (manual)"],
-         ['st_patricks', "St Patrick's (manual)"], ['easter', 'Easter (manual)'],
-         ['halloween', 'Halloween (manual)'], ['canada_day', 'Canada Day (manual)'],
-         ['thanksgiving', 'Thanksgiving (manual)'], ['birthday', 'Birthday (manual)'],
-         ['winter', 'Winter snow (manual)'], ['summer', 'Summer sun (manual)']]
-          .map(([v, t]) => '<option value="' + v + '"' +
-            (cfg.seasonal_theme === v ? ' selected' : '') + '>' + t + '</option>')
+      const seasonalSection = section(t('sec_holiday'),
+        '<div class="row"><label>' + t('holiday_label') + '</label><select id="seasonal_theme">' +
+        [['off', t('hol_off')], ['auto', t('hol_auto')]]
+          .concat(['christmas', 'new_year', 'valentines', 'st_patricks',
+            'easter', 'halloween', 'canada_day', 'thanksgiving', 'birthday',
+            'winter', 'summer', 'celebration']
+            .map((v) => [v, t('hol_manual', { name: t('hol_' + v) })]))
+          .map(([v, txt]) => '<option value="' + v + '"' +
+            (cfg.seasonal_theme === v ? ' selected' : '') + '>' + txt + '</option>')
           .join('') +
         '</select>' +
-        '<div class="hint">Off = normal eyes (the default). Auto = the theme ' +
-        'changes automatically on each holiday, stays on for the whole holiday, ' +
-        'then goes back to your own colour/style/settings exactly as you set them. ' +
-        'Or pick any single holiday yourself — a manual pick stays until you ' +
-        'change it. Birthday is manual only.</div></div>' +
-        slider('holiday_lead_days', 'Auto: start this many days before each holiday',
-          0, 30, 1, cfg.holiday_lead_days, ' days') +
-        '<div class="hint">0 = only on the holiday itself. ' +
-        '7 = a week of build-up (the default). 30 = a whole month.</div>');
+        '<div class="hint">' + t('holiday_hint') + '</div></div>' +
+        slider('holiday_lead_days', t('lead_days'),
+          0, 30, 1, cfg.holiday_lead_days, ' ' + t('days')) +
+        '<div class="hint">' + t('lead_hint') + '</div>');
 
-      const touchSection = section('Touch',
-        check('follow_pointer', 'Eyes follow your finger / cursor', cfg.follow_pointer) +
-        check('pet_eyes', 'Pet it: tap for happy blink + hearts', cfg.pet_eyes) +
-        '<div class="hint">Petting happens in addition to the tap action below — ' +
-        'your tap / hold / double-tap actions still run.</div>');
+      const touchSection = section(t('sec_touch'),
+        check('follow_pointer', t('follow_toggle'), cfg.follow_pointer) +
+        check('pet_eyes', t('pet_toggle'), cfg.pet_eyes) +
+        '<div class="hint">' + t('touch_hint') + '</div>');
 
-      const popupSection = section('Pop-up mode',
-        check('popup_mode', 'Go full screen when the satellite wakes', cfg.popup_mode) +
-        '<div class="row"><label>Stay up after it goes idle: ' +
-        '<span id="popup-delay-value">' + cfg.popup_hide_delay + '</span> seconds</label>' +
+      const popupSection = section(t('sec_popup'),
+        check('popup_mode', t('popup_toggle'), cfg.popup_mode) +
+        '<div class="row"><label>' + t('popup_stay') + ': ' +
+        '<span id="popup-delay-value">' + cfg.popup_hide_delay + '</span> ' + t('seconds') + '</label>' +
         '<input type="range" id="popup_hide_delay" min="0" max="60" step="1" value="' +
         cfg.popup_hide_delay + '">' +
-        '<div class="hint">For wall tablets. The overlay only shows while the satellite ' +
-        'is listening, thinking or speaking, plus this delay.</div></div>');
+        '<div class="hint">' + t('popup_hint') + '</div></div>');
 
-      const nightSection = section('Night dim',
-        check('night_dim', 'Dim the eyes at night', cfg.night_dim) +
-        '<div class="row"><label>Night starts</label>' +
+      const nightSection = section(t('sec_night'),
+        check('night_dim', t('night_toggle'), cfg.night_dim) +
+        '<div class="row"><label>' + t('night_start') + '</label>' +
         '<input type="time" id="night_start" value="' + esc(cfg.night_start) + '"></div>' +
-        '<div class="row"><label>Night ends</label>' +
+        '<div class="row"><label>' + t('night_end') + '</label>' +
         '<input type="time" id="night_end" value="' + esc(cfg.night_end) + '">' +
-        '<div class="hint">Overnight windows work, e.g. 22:00 to 07:00.</div></div>' +
-        '<div class="row"><label>Night brightness: ' +
+        '<div class="hint">' + t('night_hint') + '</div></div>' +
+        '<div class="row"><label>' + t('night_brightness') + ': ' +
         '<span id="night-level-value">' + cfg.night_dim_level + '</span>%</label>' +
         '<input type="range" id="night_dim_level" min="5" max="100" step="5" value="' +
         cfg.night_dim_level + '"></div>');
 
-      const tapSection = section('Tap actions',
-        actionRow('tap', 'Tap', cfg.tap_action) +
-        actionRow('hold', 'Hold (long press)', cfg.hold_action) +
-        actionRow('double_tap', 'Double tap', cfg.double_tap_action));
+      const tapSection = section(t('sec_tap'),
+        actionRow('tap', t('tap'), cfg.tap_action) +
+        actionRow('hold', t('hold'), cfg.hold_action) +
+        actionRow('double_tap', t('double_tap'), cfg.double_tap_action));
 
-      const labelSection = section('Label & demo',
-        '<div class="row"><label>Label text (optional, overrides state label)</label>' +
+      const labelSection = section(t('sec_label'),
+        '<div class="row"><label>' + t('label_text') + '</label>' +
         '<input type="text" id="label" value="' + esc(cfg.label) + '"></div>' +
-        check('show_label', 'Show label', cfg.show_label) +
-        check('show_room_name', 'Show room name (active satellite)', cfg.show_room_name) +
-        check('demo', 'Demo mode (cycles states, ignores satellite)', cfg.demo));
+        check('show_label', t('show_label'), cfg.show_label) +
+        check('show_room_name', t('show_room'), cfg.show_room_name) +
+        check('demo', t('demo_toggle'), cfg.demo));
 
       this.shadowRoot.innerHTML =
         '<style>' + EDITOR_CSS + '</style>' +
-        satelliteSection + presetsSection + lookSection + stateColorsSection + timerSection +
+        languageSection + satelliteSection + presetsSection + lookSection +
+        stateColorsSection + timerSection +
         musicSection + alertSection + muteSection + weatherSection +
         sleepSection + greetingSection + mouthSection + clockSection +
         eventSection + seasonalSection + popupSection + nightSection +
         touchSection + tapSection + labelSection;
 
       const $ = (id) => this.shadowRoot.getElementById(id);
+
+      $('language').addEventListener('change', (ev) => {
+        this._emit({ language: ev.target.value });
+        this._render();
+      });
+      $('country').addEventListener('change', (ev) => {
+        this._emit({ country: ev.target.value });
+        this._render();
+      });
 
       // Presets: save / load / delete. Each action re-renders so the
       // list and every control reflect the new config right away.
@@ -3277,9 +4711,7 @@ if (ASSIST_EYES_HAS_DOM) {
           const exists = clean && savedPresetNames.some(
             (n) => n.toLowerCase() === clean.toLowerCase()
           );
-          presetStatus(exists
-            ? '"' + clean + '" already exists — Save will replace it.'
-            : '');
+          presetStatus(exists ? t('preset_exists', { name: clean }) : '');
         });
         presetNameInput.addEventListener('keydown', (ev) => {
           if (ev.key === 'Enter') $('preset-save').click();
@@ -3292,7 +4724,7 @@ if (ASSIST_EYES_HAS_DOM) {
             presetNameInput ? presetNameInput.value : ''
           );
           if (!clean) {
-            presetStatus('Give the preset a name first.');
+            presetStatus(t('preset_name_first'));
             return;
           }
           const existed = savedPresetNames.some(
@@ -3300,13 +4732,13 @@ if (ASSIST_EYES_HAS_DOM) {
           );
           const next = assistEyesSavePreset(this._config, clean);
           if (!next) {
-            presetStatus('Preset list is full (' + ASSIST_EYES_PRESET_MAX +
-              '). Delete one, or save over an existing name.');
+            presetStatus(t('preset_full', { max: ASSIST_EYES_PRESET_MAX }));
             return;
           }
           this._emit({ presets: next.presets });
           this._render();
-          presetStatus((existed ? 'Replaced "' : 'Saved "') + clean + '".');
+          presetStatus(t(existed ? 'preset_replaced' : 'preset_saved',
+            { name: clean }));
         });
       }
       this.shadowRoot.querySelectorAll('[data-preset-load]').forEach((btn) => {
@@ -3316,7 +4748,7 @@ if (ASSIST_EYES_HAS_DOM) {
           if (!next) return;
           this._emit(next, true);
           this._render();
-          presetStatus('Loaded "' + name + '".');
+          presetStatus(t('preset_loaded', { name }));
         });
       });
       this.shadowRoot.querySelectorAll('[data-preset-delete]').forEach((btn) => {
@@ -3326,7 +4758,7 @@ if (ASSIST_EYES_HAS_DOM) {
           const next = assistEyesDeletePreset(this._config, name);
           this._emit({ presets: next.presets });
           this._render();
-          presetStatus('Deleted "' + name + '".');
+          presetStatus(t('preset_deleted', { name }));
         });
       });
       this.shadowRoot.querySelectorAll('[data-builtin-load]').forEach((btn) => {
@@ -3337,26 +4769,26 @@ if (ASSIST_EYES_HAS_DOM) {
           if (!next) return;
           this._emit(next, true);
           this._render();
-          presetStatus('Loaded built-in "' + builtin.name +
-            '". Tweak it, then save it under your own name.');
+          presetStatus(t('preset_builtin_loaded',
+            { name: builtinName(builtin) }));
         });
       });
 
       // Entity pickers: native HA picker when available, text field otherwise.
       const pickerSpecs = [
-        { slot: 'entity-slot', key: 'entity', label: 'Voice satellite',
+        { slot: 'entity-slot', key: 'entity', label: t('satellite'),
           domains: ['assist_satellite'], value: cfg.entity, placeholder: 'assist_satellite.voice_pe' },
-        { slot: 'timer_entity-slot', key: 'timer_entity', label: 'Timer entity',
+        { slot: 'timer_entity-slot', key: 'timer_entity', label: t('timer_entity'),
           domains: ['timer', 'sensor'], value: cfg.timer_entity, placeholder: 'timer.kitchen' },
-        { slot: 'media_player_entity-slot', key: 'media_player_entity', label: 'Media player',
+        { slot: 'media_player_entity-slot', key: 'media_player_entity', label: t('media_player'),
           domains: ['media_player'], value: cfg.media_player_entity, placeholder: 'media_player.living_room' },
-        { slot: 'alert_entity-slot', key: 'alert_entity', label: 'Alert entity',
+        { slot: 'alert_entity-slot', key: 'alert_entity', label: t('sec_alert'),
           domains: ['binary_sensor', 'sensor'], value: cfg.alert_entity, placeholder: 'binary_sensor.doorbell' },
-        { slot: 'mute_entity-slot', key: 'mute_entity', label: 'Mute entity',
+        { slot: 'mute_entity-slot', key: 'mute_entity', label: t('sec_mute'),
           domains: ['switch', 'binary_sensor', 'input_boolean'], value: cfg.mute_entity, placeholder: 'switch.voice_pe_mute' },
-        { slot: 'weather_entity-slot', key: 'weather_entity', label: 'Weather entity',
+        { slot: 'weather_entity-slot', key: 'weather_entity', label: t('weather_entity'),
           domains: ['weather'], value: cfg.weather_entity, placeholder: 'weather.home' },
-        { slot: 'greeting_entity-slot', key: 'greeting_entity', label: 'Person / device tracker',
+        { slot: 'greeting_entity-slot', key: 'greeting_entity', label: t('greeting_entity'),
           domains: ['person', 'device_tracker'], value: cfg.greeting_entity, placeholder: 'person.kris' },
       ];
       pickerSpecs.forEach((spec) => {
