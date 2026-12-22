@@ -105,9 +105,11 @@
     <div class="row">
       <span class="name">Size</span>
       <select id="size">
+        <option value="auto" selected>Auto (detect my screen)</option>
         <option value="small">Small</option>
-        <option value="medium" selected>Medium</option>
+        <option value="medium">Medium</option>
         <option value="large">Large</option>
+        <option value="fill">Fill the card</option>
       </select>
       <span class="name" style="width:auto">Page</span>
       <button id="theme" aria-pressed="true">Dark</button>
@@ -203,7 +205,7 @@
     entity: 'assist_satellite.demo',
     color: params.get('color') || '#38bdf8',
     glow: Number(params.get('glow') || 12),
-    size: params.get('size') || 'medium',
+    size: params.get('size') || 'auto',
     background: 'card',
     show_label: true,
     dim_when_idle: true,

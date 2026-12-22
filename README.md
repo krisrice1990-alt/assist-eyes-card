@@ -68,13 +68,16 @@ visual editor, in its own section. Turn on only what you want:
   normal after), or pick any single holiday yourself. Christmas,
   New Year, Valentine's, St Patrick's, Easter, Halloween, Canada Day,
   Thanksgiving, Birthday, Winter snow, Summer sun and a generic
-  Celebration (national days) — hats seated over both eyes, garlands,
-  falling snow/confetti and sparkle animations drawn in code
-  (animations respect your device's reduced-motion setting).
+  Celebration (national days) — professional Twemoji artwork (trees,
+  pumpkins, cakes, sunglasses on the eyes…) embedded in the file, with
+  falling snow/confetti and sparkle animations (animations respect
+  your device's reduced-motion setting). See Credits.
 - **Language & country** — the card and its editor speak 16 languages
   and holiday Auto follows your country's calendar. Both default to
   **Auto** (your Home Assistant language/country); pick either one
   yourself in the editor. See Language & country below.
+- **Auto size** — the card detects your screen (phone, tablet, wall
+  panel or desktop) and sizes itself to fit. See Size below.
 - **Touch** — eyes follow your finger/cursor, and/or "pet it": tap the
   eyes for a happy blink + hearts. Petting happens in addition to the
   tap action — tap / hold / double-tap actions still run as configured.
@@ -283,7 +286,7 @@ If you don't pick a satellite, the card auto-finds the first
 | `entities` | — | Extra satellites to watch. Most active state wins: responding > listening > processing > idle |
 | `color` | `#38bdf8` | Any CSS colour: hex, `rgb(...)`, a colour name, or `var(--primary-color)` |
 | `glow` | `12` | Glow strength, 0–40 |
-| `size` | `medium` | `small`, `medium` or `large` |
+| `size` | `auto` | `auto` (detect my screen), `small`, `medium`, `large` or `fill` (fill the card) |
 | `background` | `card` | `card` or `transparent` |
 | `hide_when_idle` | `false` | Hide the card while the satellite is idle |
 | `dim_when_idle` | `true` | Dim the eyes while idle |
@@ -401,13 +404,41 @@ language and country, and load the built-in presets.
 URL params work too, e.g.
 `demo.html?mute=1&weather=1&seasonal=auto&country=NL&lang=nl&clock=1`.
 
-Preview images in `preview/` are drawn from the card's own shapes, not
-browser screenshots — good for the look, not proof of rendering.
-There is a preview for every holiday theme (`seasonal-*-dark.png`).
+Preview images in `preview/` are rendered from the card's own SVG
+(the holiday ones from the real embedded Twemoji art), not browser
+screenshots — good for the look, not proof of rendering.
+There is a preview for every seasonal holiday theme (`seasonal-*-dark.png`); the Celebration theme shares the New Year art with your country's colours.
+
+## Size — auto detects your screen
+
+`size: auto` (the default) detects the screen itself — screen and
+window size, pixel ratio, and whether the pointer is touch or mouse —
+classifies the device, and picks the size for that screen:
+
+| Detected | How | Eyes up to | Text |
+| --- | --- | --- | --- |
+| Phone | short side ≤ 480px | 500px (same as Medium) | normal |
+| Tablet | touch, smaller than a wall panel | 680px | a bit bigger |
+| Wall panel | touch, long side ≥ 1600px | 920px | big, read-across-the-room |
+| Desktop / TV | mouse pointer | 680px | a bit bigger |
+
+The editor shows what was detected (e.g. "Detected: tablet,
+1280×800"). Detection re-runs live on resize and rotation. The card's
+spot on the dashboard always caps the size, so the eyes never overflow
+their slot — a narrow phone column stays narrow, a wide wall section
+gets big eyes. In Home Assistant's sections view the card also reports
+grid options (12 columns, rows by detected device) and a masonry card
+size, so it lands right-sized by default.
+
+Manual sizes still work: `small`, `medium`, `large`, and `fill` (eyes
+fill whatever width the card gets). Existing cards with a size set keep
+it exactly; cards with no size set now use Auto — on a phone that is
+the same look as the old Medium default, on bigger screens the eyes
+grow.
 
 ## Honest limits
 
-- v0.2.0. **Not yet proven on a live Home Assistant** — logic tests and
+- v0.2.1. **Not yet proven on a live Home Assistant** — logic tests and
   a standalone demo pass, but the real test is installing it and talking
   to a satellite.
 - Timer eyes read a plain `timer.*` entity (finish time + duration) and
@@ -435,6 +466,14 @@ There is a preview for every holiday theme (`seasonal-*-dark.png`).
 
 - Donate: [PayPal](https://paypal.me/ricearoni420)
 
+## Credits
+
+Holiday artwork: Twemoji graphics © Twitter, Inc and other
+contributors, licensed CC-BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), via
+https://github.com/jdecked/twemoji — embedded and repositioned.
+
 ## Licence
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). The embedded Twemoji artwork above is
+CC-BY 4.0, not MIT.

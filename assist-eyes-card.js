@@ -9,6 +9,10 @@
  * expressions, clock + now playing, event bridge, holiday themes,
  * follow-touch gaze, pet-it hearts, saveable settings presets,
  * 16 languages and per-country holiday calendars.
+ * Holiday artwork: Twemoji graphics © Twitter, Inc and other
+ * contributors, licensed CC-BY 4.0
+ * (https://creativecommons.org/licenses/by/4.0/), via
+ * https://github.com/jdecked/twemoji — embedded and repositioned.
  * MIT licence — see LICENSE.
  */
 'use strict';
@@ -17,7 +21,7 @@
 /* Pure logic (also exported for Node tests)                           */
 /* ------------------------------------------------------------------ */
 
-const ASSIST_EYES_VERSION = '0.2.0';
+const ASSIST_EYES_VERSION = '0.2.1';
 
 const ASSIST_EYES_STATES = ['idle', 'listening', 'processing', 'responding', 'unavailable'];
 
@@ -106,6 +110,10 @@ const ASSIST_EYES_I18N = {
     sec_tap: "Tap actions", sec_timer: "Timer eyes", sec_touch: "Touch",
     sec_weather: "Weather eyes", seconds: "seconds", show_label: "Show label",
     show_room: "Show room name (active satellite)", size: "Size", sleep: "Sleeping",
+    size_auto: "Auto (detect my screen)", size_fill: "Fill the card",
+    size_hint: "Auto detects your screen — phone, tablet, wall panel or desktop — and picks the right size. It never grows past the card spot on your dashboard.",
+    size_detected: "Detected: {device}, {width}×{height}", device_phone: "phone", device_tablet: "tablet",
+    device_wall: "wall panel", device_desktop: "desktop",
     sleep_after: "Sleep after", sleep_hint: "Droopy lids, slow breathing, Z. Wakes on satellite activity, alert, event or tap. Never in demo mode.", sleep_toggle: "Doze off after long idle",
     small: "Small", state_colors_hint: "Off = the one eye colour above (grey when offline).", state_colors_toggle: "Use a different colour for each state",
     style_cat: "Cat", style_robot: "Robot ring", style_round: "Round",
@@ -173,6 +181,10 @@ const ASSIST_EYES_I18N = {
     sec_tap: "Actions d'appui", sec_timer: "Yeux minuteur", sec_touch: "Tactile",
     sec_weather: "Yeux météo", seconds: "secondes", show_label: "Afficher l'étiquette",
     show_room: "Afficher le nom de la pièce (satellite actif)", size: "Taille", sleep: "Sommeil",
+    size_auto: "Auto (détecter mon écran)", size_fill: "Remplir la carte",
+    size_hint: "Auto détecte votre écran — téléphone, tablette, panneau mural ou ordinateur — et choisit la bonne taille, sans dépasser la place de la carte.",
+    size_detected: "Détecté : {device}, {width}×{height}", device_phone: "téléphone", device_tablet: "tablette",
+    device_wall: "panneau mural", device_desktop: "ordinateur",
     sleep_after: "Dormir après", sleep_hint: "Paupières tombantes, respiration lente, Z. Se réveille à l'activité du satellite, une alerte, un événement ou un appui. Jamais en mode démo.", sleep_toggle: "S'endormir après un long repos",
     small: "Petit", state_colors_hint: "Désactivé = la seule couleur des yeux ci-dessus (gris hors ligne).", state_colors_toggle: "Utiliser une couleur différente pour chaque état",
     style_cat: "Chat", style_robot: "Anneau robot", style_round: "Rond",
@@ -240,6 +252,10 @@ const ASSIST_EYES_I18N = {
     sec_tap: "Tipp-Aktionen", sec_timer: "Timer-Augen", sec_touch: "Berührung",
     sec_weather: "Wetter-Augen", seconds: "Sekunden", show_label: "Beschriftung zeigen",
     show_room: "Raumname zeigen (aktiver Satellit)", size: "Größe", sleep: "Schlafen",
+    size_auto: "Auto (Bildschirm erkennen)", size_fill: "Karte füllen",
+    size_hint: "Auto erkennt deinen Bildschirm — Handy, Tablet, Wandpanel oder Desktop — und wählt die richtige Größe, nie größer als der Kartenplatz.",
+    size_detected: "Erkannt: {device}, {width}×{height}", device_phone: "Handy", device_tablet: "Tablet",
+    device_wall: "Wandpanel", device_desktop: "Desktop",
     sleep_after: "Schlafen nach", sleep_hint: "Hängende Lider, langsames Atmen, Z. Wacht bei Satellitenaktivität, Alarm, Ereignis oder Tippen. Nie im Demo-Modus.", sleep_toggle: "Nach langem Leerlauf einnicken",
     small: "Klein", state_colors_hint: "Aus = die eine Augenfarbe oben (grau offline).", state_colors_toggle: "Für jeden Zustand eine andere Farbe nutzen",
     style_cat: "Katze", style_robot: "Roboterring", style_round: "Rund",
@@ -307,6 +323,10 @@ const ASSIST_EYES_I18N = {
     sec_tap: "Acciones de toque", sec_timer: "Ojos temporizador", sec_touch: "Táctil",
     sec_weather: "Ojos del tiempo", seconds: "segundos", show_label: "Mostrar etiqueta",
     show_room: "Mostrar nombre de la habitación (satélite activo)", size: "Tamaño", sleep: "Durmiendo",
+    size_auto: "Auto (detectar mi pantalla)", size_fill: "Llenar la tarjeta",
+    size_hint: "Auto detecta tu pantalla — teléfono, tableta, panel de pared o escritorio — y elige el tamaño correcto, sin pasar del espacio de la tarjeta.",
+    size_detected: "Detectado: {device}, {width}×{height}", device_phone: "teléfono", device_tablet: "tableta",
+    device_wall: "panel de pared", device_desktop: "escritorio",
     sleep_after: "Dormir tras", sleep_hint: "Párpados caídos, respiración lenta, Z. Despierta con actividad del satélite, alerta, evento o toque. Nunca en modo demo.", sleep_toggle: "Dormirse tras un reposo largo",
     small: "Pequeño", state_colors_hint: "Desactivado = el único color de ojos de arriba (gris sin conexión).", state_colors_toggle: "Usar un color distinto para cada estado",
     style_cat: "Gato", style_robot: "Anillo robot", style_round: "Redondo",
@@ -374,6 +394,10 @@ const ASSIST_EYES_I18N = {
     sec_tap: "Ações de toque", sec_timer: "Olhos temporizador", sec_touch: "Toque",
     sec_weather: "Olhos do tempo", seconds: "segundos", show_label: "Mostrar rótulo",
     show_room: "Mostrar nome da divisão (satélite ativo)", size: "Tamanho", sleep: "A dormir",
+    size_auto: "Auto (detetar o meu ecrã)", size_fill: "Preencher o cartão",
+    size_hint: "Auto deteta o seu ecrã — telemóvel, tablet, painel de parede ou computador — e escolhe o tamanho certo, sem passar do espaço do cartão.",
+    size_detected: "Detetado: {device}, {width}×{height}", device_phone: "telemóvel", device_tablet: "tablet",
+    device_wall: "painel de parede", device_desktop: "computador",
     sleep_after: "Dormir após", sleep_hint: "Pálpebras caídas, respiração lenta, Z. Acorda com atividade do satélite, alerta, evento ou toque. Nunca em modo demo.", sleep_toggle: "Adormecer após repouso longo",
     small: "Pequeno", state_colors_hint: "Desligado = a única cor de olhos acima (cinzento offline).", state_colors_toggle: "Usar uma cor diferente para cada estado",
     style_cat: "Gato", style_robot: "Anel robô", style_round: "Redondo",
@@ -441,6 +465,10 @@ const ASSIST_EYES_I18N = {
     sec_tap: "Azioni tocco", sec_timer: "Occhi timer", sec_touch: "Tocco",
     sec_weather: "Occhi meteo", seconds: "secondi", show_label: "Mostra etichetta",
     show_room: "Mostra nome stanza (satellite attivo)", size: "Dimensione", sleep: "Dorme",
+    size_auto: "Auto (rileva lo schermo)", size_fill: "Riempi la scheda",
+    size_hint: "Auto rileva lo schermo — telefono, tablet, pannello a muro o desktop — e sceglie la misura giusta, senza superare lo spazio della scheda.",
+    size_detected: "Rilevato: {device}, {width}×{height}", device_phone: "telefono", device_tablet: "tablet",
+    device_wall: "pannello a muro", device_desktop: "desktop",
     sleep_after: "Dormi dopo", sleep_hint: "Palpebre cadenti, respiro lento, Z. Si sveglia con attività satellite, avviso, evento o tocco. Mai in modalità demo.", sleep_toggle: "Addormentarsi dopo lungo riposo",
     small: "Piccolo", state_colors_hint: "Disattivato = l'unico colore occhi sopra (grigio offline).", state_colors_toggle: "Usa un colore diverso per ogni stato",
     style_cat: "Gatto", style_robot: "Anello robot", style_round: "Rotondo",
@@ -508,6 +536,10 @@ const ASSIST_EYES_I18N = {
     sec_tap: "Tikacties", sec_timer: "Timerogen", sec_touch: "Aanraken",
     sec_weather: "Weerogen", seconds: "seconden", show_label: "Label tonen",
     show_room: "Kamenaam tonen (actieve satelliet)", size: "Grootte", sleep: "Slapen",
+    size_auto: "Auto (scherm detecteren)", size_fill: "Kaart vullen",
+    size_hint: "Auto detecteert je scherm — telefoon, tablet, wandpaneel of desktop — en kiest de juiste maat, nooit groter dan de kaartplek.",
+    size_detected: "Gedetecteerd: {device}, {width}×{height}", device_phone: "telefoon", device_tablet: "tablet",
+    device_wall: "wandpaneel", device_desktop: "desktop",
     sleep_after: "Slapen na", sleep_hint: "Hangende oogleden, langzame ademhaling, Z. Wordt wakker bij satellietactiviteit, melding, gebeurtenis of tik. Nooit in demomodus.", sleep_toggle: "Indommelen na lang inactief",
     small: "Klein", state_colors_hint: "Uit = de ene oogkleur hierboven (grijs wanneer offline).", state_colors_toggle: "Gebruik een andere kleur voor elke status",
     style_cat: "Kat", style_robot: "Robotring", style_round: "Rond",
@@ -575,6 +607,10 @@ const ASSIST_EYES_I18N = {
     sec_tap: "Akcje stuknięcia", sec_timer: "Oczy timera", sec_touch: "Dotyk",
     sec_weather: "Oczy pogody", seconds: "sekund", show_label: "Pokaż etykietę",
     show_room: "Pokaż nazwę pokoju (aktywna satelita)", size: "Rozmiar", sleep: "Spanie",
+    size_auto: "Auto (wykryj ekran)", size_fill: "Wypełnij kartę",
+    size_hint: "Auto wykrywa ekran — telefon, tablet, panel ścienny lub komputer — i dobiera rozmiar, nie większy niż miejsce karty.",
+    size_detected: "Wykryto: {device}, {width}×{height}", device_phone: "telefon", device_tablet: "tablet",
+    device_wall: "panel ścienny", device_desktop: "komputer",
     sleep_after: "Śpij po", sleep_hint: "Opadające powieki, powolny oddech, Z. Budzi się przy aktywności satelity, alercie, zdarzeniu lub stuknięciu. Nigdy w trybie demo.", sleep_toggle: "Zasypiaj po długiej bezczynności",
     small: "Mały", state_colors_hint: "Wyłączone = jeden kolor oczu powyżej (szary offline).", state_colors_toggle: "Użyj innego koloru dla każdego stanu",
     style_cat: "Kot", style_robot: "Pierścień robota", style_round: "Okrągłe",
@@ -642,6 +678,10 @@ const ASSIST_EYES_I18N = {
     sec_tap: "Tryckåtgärder", sec_timer: "Timerögon", sec_touch: "Beröring",
     sec_weather: "Väderögon", seconds: "sekunder", show_label: "Visa etikett",
     show_room: "Visa rumsnamn (aktiv satellit)", size: "Storlek", sleep: "Sover",
+    size_auto: "Auto (känn av skärmen)", size_fill: "Fyll kortet",
+    size_hint: "Auto känner av skärmen — telefon, surfplatta, väggpanel eller dator — och väljer rätt storlek, aldrig större än kortets plats.",
+    size_detected: "Upptäckt: {device}, {width}×{height}", device_phone: "telefon", device_tablet: "surfplatta",
+    device_wall: "väggpanel", device_desktop: "dator",
     sleep_after: "Sov efter", sleep_hint: "Hängande ögonlock, långsam andning, Z. Vaknar vid satellitaktivitet, varning, händelse eller tryck. Aldrig i demoläge.", sleep_toggle: "Somna efter långt viloläge",
     small: "Liten", state_colors_hint: "Av = den enda ögonfärgen ovan (grå offline).", state_colors_toggle: "Använd olika färg för varje tillstånd",
     style_cat: "Katt", style_robot: "Robotring", style_round: "Rund",
@@ -709,6 +749,10 @@ const ASSIST_EYES_I18N = {
     sec_tap: "Trykhandlinger", sec_timer: "Timerøjne", sec_touch: "Berøring",
     sec_weather: "Vejrøjne", seconds: "sekunder", show_label: "Vis etiket",
     show_room: "Vis rumnavn (aktiv satellit)", size: "Størrelse", sleep: "Sover",
+    size_auto: "Auto (registrer skærmen)", size_fill: "Fyld kortet",
+    size_hint: "Auto registrerer skærmen — telefon, tablet, vægpanel eller computer — og vælger den rigtige størrelse, aldrig større end kortets plads.",
+    size_detected: "Registreret: {device}, {width}×{height}", device_phone: "telefon", device_tablet: "tablet",
+    device_wall: "vægpanel", device_desktop: "computer",
     sleep_after: "Sov efter", sleep_hint: "Hængende øjenlåg, langsom vejrtrækning, Z. Vågner ved satellitaktivitet, alarm, hændelse eller tryk. Aldrig i demotilstand.", sleep_toggle: "Fald i søvn efter lang inaktivitet",
     small: "Lille", state_colors_hint: "Fra = den ene øjenfarve ovenfor (grå offline).", state_colors_toggle: "Brug en anden farve til hver tilstand",
     style_cat: "Kat", style_robot: "Robotring", style_round: "Rund",
@@ -776,6 +820,10 @@ const ASSIST_EYES_I18N = {
     sec_tap: "Trykkhandlinger", sec_timer: "Timerøyne", sec_touch: "Berøring",
     sec_weather: "Værøyne", seconds: "sekunder", show_label: "Vis etikett",
     show_room: "Vis romnavn (aktiv satellitt)", size: "Størrelse", sleep: "Sover",
+    size_auto: "Auto (oppdag skjermen)", size_fill: "Fyll kortet",
+    size_hint: "Auto oppdager skjermen — telefon, nettbrett, veggpanel eller datamaskin — og velger riktig størrelse, aldri større enn kortets plass.",
+    size_detected: "Oppdaget: {device}, {width}×{height}", device_phone: "telefon", device_tablet: "nettbrett",
+    device_wall: "veggpanel", device_desktop: "datamaskin",
     sleep_after: "Sov etter", sleep_hint: "Hengende øyelokk, langsom pust, Z. Våkner ved satellittaktivitet, varsel, hendelse eller trykk. Aldri i demomodus.", sleep_toggle: "Sovne etter lang inaktivitet",
     small: "Liten", state_colors_hint: "Av = den ene øyenfargen over (grå offline).", state_colors_toggle: "Bruk en annen farge for hver tilstand",
     style_cat: "Katt", style_robot: "Robotring", style_round: "Rund",
@@ -843,6 +891,10 @@ const ASSIST_EYES_I18N = {
     sec_tap: "Napautustoiminnot", sec_timer: "Ajastinsilmät", sec_touch: "Kosketus",
     sec_weather: "Sääsilmät", seconds: "sekuntia", show_label: "Näytä tunniste",
     show_room: "Näytä huoneen nimi (aktiivinen satelliitti)", size: "Koko", sleep: "Nukkuu",
+    size_auto: "Auto (tunnista näyttö)", size_fill: "Täytä kortti",
+    size_hint: "Auto tunnistaa näytön — puhelin, tabletti, seinäpaneeli tai tietokone — ja valitsee oikean koon, ei koskaan kortin paikkaa suurempana.",
+    size_detected: "Tunnistettu: {device}, {width}×{height}", device_phone: "puhelin", device_tablet: "tabletti",
+    device_wall: "seinäpaneeli", device_desktop: "tietokone",
     sleep_after: "Nuku jälkeen", sleep_hint: "Roikkuvat silmäluomet, hidas hengitys, Z. Herää satelliittiaktiivisuuteen, hälytykseen, tapahtumaan tai napautukseen. Ei koskaan demotilassa.", sleep_toggle: "Nukahda pitkän lepotilan jälkeen",
     small: "Pieni", state_colors_hint: "Pois = yllä oleva yksi silmien väri (harmaa offline-tilassa).", state_colors_toggle: "Käytä eri väriä jokaiselle tilalle",
     style_cat: "Kissa", style_robot: "Robottirengas", style_round: "Pyöreä",
@@ -910,6 +962,10 @@ const ASSIST_EYES_I18N = {
     sec_tap: "Akce klepnutí", sec_timer: "Oči časovače", sec_touch: "Dotyk",
     sec_weather: "Oči počasí", seconds: "sekund", show_label: "Zobrazit štítek",
     show_room: "Zobrazit název místnosti (aktivní satelit)", size: "Velikost", sleep: "Spí",
+    size_auto: "Auto (rozpoznat obrazovku)", size_fill: "Vyplnit kartu",
+    size_hint: "Auto rozpozná obrazovku — telefon, tablet, nástěnný panel nebo počítač — a zvolí správnou velikost, nikdy větší než místo karty.",
+    size_detected: "Rozpoznáno: {device}, {width}×{height}", device_phone: "telefon", device_tablet: "tablet",
+    device_wall: "nástěnný panel", device_desktop: "počítač",
     sleep_after: "Usnout po", sleep_hint: "Klesající víčka, pomalé dýchání, Z. Probudí se při aktivitě satelitu, výstraze, události nebo klepnutí. Nikdy v demo režimu.", sleep_toggle: "Usnout po dlouhé nečinnosti",
     small: "Malá", state_colors_hint: "Vypnuto = jedna barva očí výše (šedá offline).", state_colors_toggle: "Použít jinou barvu pro každý stav",
     style_cat: "Kočka", style_robot: "Robotický kruh", style_round: "Kulaté",
@@ -977,6 +1033,10 @@ const ASSIST_EYES_I18N = {
     sec_tap: "Дії торкання", sec_timer: "Очі таймера", sec_touch: "Дотик",
     sec_weather: "Очі погоди", seconds: "секунд", show_label: "Показувати мітку",
     show_room: "Показувати назву кімнати (активний сателіт)", size: "Розмір", sleep: "Спить",
+    size_auto: "Авто (визначити екран)", size_fill: "Заповнити картку",
+    size_hint: "Авто визначає екран — телефон, планшет, настінна панель чи комп’ютер — і добирає розмір, не більший за місце картки.",
+    size_detected: "Визначено: {device}, {width}×{height}", device_phone: "телефон", device_tablet: "планшет",
+    device_wall: "настінна панель", device_desktop: "комп’ютер",
     sleep_after: "Спати після", sleep_hint: "Опущені повіки, повільне дихання, Z. Прокидається від активності сателіта, тривоги, події чи торкання. Ніколи в демо-режимі.", sleep_toggle: "Дрімати після довгої бездіяльності",
     small: "Малий", state_colors_hint: "Вимкнено = один колір очей вище (сірий не в мережі).", state_colors_toggle: "Використовувати інший колір для кожного стану",
     style_cat: "Кіт", style_robot: "Роботичне кільце", style_round: "Круглі",
@@ -1044,6 +1104,10 @@ const ASSIST_EYES_I18N = {
     sec_tap: "タップアクション", sec_timer: "タイマーの目", sec_touch: "タッチ",
     sec_weather: "天気の目", seconds: "秒", show_label: "ラベルを表示",
     show_room: "部屋名を表示（アクティブなサテライト）", size: "サイズ", sleep: "睡眠中",
+    size_auto: "自動（画面を検出）", size_fill: "カードいっぱい",
+    size_hint: "自動は画面（スマホ、タブレット、壁パネル、デスクトップ）を検出してちょうどいい大きさにします。カードの場所より大きくはなりません。",
+    size_detected: "検出: {device}、{width}×{height}", device_phone: "スマホ", device_tablet: "タブレット",
+    device_wall: "壁パネル", device_desktop: "デスクトップ",
     sleep_after: "この時間後に眠る", sleep_hint: "たれたまぶた、ゆっくりした呼吸、Z。サテライトの活動・警報・イベント・タップで起きます。デモモードでは決して眠りません。", sleep_toggle: "長い待機のあとうとうとする",
     small: "小", state_colors_hint: "オフ = 上の1色の目（オフライン時はグレー）。", state_colors_toggle: "状態ごとに違う色を使う",
     style_cat: "猫", style_robot: "ロボットの輪", style_round: "丸い",
@@ -1111,6 +1175,10 @@ const ASSIST_EYES_I18N = {
     sec_tap: "点按操作", sec_timer: "计时器眼睛", sec_touch: "触摸",
     sec_weather: "天气眼睛", seconds: "秒", show_label: "显示标签",
     show_room: "显示房间名称（活跃卫星）", size: "大小", sleep: "睡眠中",
+    size_auto: "自动（检测屏幕）", size_fill: "填满卡片",
+    size_hint: "自动会检测屏幕——手机、平板、墙面面板或桌面——并选合适的大小，绝不会超过卡片在仪表盘上的位置。",
+    size_detected: "已检测：{device}，{width}×{height}", device_phone: "手机", device_tablet: "平板",
+    device_wall: "墙面面板", device_desktop: "桌面",
     sleep_after: "多久后睡觉", sleep_hint: "眼皮下垂、缓慢呼吸、Z。在卫星活动、警报、事件或点按时醒来。演示模式下绝不睡觉。", sleep_toggle: "长时间空闲后打瞌睡",
     small: "小", state_colors_hint: "关闭 = 上方单一眼睛颜色（离线时为灰色）。", state_colors_toggle: "每个状态使用不同颜色",
     style_cat: "猫", style_robot: "机器人圆环", style_round: "圆形",
@@ -1263,7 +1331,7 @@ const ASSIST_EYES_DEFAULTS = {
   entities: [],
   color: '#38bdf8',
   glow: 12,
-  size: 'medium',
+  size: 'auto',
   background: 'card',
   hide_when_idle: false,
   dim_when_idle: true,
@@ -1482,10 +1550,113 @@ const ASSIST_EYES_BUILTIN_PRESETS = [
 const ASSIST_EYES_EXPRESSIONS = ['normal', 'happy', 'alert', 'sleepy', 'sad', 'talking'];
 
 const ASSIST_EYES_SIZES = {
+  auto: { stage: 188, cardSize: 4, rows: 4 },
   small: { stage: 132, cardSize: 3, rows: 3 },
   medium: { stage: 188, cardSize: 4, rows: 4 },
   large: { stage: 264, cardSize: 6, rows: 6 },
+  fill: { stage: 264, cardSize: 8, rows: 8 },
 };
+
+/* ---------------- Screen detection + auto sizing ---------------- */
+// Auto size DETECTS THE SCREEN itself — screen/inner size, pixel ratio,
+// pointer type — classifies the device, and picks the size for that
+// screen. The card container still caps it, so it never overflows its
+// dashboard slot. Manual sizes override detection entirely.
+//
+// Thresholds (CSS pixels, short side = smaller of width/height):
+//   phone   short side <= 480 (any pointer)
+//   wall    touch (coarse pointer) and long side >= 1600
+//   tablet  touch, everything else
+//   desktop fine pointer / mouse, everything else
+function assistEyesClassifyScreen(env) {
+  const e = env && typeof env === 'object' ? env : {};
+  const num = (v) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : 0);
+  const width = Math.round(num(e.innerWidth) || num(e.screenWidth) || 1024);
+  const height = Math.round(num(e.innerHeight) || num(e.screenHeight) || 768);
+  const shortSide = Math.min(width, height);
+  const longSide = Math.max(width, height);
+  const coarse = !!e.coarsePointer;
+  let deviceClass;
+  if (shortSide <= 480) deviceClass = 'phone';
+  else if (coarse && longSide >= 1600) deviceClass = 'wall';
+  else if (coarse) deviceClass = 'tablet';
+  else deviceClass = 'desktop';
+  return {
+    deviceClass,
+    width,
+    height,
+    shortSide,
+    longSide,
+    orientation: width >= height ? 'landscape' : 'portrait',
+    devicePixelRatio: num(e.devicePixelRatio) || 1,
+    coarsePointer: coarse,
+  };
+}
+
+// Target size per detected device. Phone matches the old Medium look
+// (500px stage cap, normal text) so existing dashboards do not shrink.
+const ASSIST_EYES_AUTO_TARGETS = {
+  phone: { stageMaxWidth: 500, textScale: 1, cardSize: 4, rows: 4 },
+  tablet: { stageMaxWidth: 680, textScale: 1.15, cardSize: 6, rows: 6 },
+  wall: { stageMaxWidth: 920, textScale: 1.5, cardSize: 8, rows: 8 },
+  desktop: { stageMaxWidth: 680, textScale: 1.15, cardSize: 6, rows: 6 },
+};
+
+function assistEyesAutoSize(env, containerWidth) {
+  const screen = assistEyesClassifyScreen(env);
+  const target = ASSIST_EYES_AUTO_TARGETS[screen.deviceClass];
+  const cap = Number.isFinite(Number(containerWidth)) && Number(containerWidth) > 0
+    ? Number(containerWidth)
+    : Infinity;
+  return {
+    ...screen,
+    stageMaxWidth: Math.min(target.stageMaxWidth, cap),
+    targetStageMaxWidth: target.stageMaxWidth,
+    textScale: target.textScale,
+    cardSize: target.cardSize,
+    rows: target.rows,
+  };
+}
+
+// Sections-view grid options for a size setting (+ detected screen for
+// auto). Columns are HA's 12-wide section grid.
+function assistEyesGridOptions(size, env) {
+  const rows = size === 'auto'
+    ? assistEyesAutoSize(env).rows
+    : (ASSIST_EYES_SIZES[size] || ASSIST_EYES_SIZES.auto).rows;
+  return {
+    columns: 12,
+    rows,
+    min_columns: 4,
+    max_columns: 12,
+    min_rows: 3,
+    max_rows: 10,
+  };
+}
+
+function assistEyesCardSize(size, env) {
+  if (size === 'auto') return assistEyesAutoSize(env).cardSize;
+  return (ASSIST_EYES_SIZES[size] || ASSIST_EYES_SIZES.auto).cardSize;
+}
+
+// Read the real screen in the browser. Returns a plain env object for
+// the pure functions above; safe (defaults) outside a browser.
+function assistEyesDetectScreen() {
+  if (typeof window === 'undefined') return {};
+  const vv = window.visualViewport;
+  const coarse = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(hover: none)').matches
+    : false;
+  return {
+    screenWidth: window.screen ? window.screen.width : 0,
+    screenHeight: window.screen ? window.screen.height : 0,
+    innerWidth: vv && vv.width ? vv.width : window.innerWidth,
+    innerHeight: vv && vv.height ? vv.height : window.innerHeight,
+    devicePixelRatio: window.devicePixelRatio || 1,
+    coarsePointer: coarse,
+  };
+}
 
 // CSS named colours (CSS Color 4) + transparent/currentcolor. Used as the
 // keyword whitelist where CSS.supports is unavailable (e.g. Node tests), so
@@ -2433,8 +2604,20 @@ const ASSIST_EYES_EPIPHANY_COUNTRIES = ['ES', 'IT', 'DE', 'PL', 'SE', 'FI', 'CZ'
 const ASSIST_EYES_LUCIA_COUNTRIES = ['SE', 'NO', 'FI', 'DK'];
 const ASSIST_EYES_SOUTHERN_COUNTRIES = ['AU', 'NZ', 'ZA', 'BR'];
 
+// Calendar-day ordinal for a local year/month/day. Mapping the local
+// date components through Date.UTC gives a plain integer day number, so
+// adding/subtracting days (lead days, Easter offsets, season ends) is
+// exact calendar arithmetic — raw millisecond math (start - lead *
+// 86400000) shifts by an hour across DST changes and dropped the last
+// day of windows that crossed one (e.g. carnival = Easter-47 in
+// America/St_Johns). Never compare these ordinals to epoch ms.
+function assistEyesDayOrdinal(year, month, day) {
+  return Date.UTC(year, month - 1, day) / 86400000;
+}
+
 // Holiday windows for one year + country. Each entry:
-// [theme, startMs, endMs, leadApplies, tint, rank] — lower rank wins
+// [theme, startDay, endDay, leadApplies, tint, rank] (day ordinals,
+// see assistEyesDayOrdinal) — lower rank wins
 // when lead days make windows overlap. Country '' is the pre-country
 // worldwide set (existing configs unchanged); 'INTL' is the widely
 // celebrated set only. Movable feasts are computed (Easter computus,
@@ -2444,8 +2627,7 @@ const ASSIST_EYES_SOUTHERN_COUNTRIES = ['AU', 'NZ', 'ZA', 'BR'];
 // guessed — see README.
 function assistEyesHolidayWindows(year, country) {
   const y = year;
-  const DAY = 86400000;
-  const at = (yy, m, day) => new Date(yy, m - 1, day).getTime();
+  const at = assistEyesDayOrdinal;
   const legacy = country === '';
   const intl = country === 'INTL';
   const windows = [];
@@ -2456,10 +2638,13 @@ function assistEyesHolidayWindows(year, country) {
   add('christmas', at(y, 12, 24), at(y, 12, 26), true, '', 0);
   add('new_year', at(y, 12, 31), at(y + 1, 1, country === 'JP' ? 3 : 1), true, '', 1);
   add('valentines', at(y, 2, 14), at(y, 2, 14), true, '', 2);
-  const easterMs = country === 'UA'
-    ? assistEyesOrthodoxEaster(y).getTime()
+  const easterDay = country === 'UA'
+    ? (() => {
+        const e = assistEyesOrthodoxEaster(y);
+        return at(e.getFullYear(), e.getMonth() + 1, e.getDate());
+      })()
     : (() => { const e = assistEyesEasterSunday(y); return at(y, e.month, e.day); })();
-  add('easter', easterMs - 2 * DAY, easterMs + DAY, true, '', 4);
+  add('easter', easterDay - 2, easterDay + 1, true, '', 4);
 
   if (legacy || ASSIST_EYES_PATRICK_COUNTRIES.includes(country)) {
     add('st_patricks', at(y, 3, 17), at(y, 3, 17), true, '', 3);
@@ -2489,7 +2674,7 @@ function assistEyesHolidayWindows(year, country) {
     });
     if (ASSIST_EYES_CARNIVAL_COUNTRIES.includes(country)) {
       // Carnival Monday-Tuesday (Shrove Tuesday = Easter - 47 days).
-      add('celebration', easterMs - 48 * DAY, easterMs - 47 * DAY, true, '#c4b5fd', 8);
+      add('celebration', easterDay - 48, easterDay - 47, true, '#c4b5fd', 8);
     }
     if (ASSIST_EYES_EPIPHANY_COUNTRIES.includes(country)) {
       // Epiphany / Three Kings: Christmas art, but never beats New Year.
@@ -2518,11 +2703,11 @@ function assistEyesHolidayWindows(year, country) {
 
   // Seasons (no lead days). Southern hemisphere seasons are swapped.
   if (ASSIST_EYES_SOUTHERN_COUNTRIES.includes(country)) {
-    add('summer', at(y, 12, 1), at(y + 1, 3, 1) - DAY, false, '', 10);
+    add('summer', at(y, 12, 1), at(y + 1, 3, 1) - 1, false, '', 10);
     add('winter', at(y, 6, 21), at(y, 8, 31), false, '', 11);
   } else {
     add('summer', at(y, 6, 21), at(y, 8, 31), false, '', 10);
-    add('winter', at(y, 12, 1), at(y + 1, 3, 1) - DAY, false, '', 11);
+    add('winter', at(y, 12, 1), at(y + 1, 3, 1) - 1, false, '', 11);
   }
   return windows;
 }
@@ -2534,26 +2719,36 @@ function assistEyesHolidayWindows(year, country) {
 // worldwide set, so old configs and old callers behave as before).
 // Birthday is manual only. Returns {theme, color} — color is a
 // per-holiday tint (e.g. King's Day orange) or '' for the theme tint.
-function assistEyesSeasonalInfoForDate(date, leadDays, country) {
-  const d = date instanceof Date ? date : new Date(date);
-  if (!Number.isFinite(d.getTime())) return { theme: '', color: '' };
+// Core lookup by local calendar date parts {year, month, day}.
+function assistEyesSeasonalInfoForParts(parts, leadDays, country) {
+  if (!parts || !Number.isFinite(parts.year) ||
+      !Number.isFinite(parts.month) || !Number.isFinite(parts.day)) {
+    return { theme: '', color: '' };
+  }
   const lead = Math.round(assistEyesClampNumber(leadDays, 0, 30, 7));
   const code = country === undefined || country === null
     ? ''
     : assistEyesNormalizeCountryCode(country) || (country === '' ? '' : 'INTL');
-  const dayMs = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-  const DAY = 86400000;
+  const today = assistEyesDayOrdinal(parts.year, parts.month, parts.day);
   let best = null;
-  for (const y of [d.getFullYear() - 1, d.getFullYear(), d.getFullYear() + 1]) {
+  for (const y of [parts.year - 1, parts.year, parts.year + 1]) {
     for (const [theme, start, end, leadApplies, tint, rank] of
       assistEyesHolidayWindows(y, code)) {
-      const from = leadApplies ? start - lead * DAY : start;
-      if (dayMs >= from && dayMs <= end && (!best || rank < best.rank)) {
+      const from = leadApplies ? start - lead : start;
+      if (today >= from && today <= end && (!best || rank < best.rank)) {
         best = { theme, color: tint, rank };
       }
     }
   }
   return best ? { theme: best.theme, color: best.color } : { theme: '', color: '' };
+}
+
+function assistEyesSeasonalInfoForDate(date, leadDays, country) {
+  const d = date instanceof Date ? date : new Date(date);
+  if (!Number.isFinite(d.getTime())) return { theme: '', color: '' };
+  return assistEyesSeasonalInfoForParts(
+    { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate() },
+    leadDays, country);
 }
 
 function assistEyesSeasonalThemeForDate(date, leadDays, country) {
@@ -2738,6 +2933,11 @@ const AssistEyesLogic = {
   styles: ASSIST_EYES_STYLES,
   defaults: ASSIST_EYES_DEFAULTS,
   sizes: ASSIST_EYES_SIZES,
+  classifyScreen: assistEyesClassifyScreen,
+  autoSize: assistEyesAutoSize,
+  gridOptions: assistEyesGridOptions,
+  cardSizeFor: assistEyesCardSize,
+  detectScreen: assistEyesDetectScreen,
   isValidColor: assistEyesIsValidColor,
   clampGlow: assistEyesClampGlow,
   normalizeConfig: assistEyesNormalizeConfig,
@@ -2840,7 +3040,7 @@ if (ASSIST_EYES_HAS_DOM) {
             padding: 12px 8px 10px; box-sizing: border-box; height: 100%;
             transition: opacity .6s ease; }
     .stage { --eye-user: #38bdf8; --eye: var(--eye-user); --glow: 12px;
-             --blink-duration: 5.4s; width: 100%; max-width: 560px; }
+             --blink-duration: 5.4s; width: 100%; max-width: 560px; min-width: 0; }
     .stage[data-state="unavailable"] { --eye: #aeb9c6; }
     svg { display: block; width: 100%; height: auto; }
     .eyes { filter: drop-shadow(0 0 var(--glow) var(--eye)); transition: opacity .4s ease; }
@@ -2868,14 +3068,14 @@ if (ASSIST_EYES_HAS_DOM) {
                   filter: drop-shadow(0 0 8px var(--eye)); }
     .timer-ring.on { opacity: .95; }
     .timer-ring.spin { animation: ae-ring-spin 2.4s linear infinite; }
-    .label { margin-top: 2px; font-size: 15px; font-weight: 500; letter-spacing: .02em;
+    .label { margin-top: 2px; font-size: calc(15px * var(--ae-text-scale, 1)); overflow-wrap: anywhere; font-weight: 500; letter-spacing: .02em;
              color: var(--secondary-text-color, #727272); text-align: center; min-height: 20px; }
     .label.off { display: none; }
     .label.alert { color: #ef4444; font-weight: 700; }
-    .timer-text { font-size: 20px; font-weight: 700; text-align: center;
+    .timer-text { font-size: calc(20px * var(--ae-text-scale, 1)); overflow-wrap: anywhere; font-weight: 700; text-align: center;
                   font-variant-numeric: tabular-nums; min-height: 0; }
     .timer-text:empty { display: none; }
-    .room { font-size: 13px; color: var(--secondary-text-color, #727272);
+    .room { font-size: calc(13px * var(--ae-text-scale, 1)); overflow-wrap: anywhere; color: var(--secondary-text-color, #727272);
             text-align: center; }
     .room:empty { display: none; }
 
@@ -2933,11 +3133,11 @@ if (ASSIST_EYES_HAS_DOM) {
     .paused *, .paused { animation-play-state: paused !important; }
 
     /* Clock + now playing lines under the eyes */
-    .clock { font-size: 19px; font-weight: 600; text-align: center;
+    .clock { font-size: calc(19px * var(--ae-text-scale, 1)); font-weight: 600; text-align: center;
              font-variant-numeric: tabular-nums; }
     .clock:empty { display: none; }
     .now-playing { max-width: 100%; overflow: hidden; white-space: nowrap;
-                   font-size: 14px; color: var(--secondary-text-color, #727272);
+                   font-size: calc(14px * var(--ae-text-scale, 1)); color: var(--secondary-text-color, #727272);
                    text-align: center; }
     .now-playing:empty { display: none; }
     .now-playing .np-inner { display: inline-block; }
@@ -3226,6 +3426,42 @@ if (ASSIST_EYES_HAS_DOM) {
           <stop offset="0" stop-color="#ffffff"></stop>
           <stop offset="1" stop-color="#cbd5e1"></stop>
         </radialGradient>
+        <!-- Holiday artwork: Twemoji graphics (c) Twitter, Inc and
+             other contributors, licensed CC-BY 4.0
+             (https://creativecommons.org/licenses/by/4.0/), via
+             https://github.com/jdecked/twemoji - embedded and
+             repositioned. -->
+        <g id="ae-tw-tree"><path fill="#662113" d="M22.088 32.83c0 1.997-1.619 2.712-3.616 2.712s-3.616-.715-3.616-2.712l.904-8.136c0-1.996.715-1.808 2.712-1.808 1.997 0 2.712-.188 2.712 1.808l.904 8.136z"/><path fill="#5C913B" d="M30.59 27.675c-6.294-5.392-8.843-13.112-12.118-13.112s-5.824 7.721-12.118 13.112c-2.645 2.266-1.385 3.577 2.241 3.314 3.232-.233 6.255-.966 9.877-.966s6.646.733 9.876.966c3.627.263 4.886-1.049 2.242-3.314z"/><path fill="#3E721D" d="M28.546 25.538c-4.837-4.435-7.555-10.787-10.074-10.787-2.517 0-5.236 6.352-10.073 10.787-3.844 3.524 5.037 4.315 10.073 0 5.034 4.316 13.917 3.524 10.074 0z"/><path fill="#5C913B" d="M28.546 21.945c-4.837-4.143-7.555-10.077-10.074-10.077-2.517 0-5.236 5.934-10.073 10.077-3.844 3.292 5.037 4.031 10.073 0 5.034 4.032 13.917 3.292 10.074 0z"/><path fill="#3E721D" d="M26.336 19.003c-3.775-3.235-5.897-7.868-7.864-7.868-1.965 0-4.088 4.632-7.864 7.868-3 2.57 3.932 3.147 7.864 0 3.93 3.146 10.865 2.57 7.864 0z"/><path fill="#5C913B" d="M26.336 16.311c-3.775-3.235-5.897-7.867-7.864-7.867-1.965 0-4.088 4.632-7.864 7.867-3 2.571 3.932 3.147 7.864 0 3.93 3.147 10.865 2.571 7.864 0z"/><path fill="#3E721D" d="M24.818 13.92c-3.047-2.61-4.76-6.349-6.347-6.349-1.586 0-3.299 3.739-6.347 6.349-2.422 2.075 3.174 2.54 6.347 0 3.174 2.54 8.77 2.075 6.347 0z"/><path fill="#5C913B" d="M24.818 11.894c-3.047-2.61-4.76-6.349-6.347-6.349-1.586 0-3.299 3.739-6.347 6.349-2.422 2.075 3.174 2.54 6.347 0 3.174 2.54 8.77 2.075 6.347 0z"/><path fill="#3E721D" d="M23.301 8.911C20.983 6.925 19.68 4.08 18.472 4.08c-1.207 0-2.511 2.845-4.83 4.831-1.843 1.579 2.415 1.933 4.83 0 2.414 1.933 6.673 1.579 4.829 0z"/><path fill="#5C913B" d="M23.301 7.832C20.983 5.845 19.68 3 18.472 3c-1.207 0-2.511 2.845-4.83 4.832-1.843 1.579 2.415 1.933 4.83 0 2.414 1.932 6.673 1.578 4.829 0z"/><circle fill="#FFCC4D" cx="16.5" cy="12.042" r="1.5"/><circle fill="#FFCC4D" cx="20" cy="25" r="2"/><circle fill="#DD2E44" cx="22.5" cy="15.5" r="2.5"/><circle fill="#DD2E44" cx="10" cy="26" r="2"/><circle fill="#A6D388" cx="14" cy="19" r="2"/><circle fill="#A6D388" cx="26" cy="23" r="2"/><path fill="#FFAC33" d="M19.379 1.679c.143.275.512.549.817.609l1.379.269c.305.06.377.29.159.512l-.983 1.004c-.217.222-.365.657-.326.965l.17 1.394c.038.309-.159.448-.438.31L18.9 6.117c-.279-.138-.738-.144-1.02-.013l-1.274.594c-.282.13-.476-.014-.43-.322l.205-1.39c.045-.307-.091-.745-.302-.973l-.959-1.027c-.212-.227-.135-.457.172-.508l1.385-.234c.307-.051.681-.316.832-.588L18.19.427c.151-.272.394-.269.537.006l.652 1.246z"/></g>
+        <g id="ae-tw-star"><path fill="#FFAC33" d="M27.287 34.627c-.404 0-.806-.124-1.152-.371L18 28.422l-8.135 5.834c-.693.496-1.623.496-2.312-.008-.689-.499-.979-1.385-.721-2.194l3.034-9.792-8.062-5.681c-.685-.505-.97-1.393-.708-2.203.264-.808 1.016-1.357 1.866-1.363L12.947 13l3.179-9.549c.268-.809 1.023-1.353 1.874-1.353.851 0 1.606.545 1.875 1.353L23 13l10.036.015c.853.006 1.606.556 1.867 1.363.263.81-.022 1.698-.708 2.203l-8.062 5.681 3.034 9.792c.26.809-.033 1.695-.72 2.194-.347.254-.753.379-1.16.379z"/></g>
+        <g id="ae-tw-santa"><path fill="#FFDC5D" d="M5 21c0 2.209-1.119 4-2.5 4S0 23.209 0 21s1.119-4 2.5-4S5 18.791 5 21z"/><path fill="#FFDC5D" d="M3 18.562C3 10.037 8.373 3.125 15 3.125s12 6.912 12 15.438C27 27.088 21.627 34 15 34S3 27.088 3 18.562z"/><path fill="#DD2E44" d="M20 0c-.249 0-.478.007-.713.012C19.19.01 19.097 0 19 0 9 0 2 4.582 2 9s6.373 4 13 4c4.442 0 7.648 0 9.966-.086L25 13l6 15h2s.343-3.055 1-7c1-6 .533-21-14-21z"/><path fill="#FFDC5D" d="M30 21c0 2.209-1.119 4-2.5 4S25 23.209 25 21s1.119-4 2.5-4 2.5 1.791 2.5 4z"/><path fill="#662113" d="M10 21c-.552 0-1-.447-1-1v-2c0-.552.448-1 1-1s1 .448 1 1v2c0 .553-.448 1-1 1zm10 0c-.553 0-1-.447-1-1v-2c0-.552.447-1 1-1s1 .448 1 1v2c0 .553-.447 1-1 1z"/><path fill="#B7755E" d="M16 26h-2c-.552 0-1-.447-1-1s.448-1 1-1h2c.552 0 1 .447 1 1s-.448 1-1 1z"/><path fill="#E6E7E8" d="M27 25c0-2-2.293-.707-3 0-1 1-3 3-5 2-2.828-1.414-4-1-4-1s-1.171-.414-4 1c-2 1-4-1-5-2-.707-.707-3-2-3 0s1 2 1 2c-1 2 1 3 1 3 0 3 3 3 3 3 0 3 4 2 4 2 1 1 3 1 3 1s2 0 3-1c0 0 4 1 4-2 0 0 3 0 3-3 0 0 2-1 1-3 0 0 1 0 1-2z"/><path fill="#FFDC5D" d="M15 28c7 0 4 2 0 2s-7-2 0-2z"/><ellipse fill="#D1D3D4" cx="3" cy="14" rx="2" ry="4"/><ellipse fill="#D1D3D4" cx="26" cy="14" rx="2" ry="4"/><circle fill="#F1F2F2" cx="32" cy="29" r="4"/><path fill="#F1F2F2" d="M29 12c0 1.104-.896 2-2 2H2c-1.104 0-2-.896-2-2v-1c0-1.104.896-2 2-2h25c1.104 0 2 .896 2 2v1z"/></g>
+        <g id="ae-tw-gift"><path fill="#FDD888" d="M33 31c0 2.2-1.8 4-4 4H7c-2.2 0-4-1.8-4-4V14c0-2.2 1.8-4 4-4h22c2.2 0 4 1.8 4 4v17z"/><path fill="#FDD888" d="M36 11c0 2.2-1.8 4-4 4H4c-2.2 0-4-1.8-4-4s1.8-4 4-4h28c2.2 0 4 1.8 4 4z"/><path fill="#FCAB40" d="M3 15h30v2H3z"/><path fill="#DA2F47" d="M19 3h-2c-1.657 0-3 1.343-3 3v29h8V6c0-1.656-1.343-3-3-3z"/><path fill="#DA2F47" d="M16 7c1.1 0 1.263-.516.361-1.147L9.639 1.147c-.902-.631-2.085-.366-2.631.589L4.992 5.264C4.446 6.219 4.9 7 6 7h10zm4 0c-1.1 0-1.263-.516-.361-1.147l6.723-4.706c.901-.631 2.085-.366 2.631.589l2.016 3.527C31.554 6.219 31.1 7 30 7H20z"/></g>
+        <g id="ae-tw-sparkles"><path fill="#FFAC33" d="M34.347 16.893l-8.899-3.294-3.323-10.891c-.128-.42-.517-.708-.956-.708-.439 0-.828.288-.956.708l-3.322 10.891-8.9 3.294c-.393.146-.653.519-.653.938 0 .418.26.793.653.938l8.895 3.293 3.324 11.223c.126.424.516.715.959.715.442 0 .833-.291.959-.716l3.324-11.223 8.896-3.293c.391-.144.652-.518.652-.937 0-.418-.261-.792-.653-.938z"/><path fill="#FFCC4D" d="M14.347 27.894l-2.314-.856-.9-3.3c-.118-.436-.513-.738-.964-.738-.451 0-.846.302-.965.737l-.9 3.3-2.313.856c-.393.145-.653.52-.653.938 0 .418.26.793.653.938l2.301.853.907 3.622c.112.444.511.756.97.756.459 0 .858-.312.97-.757l.907-3.622 2.301-.853c.393-.144.653-.519.653-.937 0-.418-.26-.793-.653-.937zM10.009 6.231l-2.364-.875-.876-2.365c-.145-.393-.519-.653-.938-.653-.418 0-.792.26-.938.653l-.875 2.365-2.365.875c-.393.146-.653.52-.653.938 0 .418.26.793.653.938l2.365.875.875 2.365c.146.393.52.653.938.653.418 0 .792-.26.938-.653l.875-2.365 2.365-.875c.393-.146.653-.52.653-.938 0-.418-.26-.792-.653-.938z"/></g>
+        <g id="ae-tw-confetti-ball"><path fill="#292F33" d="M26 9c-3.591 0-6.27-1.648-7.989-4.905C16.385 7.314 13.993 9 11 9c-.552 0-1-.448-1-1s.448-1 1-1c2.729 0 4.765-1.957 6.051-5.816C17.188.775 17.569.5 18 .5s.812.275.949.684C20.271 5.151 22.512 7 26 7c.553 0 1 .448 1 1s-.447 1-1 1z"/><path fill="#FFAC33" d="M14.711 9.654c3.364 3.366.498 5.954-2.868 9.319-3.365 3.365-5.954 6.232-9.319 2.868-3.366-3.366-3.366-8.822 0-12.187 3.366-3.366 8.821-3.366 12.187 0z"/><path fill="#BE1931" d="M15.542 10.972c1.584 1.585.248 5.486-2.983 8.717-3.231 3.231-7.132 4.568-8.717 2.982-1.584-1.584-.248-5.486 2.982-8.717 3.232-3.23 7.134-4.566 8.718-2.982z"/><path fill="#FFAC33" d="M21.289 9.654c-3.363 3.366-.498 5.954 2.868 9.319 3.365 3.365 5.954 6.232 9.319 2.868 3.365-3.366 3.365-8.822 0-12.187-3.365-3.366-8.82-3.366-12.187 0z"/><path fill="#BE1931" d="M20.459 10.972c-1.585 1.585-.249 5.486 2.982 8.717 3.23 3.231 7.133 4.568 8.717 2.982 1.584-1.584.248-5.486-2.983-8.717-3.23-3.23-7.133-4.566-8.716-2.982z"/><path fill="#AA8DD8" d="M22.41 18.221c.199-.16.459-.244.734-.215.867.094 1.598.396 2.109.873.541.505.807 1.183.734 1.862-.129 1.191-1.324 2.285-3.363 2.065-.793-.085-1.146.17-1.158.291-.014.121.277.446 1.07.532.867.094 1.598.396 2.109.873.541.505.809 1.183.734 1.862-.129 1.192-1.324 2.285-3.361 2.066-.578-.062-.883.057-1.012.134-.103.063-.144.124-.148.158-.012.12.275.445 1.07.531.549.06.947.553.887 1.102-.059.549-.551.946-1.102.887-2.037-.219-2.973-1.542-2.844-2.735.129-1.192 1.324-2.285 3.363-2.065.578.063.881-.057 1.01-.134.104-.062.145-.123.148-.157.014-.121-.275-.446-1.07-.532-2.037-.22-2.973-1.542-2.844-2.735.129-1.192 1.324-2.286 3.361-2.064.578.062.883-.058 1.012-.135.103-.062.144-.123.148-.157.012-.121-.277-.446-1.07-.532-.549-.059-.947-.553-.887-1.102.032-.276.171-.512.37-.673z"/><path fill="#77B255" d="M15.266 35.828c-1.973.557-3.334-.322-3.658-1.477-.324-1.154.378-2.615 2.35-3.17.77-.216 1.001-.584.97-.701-.034-.119-.425-.312-1.193-.096-1.972.556-3.333-.324-3.657-1.479-.326-1.155.378-2.614 2.351-3.169.769-.217 1.001-.586.967-.703-.033-.116-.423-.311-1.192-.095-.53.149-1.084-.159-1.233-.69-.148-.533.161-1.084.693-1.234 1.971-.555 3.333.322 3.659 1.479.324 1.154-.379 2.613-2.352 3.17-.77.216-1.001.584-.967.701.032.117.422.312 1.19.096 1.974-.556 3.334.322 3.659 1.479.325 1.153-.378 2.612-2.352 3.169-.768.215-.999.586-.967.701.034.118.423.312 1.192.097.532-.151 1.083.159 1.233.69.149.531-.161 1.084-.693 1.232z"/><circle fill="#5C913B" cx="2.5" cy="27.5" r="1.5"/><circle fill="#9266CC" cx="7" cy="31" r="2"/><circle fill="#9266CC" cx="30" cy="27" r="2"/><circle fill="#5C913B" cx="25.5" cy="31.5" r="1.5"/><circle fill="#5C913B" cx="17.5" cy="19.5" r="1.5"/><circle fill="#FFCC4D" cx="7" cy="23" r="2"/><circle fill="#FFCC4D" cx="27.5" cy="16.5" r="1.5"/><circle fill="#FFCC4D" cx="12.5" cy="14.5" r="1.5"/></g>
+        <g id="ae-tw-popper"><path fill="#DD2E44" d="M11.626 7.488c-.112.112-.197.247-.268.395l-.008-.008L.134 33.141l.011.011c-.208.403.14 1.223.853 1.937.713.713 1.533 1.061 1.936.853l.01.01L28.21 24.735l-.008-.009c.147-.07.282-.155.395-.269 1.562-1.562-.971-6.627-5.656-11.313-4.687-4.686-9.752-7.218-11.315-5.656z"/><path fill="#EA596E" d="M13 12L.416 32.506l-.282.635.011.011c-.208.403.14 1.223.853 1.937.232.232.473.408.709.557L17 17l-4-5z"/><path fill="#A0041E" d="M23.012 13.066c4.67 4.672 7.263 9.652 5.789 11.124-1.473 1.474-6.453-1.118-11.126-5.788-4.671-4.672-7.263-9.654-5.79-11.127 1.474-1.473 6.454 1.119 11.127 5.791z"/><path fill="#AA8DD8" d="M18.59 13.609c-.199.161-.459.245-.734.215-.868-.094-1.598-.396-2.109-.873-.541-.505-.808-1.183-.735-1.862.128-1.192 1.324-2.286 3.363-2.066.793.085 1.147-.17 1.159-.292.014-.121-.277-.446-1.07-.532-.868-.094-1.598-.396-2.11-.873-.541-.505-.809-1.183-.735-1.862.13-1.192 1.325-2.286 3.362-2.065.578.062.883-.057 1.012-.134.103-.063.144-.123.148-.158.012-.121-.275-.446-1.07-.532-.549-.06-.947-.552-.886-1.102.059-.549.55-.946 1.101-.886 2.037.219 2.973 1.542 2.844 2.735-.13 1.194-1.325 2.286-3.364 2.067-.578-.063-.88.057-1.01.134-.103.062-.145.123-.149.157-.013.122.276.446 1.071.532 2.037.22 2.973 1.542 2.844 2.735-.129 1.192-1.324 2.286-3.362 2.065-.578-.062-.882.058-1.012.134-.104.064-.144.124-.148.158-.013.121.276.446 1.07.532.548.06.947.553.886 1.102-.028.274-.167.511-.366.671z"/><path fill="#77B255" d="M30.661 22.857c1.973-.557 3.334.323 3.658 1.478.324 1.154-.378 2.615-2.35 3.17-.77.216-1.001.584-.97.701.034.118.425.312 1.193.095 1.972-.555 3.333.325 3.657 1.479.326 1.155-.378 2.614-2.351 3.17-.769.216-1.001.585-.967.702.033.117.423.311 1.192.095.53-.149 1.084.16 1.233.691.148.532-.161 1.084-.693 1.234-1.971.555-3.333-.323-3.659-1.479-.324-1.154.379-2.613 2.353-3.169.77-.217 1.001-.584.967-.702-.032-.117-.422-.312-1.19-.096-1.974.556-3.334-.322-3.659-1.479-.325-1.154.378-2.613 2.351-3.17.768-.215.999-.585.967-.701-.034-.118-.423-.312-1.192-.096-.532.15-1.083-.16-1.233-.691-.149-.53.161-1.082.693-1.232z"/><path fill="#AA8DD8" d="M23.001 20.16c-.294 0-.584-.129-.782-.375-.345-.432-.274-1.061.156-1.406.218-.175 5.418-4.259 12.767-3.208.547.078.927.584.849 1.131-.078.546-.58.93-1.132.848-6.493-.922-11.187 2.754-11.233 2.791-.186.148-.406.219-.625.219z"/><path fill="#77B255" d="M5.754 16c-.095 0-.192-.014-.288-.042-.529-.159-.829-.716-.67-1.245 1.133-3.773 2.16-9.794.898-11.364-.141-.178-.354-.353-.842-.316-.938.072-.849 2.051-.848 2.071.042.551-.372 1.031-.922 1.072-.559.034-1.031-.372-1.072-.923-.103-1.379.326-4.035 2.692-4.214 1.056-.08 1.933.287 2.552 1.057 2.371 2.951-.036 11.506-.542 13.192-.13.433-.528.712-.958.712z"/><circle fill="#5C913B" cx="25.5" cy="9.5" r="1.5"/><circle fill="#9266CC" cx="2" cy="18" r="2"/><circle fill="#5C913B" cx="32.5" cy="19.5" r="1.5"/><circle fill="#5C913B" cx="23.5" cy="31.5" r="1.5"/><circle fill="#FFCC4D" cx="28" cy="4" r="2"/><circle fill="#FFCC4D" cx="32.5" cy="8.5" r="1.5"/><circle fill="#FFCC4D" cx="29.5" cy="12.5" r="1.5"/><circle fill="#FFCC4D" cx="7.5" cy="23.5" r="1.5"/></g>
+        <g id="ae-tw-heart"><path fill="#DD2E44" d="M35.885 11.833c0-5.45-4.418-9.868-9.867-9.868-3.308 0-6.227 1.633-8.018 4.129-1.791-2.496-4.71-4.129-8.017-4.129-5.45 0-9.868 4.417-9.868 9.868 0 .772.098 1.52.266 2.241C1.751 22.587 11.216 31.568 18 34.034c6.783-2.466 16.249-11.447 17.617-19.959.17-.721.268-1.469.268-2.242z"/></g>
+        <g id="ae-tw-hearts"><path fill="#DD2E44" d="M24.77 19.715c0-3.757-3.045-6.801-6.801-6.801-2.28 0-4.292 1.125-5.526 2.845-1.234-1.72-3.247-2.845-5.526-2.845-3.756 0-6.801 3.044-6.801 6.801 0 .531.067 1.049.183 1.545.945 5.867 7.468 12.059 12.144 13.758 4.675-1.699 11.2-7.891 12.142-13.756.117-.498.185-1.016.185-1.547zM35.885 5.693c0-2.602-2.109-4.711-4.711-4.711-1.579 0-2.973.78-3.828 1.972-.855-1.191-2.249-1.972-3.827-1.972-2.602 0-4.711 2.109-4.711 4.711 0 .369.047.727.127 1.07.654 4.064 5.173 8.353 8.411 9.529 3.238-1.177 7.758-5.465 8.412-9.528.08-.344.127-.702.127-1.071z"/></g>
+        <g id="ae-tw-clover"><path fill="#77B255" d="M32.551 18.852c-2.093-1.848-6.686-3.264-10.178-3.84 3.492-.577 8.085-1.993 10.178-3.839 2.014-1.776 2.963-2.948 2.141-4.722-.566-1.219-2.854-1.333-4.166-2.491C29.214 2.802 29.083.783 27.7.285c-2.01-.726-3.336.114-5.347 1.889-2.094 1.847-3.698 5.899-4.353 8.98-.653-3.082-2.258-7.134-4.351-8.981C11.634.397 10.308-.441 8.297.285c-1.383.5-1.512 2.518-2.823 3.675S1.872 5.234 1.308 6.454c-.823 1.774.129 2.943 2.14 4.718 2.094 1.847 6.688 3.263 10.181 3.84-3.493.577-8.087 1.993-10.181 3.84-2.013 1.775-2.963 2.945-2.139 4.721.565 1.219 2.854 1.334 4.166 2.49 1.311 1.158 1.444 3.178 2.827 3.676 2.009.727 3.336-.115 5.348-1.889 1.651-1.457 2.997-4.288 3.814-6.933-.262 4.535.528 10.591 3.852 14.262 1.344 1.483 2.407.551 2.822.187.416-.365 1.605-1.414.186-2.822-3.91-3.883-5.266-7.917-5.628-11.14.827 2.498 2.107 5.077 3.657 6.446 2.012 1.775 3.339 2.615 5.351 1.889 1.382-.5 1.512-2.52 2.822-3.676 1.312-1.158 3.602-1.273 4.166-2.494.822-1.774-.13-2.944-2.141-4.717z"/></g>
+        <g id="ae-tw-shamrock"><path fill="#77B255" d="M32.34 19.208c.198-1.475 2.669-2.208 2.669-4.542C35.009 12.333 29.25 8.25 21 16c3.812-5.312 6.542-14.509 2.203-14.509-1.47 0-2.579 1.342-4.328 1.342C16.5 2.833 16.208 0 14 0c-2.583 0-5 6.25 1 15-1.5-1.625-11.083-6.625-13.002-1.269-.628 1.753 1.731 2.781 1.544 4.519-.178 1.654-2.597 2.037-2.597 4.372 0 3.293 8.048 4.834 16.044-1.613-.245 4.524.557 10.515 3.857 14.158 1.344 1.483 2.407.551 2.822.187.416-.365 1.604-1.414.185-2.822-3.834-3.807-5.225-8.174-5.619-11.381 2.043 2.215 12.357 8.742 15.517 2.767.881-1.668-1.643-2.977-1.411-4.71z"/></g>
+        <g id="ae-tw-rainbow"><path fill="#8767AC" d="M36 1C16.118 1 1 16.118 1 36h17.042c0-9.917 8.042-17.958 17.958-17.958V1z"/><path fill="#EB2027" d="M0 35.999h3.042c0-18.189 14.734-32.935 32.917-32.957V0C16.095.023 0 16.131 0 35.999z"/><path fill="#F19020" d="M3.083 36h3C6.083 19.468 19.473 6.065 36 6.043v-3C17.817 3.065 3.083 17.811 3.083 36z"/><path fill="#FFCB4C" d="M6.083 36h3C9.083 21.125 21.13 9.065 36 9.043v-3C19.473 6.065 6.083 19.468 6.083 36z"/><path fill="#5C903F" d="M9.083 36h3c0-13.217 10.705-23.935 23.917-23.957v-3C21.13 9.065 9.083 21.125 9.083 36z"/><path fill="#226798" d="M12.083 36h3c0-11.56 9.362-20.934 20.917-20.956v-3.001C22.788 12.065 12.083 22.783 12.083 36z"/></g>
+        <g id="ae-tw-egg"><path fill="#F7DECE" d="M23.142 3.403C21.492 1.899 19.712 1 18 1 12.375 1 6 10.611 6 20c0 .975.079 1.899.202 2.791C7.261 30.484 12.623 35 18 35c6 0 12-5.611 12-15 0-6.531-3.086-13.161-6.858-16.597z"/><path fill="#E0AA94" d="M23.142 3.403c2.908 3.519 5.108 9.018 5.108 14.453 0 9.009-5.672 14.393-11.344 14.393-4.541 0-9.075-3.459-10.705-9.459C7.261 30.484 12.623 35 18 35c6 0 12-5.611 12-15 0-6.531-3.086-13.161-6.858-16.597z"/></g>
+        <g id="ae-tw-bunny"><path fill="#99AAB5" d="M33.799.005c-.467-.178-7.998 3.971-9.969 9.131-1.166 3.052-1.686 6.058-1.652 8.112C20.709 16.459 19.257 16 18 16s-2.709.458-4.178 1.249c.033-2.055-.486-5.061-1.652-8.112C10.2 3.977 2.668-.173 2.201.005c-.455.174 4.268 16.044 7.025 20.838C6.805 23.405 5 26.661 5 29.828c0 3.234 1.635 5.14 4 5.94 2.531.857 5-.94 9-.94s6.469 1.798 9 .94c2.365-.801 4-2.706 4-5.94 0-3.166-1.805-6.423-4.225-8.984C29.53 16.049 34.255.179 33.799.005z"/><path fill="#F4ABBA" d="M12.692 17.922c-.178-1.54-.68-3.55-1.457-5.584-1.534-4.016-5.686-7.245-6.049-7.107-.319.122 2.627 10.14 4.783 14.863.866-.824 1.786-1.563 2.723-2.172zm13.338 2.172c2.156-4.723 5.102-14.741 4.784-14.862-.363-.139-4.516 3.091-6.05 7.107-.777 2.034-1.279 4.043-1.457 5.583.937.609 1.857 1.348 2.723 2.172z"/><path fill="#CCD6DD" d="M25 30c0 2.762-3.06 5-6.834 5-3.773 0-6.833-2.238-6.833-5s3.06-5 6.833-5C21.94 25 25 27.238 25 30z"/><path fill="#FFF" d="M21 30.578c0 2.762-.238 3-3 3-2.761 0-3-.238-3-3 0-1 6-1 6 0z"/><circle fill="#292F33" cx="12.5" cy="24.328" r="1.5"/><circle fill="#292F33" cx="23.5" cy="24.328" r="1.5"/><path fill="#F4ABBA" d="M21 25.828c0 1.657-2 3-3 3s-3-1.343-3-3 6-1.657 6 0z"/></g>
+        <g id="ae-tw-tulip"><path fill="#77B255" d="M34.751 22c-3.382 0-11.9 3.549-15.751 7.158V17c0-.553-.447-1-1-1-.552 0-1 .447-1 1v12.341C13.247 25.669 4.491 22 1.052 22 .123 22 11.913 35.992 17 34.599V35c0 .553.448 1 1 1 .553 0 1-.447 1-1v-.356C24.188 35.638 35.668 22 34.751 22z"/><path fill="#EA596E" d="M25 13.417C25 19.768 23.293 23 18 23s-7-3.232-7-9.583S16 0 18 0s7 7.066 7 13.417z"/><path fill="#F4ABBA" d="M22.795 2c-.48 0-4.106 14.271-4.803 19.279C17.246 16.271 13.481 2 13 2c-1 0-6 9-6 13s5.707 8 11 8 10.795-4 10.795-8-5-13-6-13z"/></g>
+        <g id="ae-tw-pumpkin"><path fill="#F4900C" d="M32.664 8.519C29.364 5.134 23.42 4.75 18 4.75S6.636 5.134 3.336 8.519C.582 11.344 0 15.751 0 19.791c0 5.263 1.982 11.311 6.357 14.244C9.364 36.051 13.95 35.871 18 35.871s8.636.18 11.643-1.836C34.018 31.101 36 25.054 36 19.791c0-4.04-.582-8.447-3.336-11.272z"/><path fill="#3F7123" d="M20.783 5.444c.069.42-.222.764-.647.764h-4.451c-.426 0-.717-.344-.647-.764l.745-4.472c.07-.421.476-.764.902-.764h2.451c.426 0 .832.344.901.764l.746 4.472z"/><path fill="#642116" d="M20.654 21.159l-1.598-2.596c-.291-.542-.673-.813-1.057-.817-.383.004-.766.275-1.057.817l-1.598 2.596c-.587 1.093.873 1.716 2.654 1.716s3.243-.624 2.656-1.716zm9.508 3.192c-.045-.075-.126-.121-.214-.121h-.841c-.068 0-.134.028-.181.077l-2.231 2.334-2.698-2.169c-.051-.041-.117-.058-.185-.053-.066.007-.127.041-.168.094l-2.408 3.062-3.054-3.266c-.013-.014-.033-.017-.048-.028-.015-.01-.025-.027-.043-.034-.006-.002-.013 0-.019-.002-.024-.007-.047-.005-.072-.005-.025 0-.048-.002-.072.006-.006.002-.013-.001-.02.002-.018.007-.027.024-.043.034-.016.01-.035.013-.048.027l-3.053 3.266-2.409-3.062c-.041-.053-.102-.087-.168-.094-.066-.006-.133.012-.185.053l-2.698 2.169-2.23-2.334c-.047-.049-.112-.077-.181-.077h-.841c-.087 0-.169.046-.214.121-.045.075-.048.168-.007.245l2.754 5.219c.034.064.093.11.164.127s.145.002.203-.04l2.034-1.458 3.004 3.633c.043.053.106.085.174.09l.019.001c.062 0 .121-.022.167-.063L18 28.836l3.65 3.268c.046.041.105.063.167.063l.019-.001c.068-.005.131-.037.174-.09l3.005-3.633 2.034 1.458c.06.043.133.06.203.04.07-.017.13-.062.163-.126l2.755-5.219c.04-.077.038-.17-.008-.245zm-2.186-8.93c.129 2.127-.784 3.806-3.205 3.953-2.42.146-3.529-1.411-3.658-3.537s1.232-5.12 3.127-5.234c1.896-.116 3.608 2.691 3.736 4.818zm-19.952 0c-.129 2.127.784 3.806 3.205 3.953 2.42.146 3.529-1.411 3.658-3.537s-1.232-5.12-3.127-5.234-3.608 2.691-3.736 4.818z"/></g>
+        <g id="ae-tw-ghost"><path fill="#E1E8ED" d="M36 11c0-1.104-.896-2-2-2s-2 .896-2 2c0 0-.011 3.285-3 3.894V12c0-6.075-4.925-11-11-11S7 5.925 7 12v3.237C1.778 16.806 0 23.231 0 27c0 1.104.896 2 2 2s2-.896 2-2c0 0 .002-3.54 3.336-3.958C7.838 27.883 8.954 33 11 33h1c4 0 3 2 7 2s3-2 6-2 2.395 2 6 2c1.657 0 3-1.343 3-3 0-.675-2.274-4.994-3.755-9.268C35.981 21.348 36 14.58 36 11z"/><circle fill="#292F33" cx="13" cy="12" r="2"/><circle fill="#292F33" cx="23" cy="12" r="4"/><circle fill="#9AAAB4" cx="23" cy="13" r="2"/><path fill="#292F33" d="M22.192 19.491c2.65 1.987 3.591 5.211 2.1 7.199-1.491 1.988-4.849 1.988-7.5 0-2.65-1.987-3.591-5.211-2.1-7.199 1.492-1.989 4.849-1.988 7.5 0z"/></g>
+        <g id="ae-tw-bat"><path fill="#66757F" d="M23 21c0 6.352-3 10-5 10s-5-3.648-5-10 2.239-7 5-7c2.762 0 5 .648 5 7z"/><circle fill="#66757F" cx="18" cy="11" r="4"/><path fill="#66757F" d="M14 11c-2-5 1-7 1-7s2 1 2 4-3 3-3 3z"/><path fill="#546066" d="M14.668 9.904c-.776-2.457-.119-3.896.403-4.58C15.486 5.773 16 6.608 16 8c0 1.268-.739 1.734-1.332 1.904z"/><path fill="#66757F" d="M22 11c2-5-1-7-1-7s-2 1-2 4 3 3 3 3zm-5.984 3c-1.62 1.157-10 2-9-5 .142-.99-1-1-2 0-3 3-6 7.834-4 20 3-5 6-4 7 1 3-4 6-2 8 0 3-3 0-16 0-16zm3.937 0c1.62 1.157 10 2 9-5-.142-.99 1-1 2 0 3 3 6 7.834 4 20-3-5-6-4-7 1-3-4-6-2-8 0-3-3 0-16 0-16z"/><circle fill="#292F33" cx="16" cy="11" r="1"/><circle fill="#292F33" cx="20" cy="11" r="1"/><path fill="#546066" d="M21.332 9.904c.775-2.457.118-3.896-.403-4.58C20.514 5.773 20 6.608 20 8c0 1.268.739 1.734 1.332 1.904z"/><path fill="#99AAB5" d="M7.996 26.91c.892-2.691.573-5.988-.996-9.91-1.487-3.719-1.315-6.329-1.129-7.423-.049.041-.096.078-.148.13C3.017 12.414.477 16.531 1.66 26.436c1.276-1.379 2.412-1.723 3.228-1.723 1.265 0 2.333.783 3.108 2.197z"/><path fill="#99AAB5" d="M6.832 13.25c-.019-.03-.041-.058-.06-.087C7 16 8.4 17.001 9 20c.588 2.94.476 5.519.088 7.564.839-.571 1.726-.874 2.656-.874 1.264 0 2.548.538 3.895 1.627C14 19 9 17 6.832 13.25zm21.172 13.66c-.893-2.691-.572-5.988.996-9.91 1.487-3.719 1.315-6.329 1.129-7.423.049.041.097.078.148.13 2.706 2.707 5.246 6.824 4.063 16.729-1.275-1.379-2.412-1.723-3.227-1.723-1.266 0-2.334.783-3.109 2.197z"/><path fill="#99AAB5" d="M29.168 13.25l.061-.087C29 16 27.6 17.001 27 20c-.588 2.94-.477 5.519-.088 7.564-.84-.571-1.726-.874-2.656-.874-1.264 0-2.548.538-3.895 1.627C22 19 27 17 29.168 13.25zm-10.48-.144c-.378.378-.998.378-1.375 0l-.57-.571c-.378-.378-.25-.688.285-.688h1.945c.535 0 .664.309.285.688l-.57.571z"/></g>
+        <g id="ae-tw-moon"><path fill="#FFD983" d="M30.312.776C32 19 20 32 .776 30.312c8.199 7.717 21.091 7.588 29.107-.429C37.9 21.867 38.03 8.975 30.312.776z"/><path d="M30.705 15.915c-.453.454-.453 1.189 0 1.644.454.453 1.189.453 1.643 0 .454-.455.455-1.19 0-1.644-.453-.454-1.189-.454-1.643 0zm-16.022 14.38c-.682.681-.682 1.783 0 2.465.68.682 1.784.682 2.464 0 .681-.682.681-1.784 0-2.465-.68-.682-1.784-.682-2.464 0zm13.968-2.147c-1.135 1.135-2.974 1.135-4.108 0-1.135-1.135-1.135-2.975 0-4.107 1.135-1.136 2.974-1.136 4.108 0 1.135 1.133 1.135 2.973 0 4.107z" fill="#FFCC4D"/></g>
+        <g id="ae-tw-maple"><path fill="#DD2E44" d="M36 20.917c0-.688-2.895-.5-3.125-1s3.208-4.584 2.708-5.5-5.086 1.167-5.375.708c-.288-.458.292-3.5-.208-3.875s-5.25 4.916-5.917 4.292c-.666-.625 1.542-10.5 1.086-10.698-.456-.198-3.419 1.365-3.793 1.282C21.002 6.042 18.682 0 18 0s-3.002 6.042-3.376 6.125c-.374.083-3.337-1.48-3.793-1.282-.456.198 1.752 10.073 1.085 10.698C11.25 16.166 6.5 10.875 6 11.25s.08 3.417-.208 3.875c-.289.458-4.875-1.625-5.375-.708s2.939 5 2.708 5.5-3.125.312-3.125 1 8.438 5.235 9 5.771c.562.535-2.914 2.802-2.417 3.229.576.496 3.839-.83 10.417-.957V35c0 .553.448 1 1 1 .553 0 1-.447 1-1v-6.04c6.577.127 9.841 1.453 10.417.957.496-.428-2.979-2.694-2.417-3.229.562-.536 9-5.084 9-5.771z"/></g>
+        <g id="ae-tw-turkey"><path fill="#FFAC33" d="M22.88 33.097c-.098-.18-.25-.302-.418-.391C20.865 31 22 28.999 22 28.999c0-.553 1-2 0-2l-1 1c-1 1-1 4-1 4h-2c-.553 0-1 .447-1 1 0 .553.447 1 1 1h1.107l-.222.12c-.486.263-.667.869-.404 1.356.263.486.869.667 1.356.404l2.639-1.427c.486-.263.667-.869.404-1.355zm-7 0c-.097-.18-.25-.302-.417-.391C13.866 31 15 28.999 15 28.999c0-.553 1-2 0-2l-1 1c-1 1-1 4-1 4h-2c-.553 0-1 .447-1 1 0 .553.447 1 1 1h1.108l-.222.12c-.486.263-.667.869-.404 1.356.263.486.869.667 1.356.404l2.639-1.427c.485-.263.666-.869.403-1.355z"/><path fill="#BE1931" d="M5.134 7c2 5-3 5-2 7s5-2 3-7-1 0-1 0z"/><path fill="#FFAC33" d="M7 6c0 1.104 1.933 2 0 2S0 7 0 6s1.067-3 3-3 4 1.896 4 3z"/><path fill="#C1694F" d="M6 21C6 15 9.209 8 7 8 3 8 3 6.209 3 4s1.791-4 4-4c7 0 6 9 4 13-1.674 3.348-2.022 8-5 8z"/><path fill="#31373D" d="M36 17c0 7.959-5 11.3-10 11.249C23.966 30.045 21.073 31 18 31c-6.627 0-12-4.836-12-10.8 0-5.965 5.373-10.8 12-10.8 3-2.7 7-6.5 10-7.4 6 3.6 8 7.8 8 15z"/><circle fill="#292F33" cx="6" cy="3" r="1"/><path fill="#66757F" d="M17.984 9.4c-1.626.002-3.174.297-4.585.829 3.914-.229 6.351-.042 9.602 1.552-.923-1.515-3.392-2.381-5.017-2.381zm17.942 5.435c-.086-1.278-.254-2.456-.52-3.545-6.25 1.272-3.404 3.545.52 3.545zm-1.985-7.223c-.676-1.154-1.541-2.205-2.623-3.186-7.162 3.574-3.006 4.73 2.623 3.186zm1.212 14.473c-3.402-1.085-4.247.821-2.215 3.415-2.5-2.344-4.031-1.062-3.344 2-1.469-2.188-2.969-.208-3.594.749 3.761.038 7.52-1.844 9.153-6.164zM31.315 4.424C30.378 3.574 29.286 2.771 28 2c-7 3.688-2 4.406 3.315 2.424zm3.838 17.66C35.691 20.66 36 18.973 36 17c0-.755-.027-1.471-.074-2.163-4.61.382-3.801 2.882.006 3.351-3.557.062-4.181 2.25-.779 3.896zm-1.21-14.469c-6.427 2.385-3.693 4.291 1.462 3.673-.328-1.344-.808-2.557-1.462-3.673z"/></g>
+        <g id="ae-tw-leaves"><path fill="#D99E82" d="M14 20c0 4.418-2 12.562-13.062 13C3.562 29.125 0 24.418 0 20c0-4.418 2.582-8 7-8s7 3.582 7 8z"/><path fill="#C1694F" d="M7.997 21.582c0-.028.003-.053.003-.082V18h.542c2.93 0 5.449 2.5 5.449 2.5 0-.553-2.157-4.5-5.741-4.5H8V9c0-.552-.448-1-1-1s-1 .448-1 1v7h-.541C1.876 16 .015 19.947.015 20.5c0 0 2.223-2.5 5.152-2.5H6v2.042c0 .393-.02.749-.032 1.12l-.431-.009C1.954 21.083 1.011 24.52 1 25.072c0 0 1.277-1.983 4.206-1.925l.634.013c-.105 1.051-.26 1.993-.453 2.837-1.737.379-3.27 1.81-3.36 2.197 0 0 1.87-.487 2.864-.423C3.401 32.095.938 33 .938 33c.371 0 3.43-.973 5.398-4.45l.379.179c.82.489 1.745 2.217 1.745 2.217.186-.396.138-2.914-1.294-4.241.321-.905.565-1.931.702-3.094 2.711.79 4.223 3.659 4.223 3.659.128-.53-.741-4.749-4.094-5.688z"/><path fill="#D99E82" d="M15.675 17.283c0 6.339 2.87 18.027 18.745 18.655-3.767-5.56 1.346-12.315 1.346-18.655 0-6.341-3.706-11.48-10.045-11.48-6.341-.001-10.046 5.139-10.046 11.48z"/><path fill="#C1694F" d="M28.296 21.8c4.201-.084 6.034 2.762 6.034 2.762-.017-.793-1.367-5.725-6.511-5.624l-.792.016c-.016-.523-.027-1.058-.027-1.611V15h1.349c4.205 0 7.394 3.023 7.394 3.023 0-.793-2.668-6.023-7.811-6.023H27V1.498c0-.792-.708-1.435-1.5-1.435-.793 0-1.5.643-1.5 1.435V12h-.073c-5.144 0-8.238 5.229-8.238 6.023 0 0 3.616-3.023 7.821-3.023H24v4.435c0 .072.004.14.005.211-4.573 1.502-5.77 7.325-5.589 8.068 0 0 2.062-3.917 5.771-5.163.209 1.724.586 3.239 1.077 4.566-1.843 1.948-1.896 5.322-1.638 5.872 0 0 1.324-2.479 2.503-3.181l.323-.152c2.846 4.915 7.217 6.281 7.746 6.281 0 0-3.507-1.288-5.625-7.495 1.37-.165 4.282.598 4.282.598-.131-.567-2.44-2.723-5.012-3.2-.268-1.197-.484-2.533-.632-4.02l1.085-.02z"/></g>
+        <g id="ae-tw-cake"><ellipse fill="#8899A6" cx="18" cy="26" rx="18" ry="10"/><ellipse fill="#CCD6DD" cx="18" cy="24.25" rx="18" ry="10"/><path fill="#DD2E44" d="M32.675 23.685c0 4.26-6.57 7.712-14.675 7.712S3.325 27.945 3.325 23.685c0-4.258 6.57-7.711 14.675-7.711 8.104 0 14.675 3.453 14.675 7.711z"/><path fill="#F4ABBA" d="M32.233 22.543c0 9.854-28.466 9.854-28.466 0v-8.759h28.466v8.759z"/><path fill="#DD2E44" d="M17.984 18.166c-8.984 0-14.218-4.132-14.218-4.132s-.016.924-.016 1.685c0 0 .032 4.898 2.572 4.898 2.459 0 2.28 2.348 3.834 2.591 1.541.241 1.712-.938 3.625-.938s2.25 2.106 4.203 2.106c2.289 0 2.477-2.106 4.389-2.106s2.132 1.224 3.386.885c1.507-.408.814-2.537 3.887-2.537 2.54 0 2.603-4.648 2.603-4.648 0-.76-.017-1.935-.017-1.935s-5.263 4.131-14.248 4.131z"/><path fill="#EA596E" d="M32.675 12.737c0 4.259-6.57 7.712-14.675 7.712S3.325 16.996 3.325 12.737 9.895 5.025 18 5.025c8.104 0 14.675 3.453 14.675 7.712z"/><path fill="#FFF8E8" d="M25.664 13.784c-.605 0-1.095-.49-1.095-1.095V5.025c0-.605.49-1.095 1.095-1.095s1.095.49 1.095 1.095v7.664c0 .605-.49 1.095-1.095 1.095z"/><path fill="#FAAA35" d="M25.664 6.667c-1.162 0-2.076-.532-2.445-1.423-.32-.773-.479-2.45 2.058-4.986.214-.214.56-.214.774 0 2.537 2.537 2.378 4.213 2.058 4.986-.369.891-1.283 1.423-2.445 1.423z"/><path fill="#FFF8E8" d="M18 17.068c-.605 0-1.095-.49-1.095-1.095V8.31c0-.605.49-1.095 1.095-1.095s1.095.49 1.095 1.095v7.664c0 .604-.49 1.094-1.095 1.094z"/><path fill="#FAAA35" d="M18 9.952c-1.162 0-2.076-.532-2.445-1.423-.321-.773-.479-2.45 2.058-4.986.214-.214.56-.214.774 0 2.537 2.537 2.378 4.213 2.058 4.986-.369.891-1.283 1.423-2.445 1.423z"/><path fill="#FFF8E8" d="M10.336 13.784c-.605 0-1.095-.49-1.095-1.095V5.025c0-.605.49-1.095 1.095-1.095s1.095.49 1.095 1.095v7.664c0 .605-.49 1.095-1.095 1.095z"/><path fill="#FAAA35" d="M10.336 6.667c-1.162 0-2.076-.532-2.445-1.423-.321-.773-.479-2.45 2.058-4.986.214-.214.56-.214.774 0 2.537 2.537 2.378 4.213 2.058 4.986-.369.891-1.283 1.423-2.445 1.423z"/></g>
+        <g id="ae-tw-balloon"><path fill="#FCAB40" d="M27.999 36c-.448 0-.855-.303-.969-.758-.036-.136-.926-3.436-4.273-4.272C18.054 29.794 18 23.277 18 23c0-.552.447-.998.998-.999.554.034 1 .445 1.002.997 0 .053.054 5.234 3.242 6.032 4.53 1.132 5.682 5.54 5.727 5.728.135.535-.191 1.078-.727 1.212-.081.02-.163.03-.243.03z"/><path fill="#BB1A34" d="M18 25c-1.1 0-1.598-.805-1.105-1.789l1.211-2.422c.492-.984 1.297-.984 1.789 0l1.211 2.422C21.598 24.195 21.1 25 20 25h-2z"/><path fill="#BB1A34" d="M28 9c0 6-7 12-9 12s-9-6-9-12c0-5.799 4.582-9 9-9s9 3.201 9 9z"/><path fill="#FCAB40" d="M20 22h-2c-.552 0-1-.447-1-1s.448-1 1-1h2c.553 0 1 .447 1 1s-.447 1-1 1z"/></g>
+        <g id="ae-tw-snowman"><circle fill="#E1E8ED" cx="18" cy="26" r="10"/><path fill="#E1E8ED" d="M12 11c0-3.314 2.686-6 6-6 3.313 0 6 2.686 6 6s-2.687 6-6 6c-3.314 0-6-2.686-6-6z"/><path fill="#414042" d="M23 6c0 1.104-.896 2-2 2h-6c-1.104 0-2-.896-2-2V2c0-1.104.896-2 2-2h6c1.104 0 2 .896 2 2v4z"/><path fill="#231F20" d="M25 7c0 .552-.447 1-1 1H12c-.552 0-1-.448-1-1s.448-1 1-1h12c.553 0 1 .448 1 1z"/><path fill="#DD2E44" d="M22.5 15h-9c-.829 0-1.5.671-1.5 1.5 0 .652.419 1.202 1 1.408V25c0 .553.448 1 1 1h1c.552 0 1-.447 1-1v-7h6.5c.828 0 1.5-.671 1.5-1.5s-.672-1.5-1.5-1.5z"/><path fill="#414042" d="M19 24c0 .553-.447 1-1 1-.552 0-1-.447-1-1 0-.553.448-1 1-1 .553 0 1 .447 1 1zm0 5c0 .553-.447 1-1 1-.552 0-1-.447-1-1 0-.553.448-1 1-1 .553 0 1 .447 1 1z"/><path fill="#F4900C" d="M19 12c0 .553-.447 1-1 1-.552 0-1-.447-1-1 0-.553.448-1 1-1 .553 0 1 .447 1 1z"/><path fill="#414042" d="M16 10c0 .553-.448 1-1 1s-1-.447-1-1c0-.553.448-1 1-1s1 .447 1 1zm6 0c0 .553-.447 1-1 1-.553 0-1-.447-1-1 0-.553.447-1 1-1 .553 0 1 .447 1 1z"/><path fill="#FFAC33" d="M10.394 20.081l-3.452-1.479-.547-2.866c-.104-.542-.624-.897-1.17-.795-.542.104-.898.627-.795 1.17l.294 1.54-1.33-.57c-.508-.219-1.096.018-1.313.525-.218.508.018 1.096.525 1.313l.743.318-1.056 1.056c-.391.391-.391 1.023 0 1.414.195.195.451.293.707.293s.512-.098.707-.293l1.621-1.621 4.278 1.833c.128.056.262.081.394.081.388 0 .757-.227.919-.606.218-.508-.018-1.095-.525-1.313zm22.922-3.03l-1.465-.488.855-.855c.391-.391.391-1.023 0-1.414s-1.023-.391-1.414 0l-.751.751-.572-2.287c-.134-.535-.678-.865-1.212-.727-.536.134-.862.677-.727 1.213l.862 3.45-3.6 3.6c-.391.391-.391 1.023 0 1.414.196.194.452.292.708.292s.512-.098.707-.293l3.563-3.563 2.413.805c.106.035.213.051.317.051.419 0 .809-.265.948-.684.175-.524-.108-1.09-.632-1.265z"/><path d="M10.08 2.113c-.153-.229-.463-.292-.693-.138l-.887.591V1.5c0-.276-.224-.5-.5-.5s-.5.224-.5.5v1.066l-.887-.591c-.231-.154-.54-.091-.693.138-.153.229-.091.54.139.693l1.04.694-1.04.693c-.23.154-.292.464-.139.694.096.145.255.223.417.223.095 0 .191-.027.277-.084l.886-.592V5.5c0 .276.224.5.5.5s.5-.224.5-.5V4.434l.887.591c.085.057.182.084.277.084.162 0 .32-.078.417-.223.153-.229.091-.54-.139-.693L8.901 3.5l1.04-.693c.23-.154.292-.464.139-.694zm-4 7c-.153-.229-.463-.292-.693-.138l-.887.591V8.5c0-.276-.224-.5-.5-.5s-.5.224-.5.5v1.066l-.887-.591c-.231-.154-.54-.091-.693.138-.153.229-.091.54.139.693l1.04.693-1.04.693c-.23.153-.292.464-.139.693.096.145.255.223.417.223.095 0 .191-.027.277-.084l.886-.59V12.5c0 .276.224.5.5.5s.5-.224.5-.5v-1.066l.887.591c.085.057.182.084.277.084.162 0 .32-.078.417-.223.153-.229.091-.54-.139-.693L4.901 10.5l1.04-.693c.23-.154.292-.464.139-.694zm0 17c-.153-.229-.463-.292-.693-.139l-.887.592V25.5c0-.276-.224-.5-.5-.5s-.5.224-.5.5v1.066l-.887-.591c-.231-.153-.541-.091-.693.139-.153.229-.091.54.139.693l1.04.693-1.04.693c-.23.153-.292.464-.139.693.096.145.255.223.417.223.095 0 .191-.027.277-.084l.886-.591V29.5c0 .276.224.5.5.5s.5-.224.5-.5v-1.066l.887.591c.085.057.182.084.277.084.162 0 .32-.078.417-.223.153-.229.091-.54-.139-.693L4.901 27.5l1.04-.693c.23-.154.292-.464.139-.694zM33.901 9.5l1.04-.693c.23-.153.292-.464.139-.693s-.463-.292-.693-.139l-.887.591V7.5c0-.276-.224-.5-.5-.5s-.5.224-.5.5v1.066l-.887-.591c-.231-.153-.541-.091-.693.139-.153.229-.091.54.139.693l1.04.693-1.04.693c-.23.153-.292.464-.139.693.096.145.255.223.417.223.095 0 .191-.027.277-.084l.887-.591V11.5c0 .276.224.5.5.5s.5-.224.5-.5v-1.066l.887.591c.085.057.182.084.277.084.162 0 .32-.078.417-.223.153-.229.091-.54-.139-.693L33.901 9.5zm.179 13.613c-.153-.229-.463-.292-.693-.139l-.887.592V22.5c0-.276-.224-.5-.5-.5s-.5.224-.5.5v1.066l-.887-.591c-.231-.153-.541-.091-.693.139-.153.229-.091.54.139.693l1.04.693-1.04.693c-.23.153-.292.464-.139.693.096.145.255.223.417.223.095 0 .191-.027.277-.084l.887-.591V26.5c0 .276.224.5.5.5s.5-.224.5-.5v-1.066l.887.591c.085.057.182.084.277.084.162 0 .32-.078.417-.223.153-.229.091-.54-.139-.693l-1.04-.693 1.04-.693c.228-.154.29-.464.137-.694zm-4.139-18.92l-1.04-.693 1.04-.693c.23-.153.292-.464.139-.693s-.463-.292-.693-.139l-.887.591V1.5c0-.276-.224-.5-.5-.5s-.5.224-.5.5v1.066l-.887-.591c-.231-.153-.541-.091-.693.139-.153.229-.091.54.139.693l1.04.693-1.04.693c-.23.153-.292.464-.139.693.096.145.255.223.417.223.095 0 .191-.027.277-.084l.886-.591V5.5c0 .276.224.5.5.5s.5-.224.5-.5V4.434l.887.591c.085.057.182.084.277.084.162 0 .32-.078.417-.223.152-.229.09-.539-.14-.693z" fill="#88C9F9"/></g>
+        <g id="ae-tw-snowman-snow"><circle fill="#E1E8ED" cx="18" cy="26" r="10"/><path fill="#E1E8ED" d="M12 11c0-3.314 2.686-6 6-6 3.313 0 6 2.686 6 6s-2.687 6-6 6c-3.314 0-6-2.686-6-6z"/><path fill="#414042" d="M23 6c0 1.104-.896 2-2 2h-6c-1.104 0-2-.896-2-2V2c0-1.104.896-2 2-2h6c1.104 0 2 .896 2 2v4z"/><path fill="#231F20" d="M25 7c0 .552-.447 1-1 1H12c-.552 0-1-.448-1-1s.448-1 1-1h12c.553 0 1 .448 1 1z"/><path fill="#DD2E44" d="M22.5 15h-9c-.829 0-1.5.671-1.5 1.5 0 .652.419 1.202 1 1.408V25c0 .553.448 1 1 1h1c.552 0 1-.447 1-1v-7h6.5c.828 0 1.5-.671 1.5-1.5s-.672-1.5-1.5-1.5z"/><path fill="#414042" d="M19 24c0 .553-.447 1-1 1-.552 0-1-.447-1-1 0-.553.448-1 1-1 .553 0 1 .447 1 1zm0 5c0 .553-.447 1-1 1-.552 0-1-.447-1-1 0-.553.448-1 1-1 .553 0 1 .447 1 1z"/><path fill="#F4900C" d="M19 12c0 .553-.447 1-1 1-.552 0-1-.447-1-1 0-.553.448-1 1-1 .553 0 1 .447 1 1z"/><path fill="#414042" d="M16 10c0 .553-.448 1-1 1s-1-.447-1-1c0-.553.448-1 1-1s1 .447 1 1zm6 0c0 .553-.447 1-1 1-.553 0-1-.447-1-1 0-.553.447-1 1-1 .553 0 1 .447 1 1z"/><path fill="#FFAC33" d="M10.394 20.081l-3.452-1.479-.547-2.866c-.104-.542-.624-.897-1.17-.795-.542.104-.898.627-.795 1.17l.294 1.54-1.33-.57c-.508-.219-1.096.018-1.313.525-.218.508.018 1.096.525 1.313l.743.318-1.056 1.056c-.391.391-.391 1.023 0 1.414.195.195.451.293.707.293s.512-.098.707-.293l1.621-1.621 4.278 1.833c.128.056.262.081.394.081.388 0 .757-.227.919-.606.218-.508-.018-1.095-.525-1.313zm22.922-3.03l-1.465-.488.855-.855c.391-.391.391-1.023 0-1.414s-1.023-.391-1.414 0l-.751.751-.572-2.287c-.134-.535-.678-.865-1.212-.727-.536.134-.862.677-.727 1.213l.862 3.45-3.6 3.6c-.391.391-.391 1.023 0 1.414.196.194.452.292.708.292s.512-.098.707-.293l3.563-3.563 2.413.805c.106.035.213.051.317.051.419 0 .809-.265.948-.684.175-.524-.108-1.09-.632-1.265z"/></g>
+        <g id="ae-tw-snowflake"><path fill="#88C9F9" d="M19 27.586V8.415l4.828-4.829s.707-.707 0-1.415c-.707-.707-1.414 0-1.414 0L19 5.586V1s0-1-1-1-1 1-1 1v4.586l-3.414-3.415s-.707-.707-1.414 0c-.707.708 0 1.415 0 1.415L17 8.415v19.171l-4.828 4.828s-.707.707 0 1.414 1.414 0 1.414 0L17 30.414V35s0 1 1 1 1-1 1-1v-4.586l3.414 3.414s.707.707 1.414 0 0-1.414 0-1.414L19 27.586z"/><path fill="#88C9F9" d="M34.622 20.866c-.259-.966-1.225-.707-1.225-.707l-6.595 1.767-16.603-9.586-1.767-6.595s-.259-.966-1.225-.707C6.24 5.297 6.5 6.263 6.5 6.263l1.25 4.664-3.972-2.294s-.866-.5-1.366.366c-.5.866.366 1.366.366 1.366l3.971 2.293-4.664 1.249s-.967.259-.707 1.225c.259.967 1.225.708 1.225.708l6.596-1.767 16.603 9.586 1.767 6.596s.259.966 1.225.707c.966-.26.707-1.225.707-1.225l-1.25-4.664 3.972 2.293s.867.5 1.367-.365c.5-.867-.367-1.367-.367-1.367l-3.971-2.293 4.663-1.249c0-.001.966-.26.707-1.226z"/><path fill="#88C9F9" d="M33.915 13.907l-4.664-1.25 3.972-2.293s.867-.501.367-1.367c-.501-.867-1.367-.366-1.367-.366l-3.971 2.292 1.249-4.663s.259-.966-.707-1.225c-.966-.259-1.225.707-1.225.707l-1.767 6.595-16.604 9.589-6.594-1.768s-.966-.259-1.225.707c-.26.967.707 1.225.707 1.225l4.663 1.249-3.971 2.293s-.865.501-.365 1.367c.5.865 1.365.365 1.365.365l3.972-2.293-1.25 4.663s-.259.967.707 1.225c.967.26 1.226-.706 1.226-.706l1.768-6.597 16.604-9.585 6.595 1.768s.966.259 1.225-.707c.255-.967-.71-1.225-.71-1.225z"/></g>
+        <g id="ae-tw-sun-face"><path fill="#F4900C" d="M18 35.8c-.39 0-.745-.218-.921-.565l-1.8-3.554-3.024 2.596c-.191.161-.43.247-.672.247-.133 0-.267-.025-.394-.078-.359-.148-.606-.487-.634-.873l-.304-3.976-3.788 1.241c-.105.034-.213.051-.321.051-.27 0-.532-.106-.73-.303-.274-.273-.371-.681-.25-1.051l1.24-3.788-3.972-.301c-.387-.031-.726-.275-.875-.634-.148-.361-.083-.772.17-1.067l2.594-3.024-3.554-1.8C.418 18.745.2 18.388.2 18s.218-.745.565-.921l3.554-1.8-2.594-3.024c-.252-.295-.318-.708-.17-1.066.149-.359.487-.606.875-.634l3.972-.304-1.24-3.788c-.121-.37-.024-.775.25-1.051.198-.196.46-.301.73-.301.108 0 .216.017.321.051l3.788 1.24.304-3.972c.029-.388.275-.726.634-.875.127-.052.261-.078.394-.078.242 0 .481.084.672.248l3.024 2.594 1.8-3.554C17.255.418 17.61.2 18 .2c.388 0 .745.218.92.565l1.802 3.554 3.024-2.594c.19-.164.431-.248.671-.248.135 0 .268.026.396.078.358.149.603.487.634.875l.303 3.972 3.785-1.24c.105-.035.215-.051.321-.051.27 0 .534.105.729.301.276.276.373.682.252 1.051l-1.241 3.788 3.976.304c.386.029.725.275.873.634.148.358.084.771-.169 1.066l-2.596 3.024 3.554 1.8c.348.177.566.533.566.921s-.218.744-.565.921l-3.554 1.8 2.596 3.024c.253.295.317.706.169 1.067-.148.358-.487.603-.876.634l-3.973.301 1.241 3.788c.121.371.024.777-.252 1.051-.195.197-.46.303-.729.303-.106 0-.216-.017-.321-.051l-3.785-1.241-.303 3.973c-.031.389-.275.728-.634.876-.129.053-.262.078-.396.078-.24 0-.48-.086-.671-.247l-3.024-2.596-1.802 3.554c-.176.347-.533.565-.921.565z"/><path fill="#FFCC4D" d="M31 18c0 7.179-5.821 13-13 13S5 25.18 5 18 10.821 5 18 5s13 5.821 13 13"/><path d="M18 23.471c-6.222 0-8-2.328-8-1.228 0 1.102 3.556 3.98 8 3.98s8-2.879 8-3.98c0-1.1-1.777 1.228-8 1.228m8-8.804c0 1.473-1.194 2.667-2.667 2.667-1.472 0-2.666-1.194-2.666-2.667S21.861 12 23.333 12C24.806 12 26 13.193 26 14.667m-10.667 0c0 1.473-1.195 2.667-2.667 2.667-1.472 0-2.667-1.194-2.667-2.667S11.195 12 12.667 12c1.472 0 2.666 1.193 2.666 2.667" fill="#F4900C"/></g>
+        <g id="ae-tw-sunglasses"><path fill-rule="evenodd" clip-rule="evenodd" fill="#31373D" d="M1.24 15.018c.24.239 1.438.957 1.677 1.675.24.717.72 5.307 2.158 6.504 1.483 1.232 7.077.773 8.148.24 2.397-1.195 2.691-5.055 3.115-6.745.239-.957 1.677-.957 1.677-.957s1.438 0 1.678.956c.424 1.691.72 5.562 3.115 6.755 1.072.535 6.666.994 8.151-.238 1.436-1.197 1.915-5.799 2.155-6.517.238-.717 1.438-1.435 1.677-1.674.241-.239.241-1.196 0-1.436-.479-.478-6.134-.904-12.223-.239-1.215.133-1.677.478-4.554.478-2.875 0-3.339-.346-4.553-.478-6.085-.664-11.741-.238-12.221.24-.239.239-.239 1.197 0 1.436z"/></g>
+        <g id="ae-tw-umbrella"><ellipse fill="#3B88C3" cx="18" cy="30.54" rx="18" ry="5.36"/><path fill="#88C9F9" d="M33.813 28.538c0 1.616-2.5 2.587-14.482 2.587-10.925 0-13.612-.971-13.612-2.587s5.683-2.926 13.612-2.926 14.482 1.31 14.482 2.926z"/><path fill="#F4900C" d="M7 28.25c0-1 1-5 11-5 12 0 15 4 15 5s0 2-14 2c-12 0-12-1-12-2z"/><path fill="#66757F" d="M20.62 27.667c-.15.692-.835 1.133-1.527.982-.693-.15-1.133-.834-.983-1.527l5.083-25.985c.15-.693.834-1.132 1.527-.982.691.15 1.133.834.981 1.527L20.62 27.667z"/><path fill="#DD2E44" d="M24.358 1.827C16.736.173 9.501 3.7 8.198 9.705c0 0-.363 1.672.474 1.854.836.182 2.872-1.128 2.872-1.128l20.908 4.538s1.309 2.036 2.146 2.218c.837.182 1.199-1.491 1.199-1.491C37.101 9.69 31.979 3.481 24.358 1.827z"/><path fill="#FFE8B6" d="M24.358 1.827C18.584.574 12.847 4.426 11.544 10.43c0 0-.363 1.673 1.31 2.036 1.673.364 4.545-.765 4.545-.765l9.199 1.997s2.146 2.217 3.819 2.581c1.673.362 2.035-1.311 2.035-1.311 1.303-6.004-2.321-11.888-8.094-13.141z"/><path fill="#DD2E44" d="M24.358 1.827c-3.003-.651-5.657 3.87-6.96 9.874 0 0 2.146 2.218 3.818 2.58l.837.183c1.673.362 4.544-.766 4.544-.766 1.304-6.004.764-11.219-2.239-11.871z"/><path fill="#FFAC33" d="M15.844 27.948c.469-.427 1.75-.326 2.5-.602s1.219-.627 1.844-.376.812.627 1.406.678 1.031.402.781.678-2.219.376-3.531.376-3.579-.226-3-.754z"/></g>
+        <g id="ae-tw-palm"><path fill="#C1694F" d="M21.978 20.424c-.054-.804-.137-1.582-.247-2.325-.133-.89-.299-1.728-.485-2.513-.171-.723-.356-1.397-.548-2.017-.288-.931-.584-1.738-.852-2.4-.527-1.299-.943-2.043-.943-2.043l-3.613.466s.417.87.868 2.575c.183.692.371 1.524.54 2.495.086.49.166 1.012.238 1.573.1.781.183 1.632.242 2.549.034.518.058 1.058.074 1.619.006.204.015.401.018.611.01.656-.036 1.323-.118 1.989-.074.6-.182 1.197-.311 1.789-.185.848-.413 1.681-.67 2.475-.208.643-.431 1.261-.655 1.84-.344.891-.69 1.692-.989 2.359-.502 1.119-.871 1.863-.871 2.018 0 .49.35 1.408 2.797 2.02 3.827.956 4.196-.621 4.196-.621s.243-.738.526-2.192c.14-.718.289-1.605.424-2.678.081-.642.156-1.348.222-2.116.068-.8.125-1.667.165-2.605.03-.71.047-1.47.055-2.259.002-.246.008-.484.008-.737 0-.64-.03-1.261-.071-1.872z"/><path fill="#D99E82" d="M18.306 30.068c-1.403-.244-2.298-.653-2.789-.959-.344.891-.69 1.692-.989 2.359.916.499 2.079.895 3.341 1.114.729.127 1.452.191 2.131.191.414 0 .803-.033 1.176-.08.14-.718.289-1.605.424-2.678-.444.157-1.548.357-3.294.053zm1.06-4.673c-1.093-.108-1.934-.348-2.525-.602-.185.848-.413 1.681-.67 2.475.864.326 1.881.561 2.945.666.429.042.855.064 1.27.064.502 0 .978-.039 1.435-.099.068-.8.125-1.667.165-2.605-.628.135-1.509.21-2.62.101zm.309-2.133c.822 0 1.63-.083 2.366-.228.002-.246.008-.484.008-.737 0-.641-.029-1.262-.071-1.873-.529.138-1.285.272-2.352.286-1.084-.005-1.847-.155-2.374-.306.006.204.015.401.018.611.01.656-.036 1.323-.118 1.989.763.161 1.605.253 2.461.257l.062.001zm-.249-4.577c.825-.119 1.59-.333 2.304-.585-.133-.89-.299-1.728-.485-2.513-.496.204-1.199.431-2.181.572-.91.132-1.605.124-2.129.077.1.781.183 1.632.242 2.549.152.006.29.029.446.029.588.001 1.2-.043 1.803-.129zm1.271-5.116c-.288-.931-.584-1.738-.852-2.4-.443.222-1.004.456-1.737.659-.795.221-1.437.309-1.951.339.183.692.371 1.524.54 2.495.681-.068 1.383-.179 2.094-.376.679-.188 1.31-.44 1.906-.717z"/><path fill="#3E721D" d="M32.61 4.305c-.044-.061-4.48-5.994-10.234-3.39-2.581 1.167-4.247 3.074-4.851 5.535-1.125-1.568-2.835-2.565-5.093-2.968C6.233 2.376 2.507 9.25 2.47 9.32c-.054.102-.031.229.056.305s.217.081.311.015c.028-.02 2.846-1.993 7.543-1.157 4.801.854 8.167 1.694 8.201 1.702.02.005.041.007.061.007.069 0 .136-.028.184-.08.032-.035 3.22-3.46 6.153-4.787 4.339-1.961 7.298-.659 7.326-.646.104.046.227.018.298-.07.072-.087.075-.213.007-.304z"/><path fill="#5C913B" d="M27.884 7.63c-4.405-2.328-7.849-1.193-9.995.22-2.575-.487-7.334-.459-11.364 4.707-4.983 6.387-.618 14.342-.573 14.422.067.119.193.191.327.191.015 0 .031-.001.046-.003.151-.019.276-.127.316-.274.015-.054 1.527-5.52 5.35-10.118 2.074-2.496 4.55-4.806 6.308-6.34 1.762.298 4.327.947 6.846 2.354 4.958 2.773 7.234 7.466 7.257 7.513.068.144.211.226.379.212.158-.018.289-.133.325-.287.02-.088 1.968-8.8-5.222-12.597z"/></g>
       </defs>
       <circle class="ring ring1" cx="210" cy="108" r="96"></circle>
       <circle class="ring ring2" cx="210" cy="108" r="96"></circle>
@@ -3300,330 +3536,37 @@ if (ASSIST_EYES_HAS_DOM) {
       </g>
       <g class="seasonal">
         <g class="season-part season-christmas">
-          <path d="M28 18 Q210 58 392 18" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round"></path>
-          <g class="season-anim season-twinkle"><circle cx="74" cy="24" r="7" fill="#facc15"></circle><circle cx="346" cy="24" r="7" fill="#38bdf8"></circle></g>
-          <g class="season-anim season-twinkle-late"><circle cx="122" cy="36" r="7" fill="#f472b6"></circle><circle cx="298" cy="36" r="7" fill="#4ade80"></circle></g>
-          <g>
-            <ellipse class="season-shadow" cx="62" cy="204" rx="34" ry="7"></ellipse>
-            <rect x="56" y="184" width="12" height="18" rx="3" fill="#92400e"></rect>
-            <path d="M62 92 L92 142 H32 Z" fill="#166534"></path>
-            <path d="M62 116 L98 168 H26 Z" fill="#15803d"></path>
-            <path d="M62 142 L104 194 H20 Z" fill="#16a34a"></path>
-            <path d="M62 76 l5 11 12 1 -9 8 3 12 -11-7 -11 7 3-12 -9-8 12-1 Z" fill="#facc15"></path>
-            <circle cx="50" cy="140" r="5" fill="#ef4444"></circle><circle cx="76" cy="156" r="5" fill="#facc15"></circle>
-            <circle cx="44" cy="176" r="5" fill="#38bdf8"></circle><circle cx="82" cy="182" r="5" fill="#f472b6"></circle>
-          </g>
-          <g>
-            <path d="M148 40 C166 -16 246 -32 310 -10 C342 1 358 20 350 36 C332 18 306 14 286 26 L294 42 Z" fill="url(#ae-grad-red)"></path>
-            <path d="M176 24 C210 -8 268 -16 310 -4" fill="none" stroke="#fca5a5" stroke-width="7" stroke-linecap="round" opacity=".65"></path>
-            <rect x="140" y="30" width="182" height="27" rx="13.5" fill="url(#ae-grad-pom)" transform="rotate(-3 231 43)"></rect>
-            <circle cx="354" cy="36" r="18" fill="url(#ae-grad-pom)"></circle>
-            <circle cx="348" cy="30" r="5" fill="#ffffff"></circle>
-          </g>
-          <g>
-            <ellipse class="season-shadow" cx="356" cy="210" rx="32" ry="6"></ellipse>
-            <rect x="328" y="172" width="56" height="36" rx="5" fill="url(#ae-grad-red)"></rect>
-            <rect x="324" y="160" width="64" height="15" rx="5" fill="#b91c1c"></rect>
-            <rect x="350" y="160" width="12" height="48" fill="#facc15"></rect>
-            <path d="M356 160 c-18-16-34 2-18 10 c8 4 18-2 18-10 c0 8 10 14 18 10 c16-8 0-26-18-10Z" fill="#fde68a"></path>
-          </g>
-          <g class="season-anim season-fall-a season-snow-dots"><circle cx="42" cy="66" r="4"></circle><circle cx="382" cy="82" r="4"></circle><circle cx="118" cy="96" r="3"></circle></g>
-          <g class="season-anim season-fall-b season-snow-dots"><circle cx="84" cy="52" r="3"></circle><circle cx="336" cy="118" r="3"></circle><circle cx="196" cy="78" r="3"></circle></g>
-          <g class="season-anim season-fall-c season-snow-dots"><circle cx="24" cy="124" r="3"></circle><circle cx="398" cy="140" r="3"></circle><circle cx="238" cy="92" r="3"></circle></g>
+          <g class="season-anim season-sway"><use href="#ae-tw-tree" transform="translate(48 148) scale(3.278 3.278) translate(-18 -18)"></use></g><g class="season-anim season-sway"><use href="#ae-tw-tree" transform="translate(372 148) scale(-3.278 3.278) translate(-18 -18)"></use></g><g class="season-anim season-twinkle"><use href="#ae-tw-star" transform="translate(210 0) scale(1.278 1.278) translate(-18 -18)"></use></g><use href="#ae-tw-gift" transform="translate(96 202) scale(1.222 1.222) translate(-18 -18)"></use><use href="#ae-tw-gift" transform="translate(324 202) scale(-1.222 1.222) translate(-18 -18)"></use><g class="season-anim season-bob"><use href="#ae-tw-santa" transform="translate(210 198) scale(1.500 1.500) translate(-18 -18)"></use></g><g class="season-anim season-fall-a" fill="#e0f2fe"><circle cx="42" cy="66" r="4"></circle><circle cx="382" cy="82" r="4"></circle><circle cx="118" cy="96" r="3"></circle></g><g class="season-anim season-fall-b" fill="#e0f2fe"><circle cx="84" cy="52" r="3"></circle><circle cx="336" cy="118" r="3"></circle><circle cx="196" cy="78" r="3"></circle></g><g class="season-anim season-fall-c" fill="#e0f2fe"><circle cx="24" cy="124" r="3"></circle><circle cx="398" cy="140" r="3"></circle><circle cx="238" cy="92" r="3"></circle></g>
         </g>
         <g class="season-part season-new_year">
-          <g class="season-anim season-twinkle" stroke="#facc15" stroke-width="5" stroke-linecap="round">
-            <path d="M62 -18 v-12M62 34 v12M26 8 H14M98 8 h12M37 -9 l-9-9M87 -9 l9-9M37 25 l-9 9M87 25 l9 9"></path>
-          </g>
-          <circle cx="62" cy="8" r="8" fill="#f472b6"></circle>
-          <g class="season-anim season-twinkle-late" stroke="#38bdf8" stroke-width="5" stroke-linecap="round">
-            <path d="M358 -14 v-11M358 32 v11M324 9 h-11M392 9 h11M334 -8 l-8-8M382 -8 l8-8M334 26 l-8 8M382 26 l8 8"></path>
-          </g>
-          <circle cx="358" cy="9" r="7" fill="#facc15"></circle>
-          <g>
-            <path d="M164 44 L210 -30 L256 44 Z" fill="url(#ae-grad-purple)"></path>
-            <path d="M184 12 Q210 24 236 12M174 30 Q210 44 246 30" fill="none" stroke="#facc15" stroke-width="7" stroke-linecap="round"></path>
-            <ellipse cx="210" cy="46" rx="52" ry="11" fill="url(#ae-grad-gold)"></ellipse>
-            <path d="M210 -48 l6 13 14 2 -10 10 2 14 -12-7 -12 7 2-14 -10-10 14-2 Z" fill="#fde68a"></path>
-          </g>
-          <path d="M34 92 q18 14 4 30 q-12 14 4 26" fill="none" stroke="#f472b6" stroke-width="6" stroke-linecap="round"></path>
-          <path d="M386 92 q-18 14-4 30 q12 14-4 26" fill="none" stroke="#4ade80" stroke-width="6" stroke-linecap="round"></path>
-          <g class="season-anim season-fall-a"><rect x="96" y="70" width="14" height="7" rx="2" fill="#f472b6" transform="rotate(24 103 73)"></rect><rect x="310" y="88" width="14" height="7" rx="2" fill="#38bdf8" transform="rotate(-20 317 91)"></rect></g>
-          <g class="season-anim season-fall-b"><rect x="140" y="104" width="14" height="7" rx="2" fill="#facc15" transform="rotate(-28 147 107)"></rect><rect x="266" y="66" width="14" height="7" rx="2" fill="#4ade80" transform="rotate(30 273 69)"></rect></g>
-          <g class="season-anim season-fall-c"><circle cx="58" cy="150" r="5" fill="#facc15"></circle><circle cx="364" cy="158" r="5" fill="#f472b6"></circle><rect x="204" y="96" width="13" height="7" rx="2" fill="#c4b5fd" transform="rotate(18 210 99)"></rect></g>
+          <g class="season-anim season-twinkle" stroke="#facc15" stroke-width="5" stroke-linecap="round"><line x1="72" y1="57" x2="97" y2="62"></line><circle cx="106" cy="64" r="4" fill="#facc15" stroke="none"></circle><line x1="66" y1="66" x2="80" y2="88"></line><circle cx="85" cy="95" r="4" fill="#facc15" stroke="none"></circle><line x1="55" y1="68" x2="50" y2="93"></line><circle cx="48" cy="102" r="4" fill="#facc15" stroke="none"></circle><line x1="46" y1="62" x2="24" y2="76"></line><circle cx="17" cy="81" r="4" fill="#facc15" stroke="none"></circle><line x1="44" y1="51" x2="19" y2="46"></line><circle cx="10" cy="44" r="4" fill="#facc15" stroke="none"></circle><line x1="50" y1="42" x2="36" y2="20"></line><circle cx="31" cy="13" r="4" fill="#facc15" stroke="none"></circle><line x1="61" y1="40" x2="66" y2="15"></line><circle cx="68" cy="6" r="4" fill="#facc15" stroke="none"></circle><line x1="70" y1="46" x2="92" y2="32"></line><circle cx="99" cy="27" r="4" fill="#facc15" stroke="none"></circle></g><g class="season-anim season-twinkle-late" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"><line x1="376" y1="57" x2="401" y2="62"></line><circle cx="410" cy="64" r="4" fill="#38bdf8" stroke="none"></circle><line x1="370" y1="66" x2="384" y2="88"></line><circle cx="389" cy="95" r="4" fill="#38bdf8" stroke="none"></circle><line x1="359" y1="68" x2="354" y2="93"></line><circle cx="352" cy="102" r="4" fill="#38bdf8" stroke="none"></circle><line x1="350" y1="62" x2="328" y2="76"></line><circle cx="321" cy="81" r="4" fill="#38bdf8" stroke="none"></circle><line x1="348" y1="51" x2="323" y2="46"></line><circle cx="314" cy="44" r="4" fill="#38bdf8" stroke="none"></circle><line x1="354" y1="42" x2="340" y2="20"></line><circle cx="335" cy="13" r="4" fill="#38bdf8" stroke="none"></circle><line x1="365" y1="40" x2="370" y2="15"></line><circle cx="372" cy="6" r="4" fill="#38bdf8" stroke="none"></circle><line x1="374" y1="46" x2="396" y2="32"></line><circle cx="403" cy="27" r="4" fill="#38bdf8" stroke="none"></circle></g><g class="season-anim season-twinkle-late"><use href="#ae-tw-sparkles" transform="translate(118 16) scale(1.111 1.111) translate(-18 -18)"></use></g><g class="season-anim season-twinkle"><use href="#ae-tw-sparkles" transform="translate(302 16) scale(-1.111 1.111) translate(-18 -18)"></use></g><g class="season-anim season-bob"><use href="#ae-tw-confetti-ball" transform="translate(210 -2) scale(1.611 1.611) translate(-18 -18)"></use></g><use href="#ae-tw-popper" transform="translate(54 188) rotate(-12) scale(2.167 2.167) translate(-18 -18)"></use><use href="#ae-tw-popper" transform="translate(366 188) rotate(12) scale(-2.167 2.167) translate(-18 -18)"></use><g class="season-anim season-fall-a"><rect x="96" y="70" width="14" height="7" rx="2" fill="#f472b6" transform="rotate(24 103 73)"></rect><rect x="310" y="88" width="14" height="7" rx="2" fill="#38bdf8" transform="rotate(-20 317 91)"></rect></g><g class="season-anim season-fall-b"><rect x="140" y="104" width="14" height="7" rx="2" fill="#facc15" transform="rotate(-28 147 107)"></rect><rect x="266" y="66" width="14" height="7" rx="2" fill="#4ade80" transform="rotate(30 273 69)"></rect></g><g class="season-anim season-fall-c"><circle cx="58" cy="150" r="5" fill="#facc15"></circle><circle cx="364" cy="158" r="5" fill="#f472b6"></circle><rect x="204" y="96" width="13" height="7" rx="2" fill="#c4b5fd" transform="rotate(18 210 99)"></rect></g>
         </g>
         <g class="season-part season-valentines">
-          <path d="M30 14 Q210 60 390 14" fill="none" stroke="#be185d" stroke-width="5" stroke-linecap="round"></path>
-          <g fill="#f472b6">
-            <path d="M74 34 C74 22 54 22 54 34 C54 44 74 53 74 58 C74 53 94 44 94 34 C94 22 74 22 74 34Z"></path>
-            <path d="M346 34 C346 22 326 22 326 34 C326 44 346 53 346 58 C346 53 366 44 366 34 C366 22 346 22 346 34Z"></path>
-          </g>
-          <g>
-            <path d="M210 42 C210 8 150 2 150 -18 C150 -38 210 -34 210 -14 C210 -34 270 -38 270 -18 C270 2 210 8 210 42Z" fill="url(#ae-grad-pink)"></path>
-            <path d="M176 -16 C184 -26 198 -28 204 -20" fill="none" stroke="#fbcfe8" stroke-width="7" stroke-linecap="round"></path>
-            <path d="M146 -28 L282 38" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"></path>
-            <path d="M282 38 l-24-3 12 12 Z" fill="#fde68a"></path>
-            <path d="M146 -28 l-16-8 6 16 M146 -28 l-4-17 14 10" fill="none" stroke="#f472b6" stroke-width="7" stroke-linecap="round"></path>
-          </g>
-          <g class="season-anim season-bob" fill="#fb7185">
-            <path d="M52 128 C52 116 34 116 34 128 C34 138 52 146 52 151 C52 146 70 138 70 128 C70 116 52 116 52 128Z"></path>
-            <path d="M368 128 C368 116 350 116 350 128 C350 138 368 146 368 151 C368 146 386 138 386 128 C386 116 368 116 368 128Z"></path>
-          </g>
-          <g class="season-anim season-twinkle" fill="#fbcfe8">
-            <path d="M92 72 l4 10 10 4 -10 4 -4 10 -4-10 -10-4 10-4Z"></path>
-            <path d="M328 72 l4 10 10 4 -10 4 -4 10 -4-10 -10-4 10-4Z"></path>
-          </g>
-          <g class="season-anim season-fall-b" fill="#f9a8d4">
-            <path d="M96 150 C96 142 84 142 84 150 C84 157 96 162 96 166 C96 162 108 157 108 150 C108 142 96 142 96 150Z"></path>
-            <path d="M324 150 C324 142 312 142 312 150 C312 157 324 162 324 166 C324 162 336 157 336 150 C336 142 324 142 324 150Z"></path>
-          </g>
+          <g class="season-anim season-bob"><use href="#ae-tw-heart" transform="translate(56 98) scale(2.611 2.611) translate(-18 -18)"></use></g><g class="season-anim season-bob"><use href="#ae-tw-heart" transform="translate(364 98) scale(-2.611 2.611) translate(-18 -18)"></use></g><g class="season-anim season-twinkle"><use href="#ae-tw-hearts" transform="translate(210 0) scale(1.667 1.667) translate(-18 -18)"></use></g><g class="season-anim season-twinkle-late"><use href="#ae-tw-heart" transform="translate(112 198) scale(1.111 1.111) translate(-18 -18)"></use></g><g class="season-anim season-twinkle"><use href="#ae-tw-heart" transform="translate(308 198) scale(1.111 1.111) translate(-18 -18)"></use></g><g class="season-anim season-bob"><use href="#ae-tw-hearts" transform="translate(210 202) scale(1.222 1.222) translate(-18 -18)"></use></g>
         </g>
         <g class="season-part season-st_patricks">
-          <g fill="none" stroke-linecap="round" opacity=".9">
-            <path d="M22 74 A76 76 0 0 1 150 20" stroke="#ef4444" stroke-width="9"></path>
-            <path d="M34 82 A64 64 0 0 1 142 32" stroke="#f59e0b" stroke-width="9"></path>
-            <path d="M46 90 A52 52 0 0 1 134 44" stroke="#22c55e" stroke-width="9"></path>
-            <path d="M398 74 A76 76 0 0 0 270 20" stroke="#38bdf8" stroke-width="9"></path>
-            <path d="M386 82 A64 64 0 0 0 278 32" stroke="#a78bfa" stroke-width="9"></path>
-          </g>
-          <g>
-            <rect x="156" y="-30" width="108" height="72" rx="10" fill="url(#ae-grad-green)"></rect>
-            <rect x="156" y="20" width="108" height="20" fill="#14532d"></rect>
-            <rect x="192" y="22" width="36" height="16" rx="3" fill="none" stroke="#facc15" stroke-width="6"></rect>
-            <ellipse cx="210" cy="46" rx="92" ry="14" fill="#15803d"></ellipse>
-            <ellipse cx="210" cy="42" rx="92" ry="12" fill="#22c55e"></ellipse>
-          </g>
-          <g class="season-anim season-sway">
-            <g fill="#22c55e"><circle cx="58" cy="128" r="16"></circle><circle cx="40" cy="146" r="16"></circle><circle cx="76" cy="146" r="16"></circle></g>
-            <path d="M58 152 Q52 176 38 188" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round"></path>
-          </g>
-          <g>
-            <ellipse class="season-shadow" cx="358" cy="210" rx="36" ry="6"></ellipse>
-            <path d="M326 168 h64 l-8 38 a10 10 0 0 1-10 8 h-28 a10 10 0 0 1-10-8 Z" fill="url(#ae-grad-dark)"></path>
-            <ellipse cx="358" cy="168" rx="34" ry="10" fill="#334155"></ellipse>
-            <circle cx="340" cy="160" r="10" fill="#facc15"></circle><circle cx="360" cy="154" r="11" fill="#fde68a"></circle><circle cx="378" cy="162" r="9" fill="#f59e0b"></circle>
-          </g>
-          <g class="season-anim season-twinkle" fill="#fde68a">
-            <path d="M96 74 l4 10 10 4 -10 4 -4 10 -4-10 -10-4 10-4Z"></path>
-            <path d="M324 74 l4 10 10 4 -10 4 -4 10 -4-10 -10-4 10-4Z"></path>
-          </g>
+          <use href="#ae-tw-rainbow" transform="translate(132 -22) scale(4.333 4.333) translate(-18 -18)"></use><use href="#ae-tw-rainbow" transform="translate(288 -22) scale(-4.333 4.333) translate(-18 -18)"></use><g class="season-anim season-sway"><use href="#ae-tw-clover" transform="translate(54 148) scale(2.778 2.778) translate(-18 -18)"></use></g><g class="season-anim season-sway"><use href="#ae-tw-shamrock" transform="translate(366 148) scale(-2.778 2.778) translate(-18 -18)"></use></g><g class="season-anim season-twinkle"><use href="#ae-tw-shamrock" transform="translate(44 28) scale(1.389 1.389) translate(-18 -18)"></use></g><g class="season-anim season-twinkle-late"><use href="#ae-tw-clover" transform="translate(376 28) scale(1.389 1.389) translate(-18 -18)"></use></g><g class="season-anim season-twinkle" fill="#4ade80"><circle cx="120" cy="196" r="5"></circle><circle cx="300" cy="196" r="5"></circle><circle cx="210" cy="206" r="5"></circle></g>
         </g>
         <g class="season-part season-easter">
-          <g>
-            <ellipse cx="112" cy="-4" rx="21" ry="44" fill="#f8fafc" transform="rotate(-13 112 -4)"></ellipse>
-            <ellipse cx="112" cy="-2" rx="10" ry="30" fill="#f9a8d4" transform="rotate(-13 112 -2)"></ellipse>
-            <ellipse cx="312" cy="0" rx="21" ry="44" fill="#f8fafc" transform="rotate(24 312 0)"></ellipse>
-            <ellipse cx="312" cy="2" rx="10" ry="30" fill="#f9a8d4" transform="rotate(24 312 2)"></ellipse>
-            <path d="M100 50 Q210 16 320 50" fill="none" stroke="#ec4899" stroke-width="11" stroke-linecap="round"></path>
-            <circle cx="210" cy="30" r="9" fill="#facc15"></circle>
-          </g>
-          <g>
-            <ellipse class="season-shadow" cx="58" cy="212" rx="30" ry="6"></ellipse>
-            <ellipse cx="58" cy="178" rx="27" ry="35" fill="#c4b5fd"></ellipse>
-            <path d="M34 170 l12-9 12 9 12-9 12 9" fill="none" stroke="#ec4899" stroke-width="6" stroke-linecap="round"></path>
-            <circle cx="46" cy="192" r="5" fill="#facc15"></circle><circle cx="70" cy="192" r="5" fill="#38bdf8"></circle>
-          </g>
-          <g>
-            <ellipse class="season-shadow" cx="362" cy="212" rx="30" ry="6"></ellipse>
-            <ellipse cx="362" cy="178" rx="27" ry="35" fill="#6ee7b7"></ellipse>
-            <path d="M337 164 h50M335 182 h54M340 200 h44" stroke="#059669" stroke-width="6" stroke-linecap="round"></path>
-            <circle cx="362" cy="173" r="5" fill="#fef3c7"></circle>
-          </g>
-          <g stroke="#22c55e" stroke-width="6" stroke-linecap="round" fill="none">
-            <path d="M104 214 q2-22-8-34M120 214 q0-24 10-36M300 214 q-2-22 8-34M316 214 q0-24-10-36"></path>
-          </g>
-          <g>
-            <circle cx="112" cy="176" r="8" fill="#f472b6"></circle><circle cx="308" cy="176" r="8" fill="#facc15"></circle>
-            <circle cx="112" cy="176" r="3" fill="#fff7ed"></circle><circle cx="308" cy="176" r="3" fill="#fff7ed"></circle>
-          </g>
-          <g class="season-anim season-bob">
-            <ellipse cx="44" cy="62" rx="19" ry="12" fill="#38bdf8" transform="rotate(-28 44 62)"></ellipse>
-            <ellipse cx="80" cy="62" rx="19" ry="12" fill="#f472b6" transform="rotate(28 80 62)"></ellipse>
-            <ellipse cx="48" cy="82" rx="14" ry="9" fill="#7dd3fc" transform="rotate(24 48 82)"></ellipse>
-            <ellipse cx="76" cy="82" rx="14" ry="9" fill="#f9a8d4" transform="rotate(-24 76 82)"></ellipse>
-            <rect x="59" y="50" width="6" height="38" rx="3" fill="#334155"></rect>
-          </g>
+          <g class="season-anim season-bob"><use href="#ae-tw-bunny" transform="translate(52 130) scale(3.333 3.333) translate(-18 -18)"></use></g><g class="season-anim season-sway"><use href="#ae-tw-tulip" transform="translate(368 142) scale(2.944 2.944) translate(-18 -18)"></use></g><g class="season-anim season-twinkle"><use href="#ae-tw-egg" transform="translate(210 -2) scale(1.278 1.278) translate(-18 -18)"></use></g><use href="#ae-tw-egg" transform="translate(148 200) rotate(-10) scale(1.333 1.333) translate(-18 -18)"></use><use href="#ae-tw-egg" transform="translate(210 204) scale(1.444 1.444) translate(-18 -18)"></use><use href="#ae-tw-egg" transform="translate(272 200) rotate(10) scale(1.333 1.333) translate(-18 -18)"></use><use href="#ae-tw-tulip" transform="translate(96 204) scale(1.111 1.111) translate(-18 -18)"></use><use href="#ae-tw-tulip" transform="translate(324 204) scale(-1.111 1.111) translate(-18 -18)"></use><g class="season-anim " fill="#f472b6"><circle cx="140" cy="194" r="4"></circle><circle cx="156" cy="206" r="4"></circle><circle cx="202" cy="196" r="4"></circle><circle cx="218" cy="208" r="4"></circle><circle cx="264" cy="194" r="4"></circle><circle cx="280" cy="206" r="4"></circle></g>
         </g>
         <g class="season-part season-halloween">
-          <path d="M76 -24 A34 34 0 1 0 76 44 A27 27 0 1 1 76 -24Z" fill="#fde68a"></path>
-          <g class="season-anim season-twinkle" fill="#e2e8f0">
-            <path d="M128 2 l3 8 8 3 -8 3 -3 8 -3-8 -8-3 8-3Z"></path>
-            <path d="M330 66 l3 8 8 3 -8 3 -3 8 -3-8 -8-3 8-3Z"></path>
-          </g>
-          <g>
-            <path d="M154 42 Q182 -26 262 -30 Q234 -10 246 16 Q260 34 272 42 Z" fill="url(#ae-grad-purple)"></path>
-            <path d="M184 8 Q214 -18 248 -24" fill="none" stroke="#c4b5fd" stroke-width="6" stroke-linecap="round" opacity=".7"></path>
-            <ellipse cx="210" cy="46" rx="118" ry="17" fill="url(#ae-grad-dark)"></ellipse>
-            <path d="M162 38 Q210 52 260 38 L266 48 Q210 62 156 48Z" fill="#7c3aed"></path>
-            <rect x="196" y="40" width="28" height="15" rx="3" fill="none" stroke="#facc15" stroke-width="5"></rect>
-          </g>
-          <g class="season-anim season-bob" fill="#1e293b">
-            <path d="M318 84 q16-16 32-2 q14-14 30 0 q-14 2-22 12 q-8-8-16-8 q-8 0-14 8 q-6-8-10-10Z"></path>
-            <circle cx="349" cy="88" r="7"></circle>
-          </g>
-          <g>
-            <ellipse class="season-shadow" cx="62" cy="214" rx="40" ry="7"></ellipse>
-            <ellipse cx="62" cy="186" rx="38" ry="30" fill="url(#ae-grad-orange)"></ellipse>
-            <path d="M42 162 q-12 24 0 48M82 162 q12 24 0 48M62 156 v60" fill="none" stroke="#c2410c" stroke-width="4" opacity=".65"></path>
-            <rect x="56" y="148" width="12" height="15" rx="4" fill="#16a34a" transform="rotate(8 62 155)"></rect>
-            <path d="M38 182 l11-9 4 13ZM86 182 l-11-9-4 13Z" fill="#fef08a"></path>
-            <path d="M36 198 l10 7 9-8 9 8 9-8 10 7 q-24 12-47 0Z" fill="#fef08a"></path>
-          </g>
-          <g class="season-anim season-sway">
-            <path d="M374 -34 V72" stroke="#94a3b8" stroke-width="3"></path>
-            <circle cx="374" cy="84" r="13" fill="#1e293b"></circle><circle cx="374" cy="68" r="8" fill="#334155"></circle>
-            <path d="M362 78 l-18-10M362 88 l-20 2M364 96 l-16 12M386 78 l18-10M386 88 l20 2M384 96 l16 12" stroke="#1e293b" stroke-width="5" stroke-linecap="round"></path>
-            <circle cx="370" cy="66" r="2.5" fill="#ef4444"></circle><circle cx="378" cy="66" r="2.5" fill="#ef4444"></circle>
-          </g>
+          <g class="season-anim season-flicker"><use href="#ae-tw-pumpkin" transform="translate(54 152) scale(2.944 2.944) translate(-18 -18)"></use></g><g class="season-anim season-bob"><use href="#ae-tw-ghost" transform="translate(366 122) scale(2.722 2.722) translate(-18 -18)"></use></g><g class="season-anim season-bob"><use href="#ae-tw-bat" transform="translate(92 4) rotate(-8) scale(1.833 1.833) translate(-18 -18)"></use></g><g class="season-anim season-bob"><use href="#ae-tw-bat" transform="translate(328 4) rotate(8) scale(-1.833 1.833) translate(-18 -18)"></use></g><g class="season-anim season-twinkle"><use href="#ae-tw-moon" transform="translate(210 -2) scale(1.500 1.500) translate(-18 -18)"></use></g><g class="season-anim season-twinkle-late" fill="#facc15"><circle cx="140" cy="200" r="4"></circle><circle cx="280" cy="200" r="4"></circle><circle cx="210" cy="208" r="4"></circle></g>
         </g>
         <g class="season-part season-canada_day">
-          <path d="M24 6 Q210 48 396 6" fill="none" stroke="#991b1b" stroke-width="5" stroke-linecap="round"></path>
-          <g>
-            <path d="M52 8 l30 8 -22 24Z" fill="#ef4444"></path><path d="M96 20 l30 6 -20 26Z" fill="#f8fafc"></path>
-            <path d="M294 26 l30-6 -10 32Z" fill="#f8fafc"></path><path d="M338 16 l30-8 -8 32Z" fill="#ef4444"></path>
-          </g>
-          <g>
-            <path d="M210 -38 L220 -14 L244 -26 L236 -6 L262 -2 L244 10 L258 24 L238 24 L240 42 L218 30 L215 58 L205 58 L202 30 L180 42 L182 24 L162 24 L176 10 L158 -2 L184 -6 L176 -26 L200 -14 Z" fill="url(#ae-grad-red)"></path>
-            <path d="M210 -20 V56M210 4 L188 -10M210 4 L232 -10M210 24 L182 22M210 24 L238 22" stroke="#fca5a5" stroke-width="3" stroke-linecap="round" opacity=".8"></path>
-          </g>
-          <g class="season-anim season-sway">
-            <path d="M44 92 V168" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"></path>
-            <path d="M44 94 h44 v34 h-44Z" fill="#f8fafc"></path>
-            <path d="M44 94 h11 v34 h-11ZM77 94 h11 v34 h-11Z" fill="#dc2626"></path>
-            <path d="M66 96 L68 101 L73 98 L72 103 L77 104 L73 106 L77 109 L72 109 L73 113 L68 111 L67 117 L65 117 L64 111 L59 113 L60 109 L55 109 L59 106 L55 104 L60 103 L59 98 L64 101 Z" fill="#dc2626"></path>
-          </g>
-          <g class="season-anim season-bob">
-            <path d="M376 92 V168" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"></path>
-            <path d="M332 94 h44 v34 h-44Z" fill="#f8fafc"></path>
-            <path d="M332 94 h11 v34 h-11ZM365 94 h11 v34 h-11Z" fill="#dc2626"></path>
-            <path d="M354 96 L356 101 L361 98 L360 103 L365 104 L361 106 L365 109 L360 109 L361 113 L356 111 L355 117 L353 117 L352 111 L347 113 L348 109 L343 109 L347 106 L343 104 L348 103 L347 98 L352 101 Z" fill="#dc2626"></path>
-          </g>
-          <g class="season-anim season-twinkle" stroke="#f8fafc" stroke-width="5" stroke-linecap="round">
-            <path d="M62 166 v-14M62 196 v14M32 181 H18M92 181 h14M41 160 l-10-10M83 160 l10-10"></path>
-          </g>
-          <g class="season-anim season-twinkle-late" stroke="#fca5a5" stroke-width="5" stroke-linecap="round">
-            <path d="M358 166 v-14M358 196 v14M328 181 h-14M388 181 h14M337 160 l-10-10M379 160 l10-10"></path>
-          </g>
-          <circle cx="62" cy="181" r="6" fill="#ef4444"></circle><circle cx="358" cy="181" r="6" fill="#f8fafc"></circle>
+          <g class="season-anim season-sway"><use href="#ae-tw-maple" transform="translate(46 112) scale(2.722 2.722) translate(-18 -18)"></use></g><g class="season-anim season-sway"><use href="#ae-tw-maple" transform="translate(374 112) scale(-2.722 2.722) translate(-18 -18)"></use></g><g class="season-anim season-twinkle" stroke="#f87171" stroke-width="5" stroke-linecap="round"><line x1="222" y1="4" x2="243" y2="9"></line><circle cx="252" cy="11" r="4" fill="#f87171" stroke="none"></circle><line x1="216" y1="12" x2="229" y2="31"></line><circle cx="233" cy="38" r="4" fill="#f87171" stroke="none"></circle><line x1="208" y1="14" x2="203" y2="35"></line><circle cx="201" cy="44" r="4" fill="#f87171" stroke="none"></circle><line x1="200" y1="8" x2="181" y2="21"></line><circle cx="174" cy="25" r="4" fill="#f87171" stroke="none"></circle><line x1="198" y1="-0" x2="177" y2="-5"></line><circle cx="168" cy="-7" r="4" fill="#f87171" stroke="none"></circle><line x1="204" y1="-8" x2="191" y2="-27"></line><circle cx="187" cy="-34" r="4" fill="#f87171" stroke="none"></circle><line x1="212" y1="-10" x2="217" y2="-31"></line><circle cx="219" cy="-40" r="4" fill="#f87171" stroke="none"></circle><line x1="220" y1="-4" x2="239" y2="-17"></line><circle cx="246" cy="-21" r="4" fill="#f87171" stroke="none"></circle></g><g class="season-anim season-twinkle-late"><use href="#ae-tw-sparkles" transform="translate(210 2) scale(1.222 1.222) translate(-18 -18)"></use></g><use href="#ae-tw-maple" transform="translate(148 202) rotate(-12) scale(1.167 1.167) translate(-18 -18)"></use><use href="#ae-tw-maple" transform="translate(272 202) rotate(12) scale(-1.167 1.167) translate(-18 -18)"></use><g class="season-anim season-fall-a" fill="#f87171"><circle cx="96" cy="70" r="4"></circle><circle cx="324" cy="70" r="4"></circle><circle cx="210" cy="120" r="4"></circle></g><g class="season-anim season-fall-b" fill="#f8fafc"><circle cx="70" cy="170" r="4"></circle><circle cx="350" cy="170" r="4"></circle><circle cx="180" cy="60" r="3"></circle></g>
         </g>
         <g class="season-part season-thanksgiving">
-          <g>
-            <ellipse cx="150" cy="10" rx="17" ry="46" fill="#b45309" transform="rotate(-52 150 10)"></ellipse>
-            <ellipse cx="180" cy="-4" rx="17" ry="48" fill="#dc2626" transform="rotate(-26 180 -4)"></ellipse>
-            <ellipse cx="210" cy="-8" rx="17" ry="48" fill="#f59e0b"></ellipse>
-            <ellipse cx="240" cy="-4" rx="17" ry="48" fill="#ea580c" transform="rotate(26 240 -4)"></ellipse>
-            <ellipse cx="270" cy="10" rx="17" ry="46" fill="#92400e" transform="rotate(52 270 10)"></ellipse>
-            <path d="M150 44 L132 -18M180 42 L168 -34M210 40 V-42M240 42 L252 -34M270 44 L288 -18" stroke="#fef3c7" stroke-width="3" opacity=".55"></path>
-          </g>
-          <g>
-            <ellipse class="season-shadow" cx="64" cy="214" rx="40" ry="7"></ellipse>
-            <ellipse cx="64" cy="188" rx="38" ry="29" fill="url(#ae-grad-orange)"></ellipse>
-            <path d="M44 164 q-12 24 0 48M84 164 q12 24 0 48M64 159 v58" fill="none" stroke="#c2410c" stroke-width="4" opacity=".6"></path>
-            <rect x="58" y="150" width="12" height="15" rx="4" fill="#16a34a" transform="rotate(8 64 157)"></rect>
-          </g>
-          <g stroke="#d97706" stroke-width="5" stroke-linecap="round">
-            <path d="M348 214 C344 176 340 140 330 108M366 214 C366 174 368 138 376 104M332 214 C324 182 314 152 300 126"></path>
-          </g>
-          <g fill="#f59e0b">
-            <ellipse cx="328" cy="104" rx="9" ry="18" transform="rotate(-18 328 104)"></ellipse>
-            <ellipse cx="378" cy="100" rx="9" ry="18" transform="rotate(14 378 100)"></ellipse>
-            <ellipse cx="298" cy="122" rx="8" ry="16" transform="rotate(-28 298 122)"></ellipse>
-            <ellipse cx="342" cy="136" rx="8" ry="16" transform="rotate(-12 342 136)"></ellipse>
-            <ellipse cx="372" cy="140" rx="8" ry="16" transform="rotate(10 372 140)"></ellipse>
-          </g>
-          <g class="season-anim season-fall-a"><path d="M40 74 q24-20 38 2 q-22 18-38-2Z" fill="#dc2626"></path><path d="M344 70 q24-20 38 2 q-22 18-38-2Z" fill="#d97706"></path></g>
-          <g class="season-anim season-fall-b"><path d="M30 128 q22-18 36 2 q-20 16-36-2Z" fill="#ea580c"></path><path d="M356 132 q22-18 36 2 q-20 16-36-2Z" fill="#b45309"></path></g>
+          <g class="season-anim season-bob"><use href="#ae-tw-turkey" transform="translate(56 146) scale(3.167 3.167) translate(-18 -18)"></use></g><g class="season-anim season-sway"><use href="#ae-tw-leaves" transform="translate(364 122) scale(2.833 2.833) translate(-18 -18)"></use></g><g class="season-anim season-twinkle"><use href="#ae-tw-maple" transform="translate(46 26) scale(1.333 1.333) translate(-18 -18)"></use></g><g class="season-anim season-twinkle-late"><use href="#ae-tw-leaves" transform="translate(374 26) scale(-1.333 1.333) translate(-18 -18)"></use></g><g class="season-anim season-fall-a"><use href="#ae-tw-leaves" transform="translate(38 60) rotate(20) scale(0.778 0.778) translate(-18 -18)"></use><use href="#ae-tw-maple" transform="translate(382 56) rotate(-16) scale(0.722 0.722) translate(-18 -18)"></use></g><g class="season-anim season-fall-b"><use href="#ae-tw-maple" transform="translate(120 34) rotate(12) scale(0.722 0.722) translate(-18 -18)"></use><use href="#ae-tw-leaves" transform="translate(300 34) rotate(-22) scale(-0.778 0.778) translate(-18 -18)"></use></g><use href="#ae-tw-turkey" transform="translate(210 194) scale(2.056 2.056) translate(-18 -18)"></use>
         </g>
         <g class="season-part season-birthday">
-          <path d="M24 4 Q210 50 396 4" fill="none" stroke="#64748b" stroke-width="5" stroke-linecap="round"></path>
-          <g>
-            <path d="M50 4 l32 9 -23 26Z" fill="#38bdf8"></path><path d="M96 16 l32 7 -21 28Z" fill="#facc15"></path>
-            <path d="M292 23 l32-7 -11 35Z" fill="#4ade80"></path><path d="M338 13 l32-9 -9 35Z" fill="#f472b6"></path>
-          </g>
-          <g class="season-anim season-bob">
-            <ellipse cx="54" cy="82" rx="27" ry="35" fill="url(#ae-grad-blue)"></ellipse>
-            <ellipse cx="44" cy="68" rx="8" ry="15" fill="#e0f2fe" opacity=".75"></ellipse>
-            <path d="M54 117 l-7 10 h14Z" fill="#0284c7"></path>
-            <path d="M54 127 q-12 18 0 34 q10 14 0 30" fill="none" stroke="#7dd3fc" stroke-width="4"></path>
-          </g>
-          <g class="season-anim season-sway">
-            <ellipse cx="366" cy="88" rx="25" ry="33" fill="url(#ae-grad-gold)"></ellipse>
-            <ellipse cx="357" cy="75" rx="7" ry="14" fill="#fef3c7" opacity=".8"></ellipse>
-            <path d="M366 121 l-7 10 h14Z" fill="#d97706"></path>
-            <path d="M366 131 q12 18 0 34 q-10 14 0 30" fill="none" stroke="#fcd34d" stroke-width="4"></path>
-          </g>
-          <g>
-            <path d="M164 46 L210 -30 L256 46 Z" fill="url(#ae-grad-pink)"></path>
-            <path d="M183 12 Q210 25 237 12M173 31 Q210 46 247 31" fill="none" stroke="#facc15" stroke-width="8" stroke-linecap="round"></path>
-            <ellipse cx="210" cy="48" rx="52" ry="11" fill="#f472b6"></ellipse>
-            <circle cx="210" cy="-34" r="13" fill="url(#ae-grad-blue)"></circle>
-          </g>
-          <g>
-            <ellipse class="season-shadow" cx="210" cy="218" rx="58" ry="7"></ellipse>
-            <rect x="164" y="188" width="92" height="28" rx="7" fill="#7c3aed"></rect>
-            <rect x="176" y="166" width="68" height="25" rx="7" fill="#ec4899"></rect>
-            <path d="M176 166 h68 v10 q-9 12-17 2 q-8 12-17 1 q-9 11-17 0 q-8 10-17-3Z" fill="#fbcfe8"></path>
-            <rect x="188" y="140" width="8" height="27" rx="3" fill="#38bdf8"></rect>
-            <rect x="206" y="136" width="8" height="31" rx="3" fill="#facc15"></rect>
-            <rect x="224" y="140" width="8" height="27" rx="3" fill="#4ade80"></rect>
-            <g class="season-anim season-flicker"><ellipse cx="192" cy="132" rx="6" ry="10" fill="#fbbf24"></ellipse><ellipse cx="210" cy="128" rx="6" ry="10" fill="#f59e0b"></ellipse><ellipse cx="228" cy="132" rx="6" ry="10" fill="#fbbf24"></ellipse></g>
-          </g>
-          <g class="season-anim season-fall-a"><rect x="104" y="76" width="14" height="7" rx="2" fill="#f472b6" transform="rotate(24 111 79)"></rect><rect x="302" y="82" width="14" height="7" rx="2" fill="#38bdf8" transform="rotate(-20 309 85)"></rect></g>
-          <g class="season-anim season-fall-c"><rect x="132" y="126" width="14" height="7" rx="2" fill="#facc15" transform="rotate(-26 139 129)"></rect><rect x="276" y="132" width="14" height="7" rx="2" fill="#4ade80" transform="rotate(28 283 135)"></rect></g>
+          <g class="season-anim season-bob"><use href="#ae-tw-balloon" transform="translate(50 98) scale(2.944 2.944) translate(-18 -18)"></use></g><g class="season-anim season-bob"><use href="#ae-tw-balloon" transform="translate(370 98) scale(-2.944 2.944) translate(-18 -18)"></use></g><use href="#ae-tw-popper" transform="translate(118 0) rotate(-14) scale(1.444 1.444) translate(-18 -18)"></use><use href="#ae-tw-popper" transform="translate(302 0) rotate(14) scale(-1.444 1.444) translate(-18 -18)"></use><use href="#ae-tw-cake" transform="translate(210 190) scale(2.333 2.333) translate(-18 -18)"></use><g class="season-anim season-fall-a"><rect x="96" y="70" width="14" height="7" rx="2" fill="#f472b6" transform="rotate(24 103 73)"></rect><rect x="310" y="88" width="14" height="7" rx="2" fill="#38bdf8" transform="rotate(-20 317 91)"></rect></g><g class="season-anim season-fall-b"><rect x="140" y="104" width="14" height="7" rx="2" fill="#facc15" transform="rotate(-28 147 107)"></rect><rect x="266" y="66" width="14" height="7" rx="2" fill="#4ade80" transform="rotate(30 273 69)"></rect></g><g class="season-anim season-fall-c"><circle cx="58" cy="150" r="5" fill="#facc15"></circle><circle cx="364" cy="158" r="5" fill="#f472b6"></circle><rect x="204" y="96" width="13" height="7" rx="2" fill="#c4b5fd" transform="rotate(18 210 99)"></rect></g>
         </g>
         <g class="season-part season-winter">
-          <g>
-            <path d="M116 44 C116 -18 304 -18 304 44 Z" fill="url(#ae-grad-blue)"></path>
-            <path d="M132 18 Q210 -12 288 18M124 34 Q210 4 296 34" fill="none" stroke="#bae6fd" stroke-width="7" stroke-linecap="round" opacity=".8"></path>
-            <rect x="106" y="34" width="208" height="27" rx="13.5" fill="#0e7490"></rect>
-            <path d="M132 38 v19M162 38 v19M192 38 v19M222 38 v19M252 38 v19M282 38 v19" stroke="#67e8f9" stroke-width="5" stroke-linecap="round"></path>
-            <circle cx="210" cy="-24" r="17" fill="url(#ae-grad-pom)"></circle>
-          </g>
-          <g>
-            <rect x="128" y="176" width="164" height="27" rx="13.5" fill="url(#ae-grad-red)"></rect>
-            <path d="M156 179 v21M188 179 v21M220 179 v21M252 179 v21" stroke="#f8fafc" stroke-width="7"></path>
-            <path d="M258 198 h34 v42 h-34Z" fill="#b91c1c"></path>
-            <path d="M262 240 v-14M274 240 v-14M286 240 v-14" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"></path>
-          </g>
-          <g class="season-anim season-fall-a" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round">
-            <path d="M52 62 v28M38 69 l28 14M66 69 L38 83M368 54 v28M354 61 l28 14M382 61 l-28 14"></path>
-          </g>
-          <g class="season-anim season-fall-b" stroke="#bae6fd" stroke-width="4" stroke-linecap="round">
-            <path d="M86 124 v24M74 130 l24 12M98 130 L74 142M334 122 v24M322 128 l24 12M346 128 l-24 12"></path>
-          </g>
+          <use href="#ae-tw-snowman" transform="translate(54 142) scale(3.500 3.500) translate(-18 -18)"></use><use href="#ae-tw-snowman-snow" transform="translate(366 142) scale(-3.500 3.500) translate(-18 -18)"></use><g class="season-anim season-spin-slow"><use href="#ae-tw-snowflake" transform="translate(210 -4) scale(1.500 1.500) translate(-18 -18)"></use></g><g class="season-anim season-spin-slow"><use href="#ae-tw-snowflake" transform="translate(132 6) scale(1.111 1.111) translate(-18 -18)"></use></g><g class="season-anim season-spin-slow"><use href="#ae-tw-snowflake" transform="translate(288 6) scale(1.111 1.111) translate(-18 -18)"></use></g><g class="season-anim season-fall-a" fill="#e0f2fe"><circle cx="42" cy="66" r="4"></circle><circle cx="382" cy="82" r="4"></circle><circle cx="118" cy="96" r="3"></circle></g><g class="season-anim season-fall-b" fill="#e0f2fe"><circle cx="84" cy="52" r="3"></circle><circle cx="336" cy="118" r="3"></circle><circle cx="196" cy="78" r="3"></circle></g><g class="season-anim season-fall-c" fill="#e0f2fe"><circle cx="24" cy="124" r="3"></circle><circle cx="398" cy="140" r="3"></circle><circle cx="238" cy="92" r="3"></circle></g>
         </g>
         <g class="season-part season-summer">
-          <g class="season-anim season-spin-slow" stroke="#f59e0b" stroke-width="8" stroke-linecap="round">
-            <path d="M58 -30 v-8M58 62 v8M12 16 H4M104 16 h8M26 -16 l-6-6M90 -16 l6-6M26 48 l-6 6M90 48 l6 6"></path>
-          </g>
-          <circle cx="58" cy="16" r="31" fill="url(#ae-grad-gold)"></circle>
-          <circle cx="47" cy="5" r="8" fill="#fef3c7" opacity=".8"></circle>
-          <g>
-            <path d="M366 62 L392 -18" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"></path>
-            <path d="M318 8 A52 52 0 0 1 422 8 L396 8 A26 18 0 0 0 370 8 A26 18 0 0 0 344 8Z" fill="url(#ae-grad-red)"></path>
-            <path d="M344 8 A26 18 0 0 1 370 8 A52 52 0 0 0 344 -34 A52 52 0 0 0 318 8Z" fill="#f8fafc"></path>
-            <path d="M370 8 A26 18 0 0 1 396 8 A52 52 0 0 0 370 -34Z" fill="#f8fafc"></path>
-            <circle cx="370" cy="-38" r="6" fill="#facc15"></circle>
-          </g>
-          <g>
-            <path d="M92 96 L34 78M328 96 L386 78" stroke="#0f172a" stroke-width="11" stroke-linecap="round"></path>
-            <rect x="88" y="76" width="92" height="58" rx="24" fill="url(#ae-grad-dark)" opacity=".96"></rect>
-            <rect x="240" y="76" width="92" height="58" rx="24" fill="url(#ae-grad-dark)" opacity=".96"></rect>
-            <rect x="174" y="92" width="72" height="12" rx="6" fill="#0f172a"></rect>
-            <path d="M108 126 L146 84M260 126 L298 84" stroke="#e2e8f0" stroke-width="9" stroke-linecap="round" opacity=".55"></path>
-          </g>
-          <g>
-            <ellipse class="season-shadow" cx="356" cy="212" rx="36" ry="6"></ellipse>
-            <circle cx="356" cy="178" r="34" fill="#f8fafc"></circle>
-            <path d="M356 144 A34 34 0 0 1 386 196 L356 178Z" fill="#ef4444"></path>
-            <path d="M356 144 A34 34 0 0 0 326 196 L356 178Z" fill="#38bdf8"></path>
-            <path d="M326 196 A34 34 0 0 0 386 196 L356 178Z" fill="#facc15"></path>
-            <circle cx="356" cy="178" r="8" fill="#ffffff"></circle>
-          </g>
-          <g fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round">
-            <path d="M18 190 q18-16 36 0 q18 16 36 0 q18-16 36 0"></path>
-            <path d="M36 212 q18-16 36 0 q18 16 36 0" opacity=".65"></path>
-          </g>
+          <g class="season-anim season-spin-slow"><use href="#ae-tw-sun-face" transform="translate(56 38) scale(2.611 2.611) translate(-18 -18)"></use></g><use href="#ae-tw-umbrella" transform="translate(364 146) scale(3.278 3.278) translate(-18 -18)"></use><g class="season-anim season-sway"><use href="#ae-tw-palm" transform="translate(52 168) scale(2.444 2.444) translate(-18 -18)"></use></g><use href="#ae-tw-sunglasses" transform="translate(210 102) scale(6.611 6.611) translate(-18 -18)"></use>
         </g>
       </g>
       <g class="hearts">
@@ -3707,19 +3650,31 @@ if (ASSIST_EYES_HAS_DOM) {
     }
 
     getCardSize() {
-      return ASSIST_EYES_SIZES[this._config.size].cardSize;
+      return assistEyesCardSize(this._config.size, this._screenEnv());
     }
 
     getGridOptions() {
-      const rows = ASSIST_EYES_SIZES[this._config.size].rows;
-      return {
-        columns: 12,
-        rows,
-        min_columns: 6,
-        max_columns: 12,
-        min_rows: 3,
-        max_rows: 8,
-      };
+      return assistEyesGridOptions(this._config.size, this._screenEnv());
+    }
+
+    // Detected screen (cached; refreshed on resize/orientation change).
+    _screenEnv() {
+      if (!this._screen) this._screen = assistEyesDetectScreen();
+      return this._screen;
+    }
+
+    _onScreenChange() {
+      const before = this._screen
+        ? assistEyesClassifyScreen(this._screen).deviceClass +
+          ':' + this._screen.innerWidth + 'x' + this._screen.innerHeight
+        : '';
+      this._screen = assistEyesDetectScreen();
+      const after = assistEyesClassifyScreen(this._screen).deviceClass +
+        ':' + this._screen.innerWidth + 'x' + this._screen.innerHeight;
+      if (after !== before) {
+        this._renderKey = '';
+        this._update(true);
+      }
     }
 
     setConfig(config) {
@@ -3752,6 +3707,13 @@ if (ASSIST_EYES_HAS_DOM) {
 
     connectedCallback() {
       document.addEventListener('visibilitychange', this._onVisibility);
+      if (!this._onResize) this._onResize = () => this._onScreenChange();
+      window.addEventListener('resize', this._onResize);
+      window.addEventListener('orientationchange', this._onResize);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', this._onResize);
+      }
+      this._screen = assistEyesDetectScreen();
       if (typeof IntersectionObserver !== 'undefined') {
         this._observer = new IntersectionObserver(
           (entries) => {
@@ -3770,6 +3732,13 @@ if (ASSIST_EYES_HAS_DOM) {
 
     disconnectedCallback() {
       document.removeEventListener('visibilitychange', this._onVisibility);
+      if (this._onResize) {
+        window.removeEventListener('resize', this._onResize);
+        window.removeEventListener('orientationchange', this._onResize);
+        if (window.visualViewport) {
+          window.visualViewport.removeEventListener('resize', this._onResize);
+        }
+      }
       if (this._observer) this._observer.disconnect();
       this._stopDemo();
       this._stopTick();
@@ -4092,6 +4061,8 @@ if (ASSIST_EYES_HAS_DOM) {
         display.muted, display.weather ? display.weather.face : '',
         display.seasonal, display.expression, cfg.show_mouth, cfg.show_expressions,
         display.clock, display.nowPlaying, petting, cfg.pet_eyes,
+        cfg.size === 'auto'
+          ? assistEyesClassifyScreen(this._screenEnv()).deviceClass : '',
         cfg.follow_pointer, cfg.mute_show_label,
       ].join('|');
       if (!force && key === this._renderKey) {
@@ -4123,9 +4094,19 @@ if (ASSIST_EYES_HAS_DOM) {
       this._stageEl.style.setProperty(
         '--blink-duration', (5.4 / cfg.blink_speed).toFixed(2) + 's'
       );
+      // Sizing: auto = detected screen decides the target, the card
+      // container caps it (stage is width:100%, so it can never
+      // overflow its slot, ~200px to wall-panel widths alike).
+      const auto = cfg.size === 'auto'
+        ? assistEyesAutoSize(this._screenEnv(), this.clientWidth || 0)
+        : null;
       this._stageEl.style.maxWidth = this._popupVisible
         ? 'min(92vw, 920px)'
+        : cfg.size === 'fill' ? 'none'
+        : auto ? auto.stageMaxWidth + 'px'
         : cfg.size === 'small' ? '340px' : cfg.size === 'large' ? '680px' : '500px';
+      this._wrapEl.style.setProperty(
+        '--ae-text-scale', String(auto ? auto.textScale : 1));
 
       this._cardEl.classList.toggle('transparent', cfg.background === 'transparent' && !this._popupVisible);
       this._cardEl.classList.toggle('popup', this._popupVisible);
@@ -4542,11 +4523,19 @@ if (ASSIST_EYES_HAS_DOM) {
         '<input type="range" id="blink_speed" min="0.25" max="3" step="0.25" value="' + cfg.blink_speed + '"></div>' +
         check('look_around', t('look_around'), cfg.look_around) +
         '<div class="row"><label>' + t('size') + '</label><select id="size">' +
-        ['small', 'medium', 'large']
-          .map((sz) => '<option value="' + sz + '"' + (cfg.size === sz ? ' selected' : '') + '>' +
-            t(sz) + '</option>')
+        [['auto', t('size_auto')], ['small', t('small')], ['medium', t('medium')],
+         ['large', t('large')], ['fill', t('size_fill')]]
+          .map(([sz, txt]) => '<option value="' + sz + '"' +
+            (cfg.size === sz ? ' selected' : '') + '>' + txt + '</option>')
           .join('') +
-        '</select></div>' +
+        '</select>' +
+        '<div class="hint">' + t('size_hint') + '<br>' +
+        t('size_detected', {
+          device: t('device_' +
+            assistEyesClassifyScreen(assistEyesDetectScreen()).deviceClass),
+          width: assistEyesClassifyScreen(assistEyesDetectScreen()).width,
+          height: assistEyesClassifyScreen(assistEyesDetectScreen()).height,
+        }) + '</div></div>' +
         '<div class="row"><label>' + t('background') + '</label><select id="background">' +
         '<option value="card"' + (cfg.background === 'card' ? ' selected' : '') + '>' + t('bg_card') + '</option>' +
         '<option value="transparent"' + (cfg.background === 'transparent' ? ' selected' : '') +

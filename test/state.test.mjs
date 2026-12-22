@@ -46,7 +46,7 @@ check('empty config gets defaults', () => {
   const cfg = logic.normalizeConfig({});
   assert.equal(cfg.color, '#38bdf8');
   assert.equal(cfg.glow, 12);
-  assert.equal(cfg.size, 'medium');
+  assert.equal(cfg.size, 'auto');
   assert.equal(cfg.background, 'card');
   assert.equal(cfg.dim_when_idle, true);
   assert.equal(cfg.show_label, true);
@@ -65,7 +65,7 @@ check('invalid config values fall back, never throw', () => {
   });
   assert.equal(cfg.color, '#38bdf8');
   assert.equal(cfg.glow, 12);
-  assert.equal(cfg.size, 'medium');
+  assert.equal(cfg.size, 'auto');
   assert.equal(cfg.background, 'card');
   assert.equal(cfg.entity, '');
   assert.deepEqual(cfg.entities, ['assist_satellite.kitchen']);
@@ -188,21 +188,43 @@ check('card registration, editor and states present in source', () => {
 });
 check('no external assets, imports or copied branding', () => {
   assert.ok(!/^\s*import\s/m.test(source), 'has an import');
-  // The one allowed URL is the documentationURL pointing at the repo.
+  // Allowed URLs: documentationURL pointing at the repo, plus the
+  // Twemoji CC-BY 4.0 credit links (comments only, never fetched).
   const repoUrl = 'https://github.com/krisrice1990-alt/assist-eyes-card';
   assert.ok(source.includes("documentationURL: '" + repoUrl + "'"), 'missing documentationURL');
-  assert.ok(!/https?:\/\//.test(source.split(repoUrl).join('')), 'has another external URL');
+  let stripped = source.split(repoUrl).join('');
+  for (const credit of ['https://creativecommons.org/licenses/by/4.0/',
+                        'https://github.com/jdecked/twemoji']) {
+    assert.ok(stripped.includes(credit), 'missing credit URL: ' + credit);
+    stripped = stripped.split(credit).join('');
+  }
+  assert.ok(!/https?:\/\//.test(stripped), 'has another external URL');
   const readme = readFileSync(join(here, '..', 'README.md'), 'utf8');
   assert.ok(readme.includes(repoUrl), 'README install steps missing repo URL');
   assert.ok(!/\.gif|\.png|\.jpg|\.mp4/i.test(source), 'references an image/video asset');
   assert.ok(!/nabu/i.test(source), 'mentions Nabu');
+});
+check('holiday art: Twemoji embedded inline, credited, no external art', () => {
+  assert.ok(source.includes('Holiday artwork: Twemoji graphics'), 'missing art credit');
+  assert.ok(source.includes('CC-BY 4.0'), 'missing licence in credit');
+  assert.ok(!/<image/i.test(source), 'art must not use <image>');
+  for (const id of ['ae-tw-tree', 'ae-tw-pumpkin', 'ae-tw-cake', 'ae-tw-maple',
+                    'ae-tw-snowman', 'ae-tw-sunglasses', 'ae-tw-popper']) {
+    assert.ok(source.includes('id="' + id + '"'), 'missing embedded art: ' + id);
+    assert.ok(source.includes('href="#' + id + '"'), 'art never used: ' + id);
+  }
+  for (const theme of logic.seasonalThemes) {
+    if (theme === 'off' || theme === 'auto') continue;
+    const cls = theme === 'celebration' ? 'season-new_year' : 'season-' + theme;
+    assert.ok(source.includes('season-part ' + cls), 'missing theme art: ' + theme);
+  }
 });
 
 // ---- v0.2.0 upgrades ----
 
 check('v0.2.0 defaults: every extra off, v0.1.0 look preserved', () => {
   const cfg = logic.normalizeConfig({});
-  assert.equal(logic.version, '0.2.0');
+  assert.equal(logic.version, '0.2.1');
   for (const k of ['state_colors', 'timer_eyes', 'music_eyes', 'alert_eyes',
                    'popup_mode', 'night_dim', 'show_room_name']) {
     assert.equal(cfg[k], false, k);
@@ -1155,6 +1177,47 @@ check('country holidays: national days only in their country', () => {
     new Date(2026, 6, 1).getTime(), null), 'canada_day');
 });
 
+// Regression: holiday windows are local calendar days, not epoch ms.
+// Raw ms-per-day math shifted windows by an hour across DST and dropped
+// their last day (carnival in America/St_Johns). This suite is run
+// under TZ=UTC, America/St_Johns, Australia/Sydney and
+// Pacific/Kiritimati; every assertion below must hold in all of them.
+check('holiday windows use local calendar days across DST', () => {
+  const on = (y, m, d, country, lead) =>
+    logic.seasonalThemeForDate(new Date(y, m - 1, d), lead === undefined ? 0 : lead, country);
+  // Carnival = Easter-47 crosses spring-forward in the northern
+  // hemisphere and fall-back in the southern (Sydney DST ends Apr 5).
+  assert.equal(on(2026, 2, 16, 'BR'), 'celebration'); // Carnival Monday
+  assert.equal(on(2026, 2, 17, 'BR'), 'celebration'); // Shrove Tuesday
+  assert.equal(on(2026, 2, 18, 'BR'), 'summer'); // window has ended
+  // Easter window edges (Good Friday Apr 3 - Easter Monday Apr 6, 2026).
+  assert.equal(on(2026, 4, 3, 'CA'), 'easter');
+  assert.equal(on(2026, 4, 6, 'CA'), 'easter');
+  assert.equal(on(2026, 4, 7, 'CA'), '');
+  // Orthodox Easter window edges (Apr 12, 2026).
+  assert.equal(on(2026, 4, 10, 'UA'), 'easter');
+  assert.equal(on(2026, 4, 13, 'UA'), 'easter');
+  // Lead days crossing spring-forward (Mar 8, 2026 in CA/US):
+  // St Patrick's Mar 17 with 14 lead days starts exactly Mar 3.
+  assert.equal(on(2026, 3, 3, 'IE', 14), 'st_patricks');
+  assert.equal(on(2026, 3, 2, 'IE', 14), '');
+  // Lead days crossing fall-back (Nov 1, 2026 in CA/US):
+  // Christmas Dec 24 with 30 lead days starts exactly Nov 24 and
+  // outranks Thanksgiving's lead window the day before.
+  assert.equal(on(2026, 11, 24, 'US', 30), 'christmas');
+  assert.equal(on(2026, 11, 23, 'US', 30), 'thanksgiving');
+  assert.equal(on(2026, 10, 31, 'US', 30), 'halloween');
+  // National-day lead boundary (Jul 4 - 7 = Jun 27, exactly).
+  assert.equal(on(2026, 6, 27, 'US', 7), 'celebration');
+  assert.equal(on(2026, 6, 26, 'US', 7), 'summer');
+  // Season end boundary: southern summer ends Feb 28, northern
+  // winter ends Feb 28 (2026 is not a leap year).
+  assert.equal(on(2026, 2, 28, 'AU'), 'summer');
+  assert.equal(on(2026, 3, 1, 'AU'), '');
+  assert.equal(on(2026, 2, 28, 'CA'), 'winter');
+  assert.equal(on(2026, 3, 1, 'CA'), '');
+});
+
 check('editor language + country pickers in source', () => {
   for (const needle of [
     "t('sec_language_country')", 'id="language"', 'id="country"',
@@ -1166,6 +1229,55 @@ check('editor language + country pickers in source', () => {
   const readme = readFileSync(join(here, '..', 'README.md'), 'utf8');
   for (const key of ['language', 'country']) {
     assert.ok(readme.includes('`' + key + '`'), 'README missing ' + key);
+  }
+});
+
+check('screen detection: device classification probes', () => {
+  const phone = logic.classifyScreen({ screenWidth: 390, screenHeight: 844, innerWidth: 390, innerHeight: 844, devicePixelRatio: 3, coarsePointer: true });
+  assert.equal(phone.deviceClass, 'phone');
+  assert.equal(phone.orientation, 'portrait');
+  assert.equal(phone.devicePixelRatio, 3);
+  assert.equal(logic.classifyScreen({ innerWidth: 844, innerHeight: 390, coarsePointer: true }).deviceClass, 'phone');
+  assert.equal(logic.classifyScreen({ innerWidth: 320, innerHeight: 568, coarsePointer: true }).deviceClass, 'phone');
+  const tablet = logic.classifyScreen({ innerWidth: 1280, innerHeight: 800, coarsePointer: true });
+  assert.equal(tablet.deviceClass, 'tablet');
+  assert.equal(tablet.orientation, 'landscape');
+  assert.equal(logic.classifyScreen({ innerWidth: 1920, innerHeight: 1080, coarsePointer: true }).deviceClass, 'wall');
+  assert.equal(logic.classifyScreen({ innerWidth: 2560, innerHeight: 1440, coarsePointer: false }).deviceClass, 'desktop');
+  assert.equal(logic.classifyScreen({}).deviceClass, 'desktop');
+  assert.equal(logic.classifyScreen(null).width, 1024);
+});
+
+check('auto size: target per device, container caps it', () => {
+  const phone = logic.autoSize({ innerWidth: 390, innerHeight: 844, coarsePointer: true });
+  assert.equal(phone.stageMaxWidth, 500); // same as old Medium: no shrink
+  assert.equal(phone.textScale, 1);
+  const wall = logic.autoSize({ innerWidth: 1920, innerHeight: 1080, coarsePointer: true });
+  assert.equal(wall.stageMaxWidth, 920);
+  assert.equal(wall.textScale, 1.5);
+  const capped = logic.autoSize({ innerWidth: 1920, innerHeight: 1080, coarsePointer: true }, 300);
+  assert.equal(capped.stageMaxWidth, 300);
+  assert.equal(capped.targetStageMaxWidth, 920);
+  assert.equal(logic.autoSize({ innerWidth: 1280, innerHeight: 800, coarsePointer: true }, 200).stageMaxWidth, 200);
+});
+
+check('size setting: auto/fill normalize, grid + card size', () => {
+  assert.equal(logic.normalizeConfig({ size: 'auto' }).size, 'auto');
+  assert.equal(logic.normalizeConfig({ size: 'fill' }).size, 'fill');
+  assert.equal(logic.normalizeConfig({ size: 'large' }).size, 'large');
+  assert.equal(logic.normalizeConfig({ size: 'huge' }).size, 'auto');
+  const wallEnv = { innerWidth: 1920, innerHeight: 1080, coarsePointer: true };
+  assert.equal(logic.cardSizeFor('auto', wallEnv), 8);
+  assert.equal(logic.cardSizeFor('small', wallEnv), 3);
+  assert.equal(logic.cardSizeFor('fill', wallEnv), 8);
+  const grid = logic.gridOptions('auto', wallEnv);
+  assert.equal(grid.columns, 12);
+  assert.equal(grid.rows, 8);
+  assert.ok(grid.min_columns <= 6 && grid.max_rows >= grid.rows);
+  assert.equal(logic.gridOptions('medium', wallEnv).rows, 4);
+  for (const needle of ['getGridOptions', 'getCardSize', 'visualViewport',
+                        'orientationchange', "t('size_auto')", "t('size_detected'"]) {
+    assert.ok(source.includes(needle), 'missing: ' + needle);
   }
 });
 
