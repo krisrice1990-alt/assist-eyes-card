@@ -40,6 +40,196 @@
     card.addEventListener('hass-more-info', function (ev) { tapEvent = ev.detail; });
     card.shadowRoot.querySelector('ha-card').click();
     ok('tap fires hass-more-info', !!tapEvent && tapEvent.entityId === 'assist_satellite.demo');
+
+    // v0.2.0 editor sections + toggles
+    var sections = Array.prototype.map.call(
+      editor.shadowRoot.querySelectorAll('summary'),
+      function (s) { return s.textContent; });
+    ok('editor has grouped sections', sections.length === 20 &&
+       sections.indexOf('Timer eyes') >= 0 && sections.indexOf('Pop-up mode') >= 0 &&
+       sections.indexOf('Tap actions') >= 0 && sections.indexOf('Holiday theme') >= 0 &&
+       sections.indexOf('Event bridge') >= 0 && sections.indexOf('Mute overlay') >= 0 &&
+       sections.indexOf('Presets') >= 0);
+    ['timer_eyes', 'music_eyes', 'alert_eyes', 'popup_mode', 'night_dim',
+     'state_colors', 'look_around', 'show_room_name'].forEach(function (id) {
+      ok('editor toggle ' + id, !!editor.shadowRoot.querySelector('#' + id));
+    });
+    var timerToggle = editor.shadowRoot.querySelector('#timer_eyes');
+    timerToggle.checked = true;
+    timerToggle.dispatchEvent(new Event('change', { bubbles: true }));
+    ok('editor emits timer_eyes on', !!lastConfig && lastConfig.timer_eyes === true);
+    var style = editor.shadowRoot.querySelector('#eye_style');
+    style.value = 'cat';
+    style.dispatchEvent(new Event('change', { bubbles: true }));
+    ok('editor emits eye_style', !!lastConfig && lastConfig.eye_style === 'cat');
+    var hold = editor.shadowRoot.querySelector('#hold-action');
+    hold.value = 'navigate';
+    editor.shadowRoot.querySelector('#hold-path').value = '/lovelace/voice';
+    hold.dispatchEvent(new Event('change', { bubbles: true }));
+    ok('editor emits hold navigate action', !!lastConfig &&
+       lastConfig.hold_action.action === 'navigate' &&
+       lastConfig.hold_action.navigation_path === '/lovelace/voice');
+
+    // v0.2.0 card rendering: styles, music, alert, timer, popup
+    var fakeHass = { states: {
+      'assist_satellite.demo': { state: 'idle',
+        attributes: { friendly_name: 'Kitchen satellite' } },
+      'media_player.demo': { state: 'playing', attributes: {} },
+      'binary_sensor.doorbell': { state: 'on', attributes: { friendly_name: 'Doorbell' } },
+      'timer.demo': { state: 'active', attributes: {
+        friendly_name: 'Pasta timer',
+        finishes_at: new Date(Date.now() + 125000).toISOString(),
+        duration: '0:05:00' } }
+    } };
+    card.setConfig({ type: 'custom:assist-eyes-card', entity: 'assist_satellite.demo',
+      eye_style: 'robot', music_eyes: true, media_player_entity: 'media_player.demo',
+      timer_eyes: true, timer_entity: 'timer.demo', show_room_name: true });
+    card.hass = fakeHass;
+    var stage = card.shadowRoot.querySelector('.stage');
+    ok('robot style + music mode', stage.dataset.style === 'robot' &&
+       stage.dataset.mode === 'music');
+    ok('timer text shows countdown',
+       /Pasta timer · 2:0[45]/.test(card.shadowRoot.querySelector('#timer-text').textContent));
+    ok('timer ring on', card.shadowRoot.querySelector('.timer-ring').classList.contains('on'));
+    ok('room name shows',
+       card.shadowRoot.querySelector('#room').textContent === 'Kitchen satellite');
+    card.setConfig({ type: 'custom:assist-eyes-card', entity: 'assist_satellite.demo',
+      alert_eyes: true, alert_entity: 'binary_sensor.doorbell',
+      music_eyes: true, media_player_entity: 'media_player.demo' });
+    card.hass = fakeHass;
+    ok('alert beats music, label is entity name', stage.dataset.mode === 'alert' &&
+       card.shadowRoot.querySelector('#label').textContent === 'Doorbell');
+    card.setConfig({ type: 'custom:assist-eyes-card', entity: 'assist_satellite.demo',
+      popup_mode: true, popup_hide_delay: 30 });
+    fakeHass.states['assist_satellite.demo'].state = 'listening';
+    card.hass = fakeHass;
+    ok('popup shows while listening',
+       card.shadowRoot.querySelector('ha-card').classList.contains('popup'));
+    fakeHass.states['assist_satellite.demo'].state = 'idle';
+    card.hass = fakeHass;
+    ok('popup stays during hide delay',
+       card.shadowRoot.querySelector('ha-card').classList.contains('popup'));
+    // Extras editor toggles + holiday select
+    ['mute_overlay', 'weather_eyes', 'auto_sleep', 'arrival_greeting',
+     'show_mouth', 'show_expressions', 'show_clock', 'show_now_playing',
+     'event_bridge', 'follow_pointer', 'pet_eyes'].forEach(function (id) {
+      ok('editor toggle ' + id, !!editor.shadowRoot.querySelector('#' + id));
+    });
+    var seasonal = editor.shadowRoot.querySelector('#seasonal_theme');
+    ok('holiday select defaults off with auto + manual options', !!seasonal &&
+       seasonal.value === 'off' &&
+       Array.prototype.some.call(seasonal.options, function (o) {
+         return o.value === 'auto' && /changes automatically/.test(o.textContent);
+       }) &&
+       Array.prototype.some.call(seasonal.options, function (o) {
+         return o.value === 'christmas' && /manual/.test(o.textContent);
+       }));
+    seasonal.value = 'auto';
+    seasonal.dispatchEvent(new Event('change', { bubbles: true }));
+    ok('editor emits seasonal_theme auto', !!lastConfig &&
+       lastConfig.seasonal_theme === 'auto');
+    var peek = editor.shadowRoot.querySelector('#weather_peek_interval');
+    peek.value = '120';
+    peek.dispatchEvent(new Event('input', { bubbles: true }));
+    ok('editor emits weather_peek_interval', !!lastConfig &&
+       lastConfig.weather_peek_interval === 120);
+
+    // Presets: save / load / delete + built-ins, entities preserved.
+    var presetEditor = document.createElement('assist-eyes-card-editor');
+    document.body.appendChild(presetEditor);
+    var presetConfig = null;
+    presetEditor.addEventListener('config-changed', function (ev) {
+      presetConfig = ev.detail.config;
+    });
+    presetEditor.hass = { states: {} };
+    presetEditor.setConfig({ type: 'custom:assist-eyes-card',
+      entity: 'assist_satellite.demo', timer_entity: 'timer.demo',
+      color: '#a78bfa', eye_style: 'cat' });
+    ok('preset save controls', !!presetEditor.shadowRoot.querySelector('#preset-name') &&
+       !!presetEditor.shadowRoot.querySelector('#preset-save'));
+    ok('built-in preset buttons', presetEditor.shadowRoot
+       .querySelectorAll('[data-builtin-load]').length >= 8);
+    presetEditor.shadowRoot.querySelector('#preset-name').value = 'My look';
+    presetEditor.shadowRoot.querySelector('#preset-save').click();
+    ok('preset saved into config', !!presetConfig && !!presetConfig.presets &&
+       presetConfig.presets['My look'].color === '#a78bfa' &&
+       presetConfig.presets['My look'].eye_style === 'cat' &&
+       !('entity' in presetConfig.presets['My look']));
+    ok('saved preset listed with load/delete',
+       !!presetEditor.shadowRoot.querySelector('[data-preset-load]') &&
+       !!presetEditor.shadowRoot.querySelector('[data-preset-delete]'));
+    // Load a built-in (Jarvis is first): look changes, entities stay.
+    presetEditor.shadowRoot.querySelector('[data-builtin-load]').click();
+    ok('built-in load applies look, keeps entities + presets',
+       !!presetConfig && presetConfig.eye_style === 'robot' &&
+       presetConfig.entity === 'assist_satellite.demo' &&
+       presetConfig.timer_entity === 'timer.demo' &&
+       !!presetConfig.presets['My look']);
+    // Load the saved preset back, then delete it.
+    presetEditor.shadowRoot.querySelector('[data-preset-load]').click();
+    ok('saved preset load restores look',
+       !!presetConfig && presetConfig.eye_style === 'cat' &&
+       presetConfig.color === '#a78bfa' &&
+       presetConfig.entity === 'assist_satellite.demo');
+    presetEditor.shadowRoot.querySelector('[data-preset-delete]').click();
+    ok('preset deleted', !!presetConfig &&
+       !(presetConfig.presets && presetConfig.presets['My look']));
+    presetEditor.remove();
+
+    // Extras card rendering: mute, weather, mouth, clock, seasonal, event,
+    // greeting, pet. Fresh card so popup state above cannot leak in.
+    var card2 = document.createElement('assist-eyes-card');
+    document.body.appendChild(card2);
+    var subscribers = {};
+    var hass2 = { connection: { subscribeEvents: function (cb, type) {
+        subscribers[type] = cb;
+        return Promise.resolve(function () { delete subscribers[type]; });
+      } }, states: {
+      'assist_satellite.demo': { state: 'idle',
+        attributes: { friendly_name: 'Kitchen satellite' } },
+      'switch.mute': { state: 'on', attributes: {} },
+      'weather.home': { state: 'sunny', attributes: {} },
+      'person.kris': { state: 'not_home', attributes: { friendly_name: 'Kris' } },
+      'media_player.demo': { state: 'playing',
+        attributes: { media_title: 'Song', media_artist: 'Band' } }
+    } };
+    card2.setConfig({ type: 'custom:assist-eyes-card', entity: 'assist_satellite.demo',
+      mute_overlay: true, mute_entity: 'switch.mute',
+      weather_eyes: true, weather_entity: 'weather.home',
+      weather_peek_interval: 10, weather_peek_seconds: 6,
+      arrival_greeting: true, greeting_entity: 'person.kris',
+      show_mouth: true, show_expressions: true, show_clock: true,
+      show_now_playing: true, media_player_entity: 'media_player.demo',
+      event_bridge: true, seasonal_theme: 'christmas', pet_eyes: true });
+    card2.hass = hass2;
+    var stage2 = card2.shadowRoot.querySelector('.stage');
+    ok('mute overlay + label', stage2.dataset.muted === 'true' &&
+       card2.shadowRoot.querySelector('#label').textContent === 'Muted');
+    ok('seasonal christmas accent', stage2.dataset.season === 'christmas');
+    ok('mouth + expressions classes', stage2.classList.contains('mouth-on') &&
+       stage2.classList.contains('expressions-on'));
+    ok('clock shows', card2.shadowRoot.querySelector('#clock').textContent.length > 0);
+    ok('now playing shows', card2.shadowRoot.querySelector('#np-inner')
+       .textContent === 'Song — Band');
+    ok('event bridge subscribed', typeof subscribers.assist_eyes_message === 'function');
+    subscribers.assist_eyes_message({ event_type: 'assist_eyes_message',
+      data: { message: '<b>Hi</b>', expression: 'happy' } });
+    ok('event message mode, text not HTML', stage2.dataset.mode === 'event' &&
+       card2.shadowRoot.querySelector('#label').textContent === '<b>Hi</b>' &&
+       !card2.shadowRoot.querySelector('#label b'));
+    hass2.states['person.kris'].state = 'home';
+    card2.hass = hass2;
+    ok('arrival greeting after event still queued behind event',
+       stage2.dataset.mode === 'event');
+    card2.shadowRoot.querySelector('ha-card').click();
+    ok('pet hearts on tap', stage2.classList.contains('pet'));
+    card2.remove();
+    ok('disconnect unsubscribes event bridge',
+       !subscribers.assist_eyes_message);
+
+    card.remove();
+    ok('disconnect clears popup', !card.shadowRoot.querySelector('ha-card')
+       .classList.contains('hidden'));
   } catch (err) {
     results.push('FAIL exception: ' + err.message);
   }

@@ -63,7 +63,8 @@
 <body>
 <main>
   <h1>Assist Eyes</h1>
-  <p class="sub">Demo with a fake voice satellite. This is the real card file, no Home Assistant needed.</p>
+  <p class="sub">Demo with fake entities (satellite, timer, media player, doorbell,
+  mute switch, weather, person). This is the real card file, no Home Assistant needed.</p>
 
   <div id="stage-card"></div>
 
@@ -74,9 +75,27 @@
       <button id="auto" aria-pressed="true">Auto cycle</button>
     </div>
     <div class="row">
+      <span class="name">Presets</span>
+      <span id="preset-buttons"></span>
+    </div>
+    <div class="row">
+      <span class="name">Style</span>
+      <select id="eye_style">
+        <option value="round">Round</option>
+        <option value="robot">Robot ring</option>
+        <option value="cat">Cat</option>
+        <option value="sleepy">Sleepy</option>
+      </select>
+      <span class="name" style="width:auto">Blink</span>
+      <input type="range" id="blink_speed" min="0.25" max="3" step="0.25" value="1">
+      <span id="blink-value">1×</span>
+      <label class="check"><input type="checkbox" id="look_around" checked> Look around</label>
+    </div>
+    <div class="row">
       <span class="name">Colour</span>
       <span id="swatches"></span>
       <input type="color" id="color" value="#38bdf8" aria-label="Custom colour">
+      <label class="check"><input type="checkbox" id="state_colors"> Colour per state</label>
     </div>
     <div class="row">
       <span class="name">Glow</span>
@@ -92,6 +111,63 @@
       </select>
       <span class="name" style="width:auto">Page</span>
       <button id="theme" aria-pressed="true">Dark</button>
+    </div>
+    <div class="row">
+      <span class="name">Extras</span>
+      <label class="check"><input type="checkbox" id="timer_eyes"> Timer eyes</label>
+      <label class="check"><input type="checkbox" id="music_eyes"> Music eyes</label>
+      <label class="check"><input type="checkbox" id="alert_eyes"> Alert eyes</label>
+      <label class="check"><input type="checkbox" id="popup_mode"> Pop-up mode</label>
+      <label class="check"><input type="checkbox" id="night_dim"> Night dim (now)</label>
+      <label class="check"><input type="checkbox" id="show_room_name"> Room name</label>
+    </div>
+    <div class="row">
+      <span class="name">More extras</span>
+      <label class="check"><input type="checkbox" id="mute_overlay"> Mute overlay</label>
+      <label class="check"><input type="checkbox" id="weather_eyes"> Weather eyes</label>
+      <select id="weather_condition" aria-label="Weather condition">
+        <option value="sunny">Sunny</option>
+        <option value="clear-night">Clear night</option>
+        <option value="cloudy">Cloudy</option>
+        <option value="rainy">Rainy</option>
+        <option value="snowy">Snowy</option>
+        <option value="lightning-rainy">Storm</option>
+        <option value="fog">Fog</option>
+        <option value="windy">Windy</option>
+      </select>
+      <label class="check"><input type="checkbox" id="auto_sleep"> Auto-sleep (3s demo)</label>
+      <label class="check"><input type="checkbox" id="arrival_greeting"> Arrival greeting</label>
+      <button id="person-toggle">Person: away</button>
+    </div>
+    <div class="row">
+      <span class="name">Face &amp; info</span>
+      <label class="check"><input type="checkbox" id="show_mouth"> Mouth</label>
+      <label class="check"><input type="checkbox" id="show_expressions"> Expressions</label>
+      <label class="check"><input type="checkbox" id="show_clock"> Clock</label>
+      <label class="check"><input type="checkbox" id="clock_show_date"> Date</label>
+      <label class="check"><input type="checkbox" id="show_now_playing"> Song title</label>
+      <label class="check"><input type="checkbox" id="follow_pointer"> Follow finger</label>
+      <label class="check"><input type="checkbox" id="pet_eyes"> Pet it</label>
+    </div>
+    <div class="row">
+      <span class="name">Events &amp; holidays</span>
+      <label class="check"><input type="checkbox" id="event_bridge"> Event bridge</label>
+      <button id="fire-event">Fire test event</button>
+      <select id="seasonal_theme" aria-label="Holiday theme">
+        <option value="off">Holiday: Off</option>
+        <option value="auto">Holiday: Auto</option>
+        <option value="christmas">Christmas</option>
+        <option value="new_year">New Year</option>
+        <option value="valentines">Valentine's</option>
+        <option value="st_patricks">St Patrick's</option>
+        <option value="easter">Easter</option>
+        <option value="halloween">Halloween</option>
+        <option value="canada_day">Canada Day</option>
+        <option value="thanksgiving">Thanksgiving</option>
+        <option value="birthday">Birthday</option>
+        <option value="winter">Winter snow</option>
+        <option value="summer">Summer sun</option>
+      </select>
     </div>
     <div class="row">
       <span class="name">Options</span>
@@ -111,9 +187,13 @@
   var state = STATES.indexOf(params.get('state')) >= 0 ? params.get('state') : 'idle';
   var auto = params.get('auto') !== '0' && !params.has('state');
   var timer = null;
+  // Fake timer finishes 4 minutes after the page loads.
+  var timerFinish = new Date(Date.now() + 4 * 60 * 1000).toISOString();
 
   if (params.get('theme') === 'light') document.body.classList.add('light');
   if (params.get('controls') === '0') document.body.classList.add('no-controls');
+
+  function flag(name) { return params.get(name) === '1'; }
 
   var config = {
     type: 'custom:assist-eyes-card',
@@ -124,7 +204,56 @@
     background: 'card',
     show_label: true,
     dim_when_idle: true,
-    hide_when_idle: false
+    hide_when_idle: false,
+    eye_style: params.get('style') || 'round',
+    blink_speed: Number(params.get('blink') || 1),
+    look_around: params.get('look') !== '0',
+    state_colors: flag('state_colors'),
+    timer_eyes: flag('timer'),
+    timer_entity: 'timer.demo',
+    music_eyes: flag('music'),
+    media_player_entity: 'media_player.demo',
+    alert_eyes: flag('alert'),
+    alert_entity: 'binary_sensor.doorbell',
+    popup_mode: flag('popup'),
+    popup_hide_delay: Number(params.get('popup_delay') || 5),
+    night_dim: flag('night'),
+    // Demo night window covers right now so the toggle shows an effect.
+    night_start: '00:00',
+    night_end: '23:59',
+    night_dim_level: 35,
+    show_room_name: flag('room'),
+    mute_overlay: flag('mute'),
+    mute_entity: 'switch.demo_mute',
+    weather_eyes: flag('weather'),
+    weather_entity: 'weather.demo',
+    weather_peek_interval: 15,
+    weather_peek_seconds: 6,
+    auto_sleep: flag('sleep'),
+    auto_sleep_minutes: 0.05,
+    arrival_greeting: flag('greeting'),
+    greeting_entity: 'person.demo',
+    show_mouth: flag('mouth'),
+    show_expressions: flag('expressions'),
+    show_clock: flag('clock'),
+    clock_show_date: flag('date'),
+    show_now_playing: flag('now_playing'),
+    event_bridge: flag('event'),
+    seasonal_theme: params.get('seasonal') || 'off',
+    holiday_lead_days: Number(params.get('lead') || 7),
+    follow_pointer: flag('follow'),
+    pet_eyes: flag('pet')
+  };
+  var weatherCondition = params.get('condition') || 'sunny';
+  var personHome = false;
+  // Fake HA event connection: the card subscribes here, the
+  // "Fire test event" button delivers to the subscriber.
+  var eventSubscribers = {};
+  var demoConnection = {
+    subscribeEvents: function (callback, eventType) {
+      eventSubscribers[eventType] = callback;
+      return Promise.resolve(function () { delete eventSubscribers[eventType]; });
+    }
   };
 
   var card = document.createElement('assist-eyes-card');
@@ -132,11 +261,48 @@
 
   function fakeHass() {
     return {
+      connection: demoConnection,
       states: {
         'assist_satellite.demo': {
           entity_id: 'assist_satellite.demo',
           state: state,
-          attributes: { friendly_name: 'Demo satellite' }
+          attributes: { friendly_name: 'Kitchen satellite' }
+        },
+        'timer.demo': {
+          entity_id: 'timer.demo',
+          state: 'active',
+          attributes: {
+            friendly_name: 'Pasta timer',
+            finishes_at: timerFinish,
+            duration: '0:05:00'
+          }
+        },
+        'media_player.demo': {
+          entity_id: 'media_player.demo',
+          state: 'playing',
+          attributes: { friendly_name: 'Living room speaker',
+                        media_title: 'Blue Suede Shoes',
+                        media_artist: 'Elvis Presley' }
+        },
+        'binary_sensor.doorbell': {
+          entity_id: 'binary_sensor.doorbell',
+          state: 'on',
+          attributes: { friendly_name: 'Doorbell' }
+        },
+        'switch.demo_mute': {
+          entity_id: 'switch.demo_mute',
+          state: 'on',
+          attributes: { friendly_name: 'Mic mute' }
+        },
+        'weather.demo': {
+          entity_id: 'weather.demo',
+          state: weatherCondition,
+          attributes: { friendly_name: 'Home weather' }
+        },
+        'person.demo': {
+          entity_id: 'person.demo',
+          state: personHome ? 'home' : 'not_home',
+          attributes: { friendly_name: 'Kris' }
         }
       }
     };
@@ -150,6 +316,7 @@
     });
     document.getElementById('auto').setAttribute('aria-pressed', String(auto));
     document.getElementById('glow-value').textContent = config.glow;
+    document.getElementById('blink-value').textContent = config.blink_speed + '×';
   }
 
   function setAuto(on) {
@@ -173,6 +340,39 @@
     stateButtons.appendChild(b);
   });
   document.getElementById('auto').addEventListener('click', function () { setAuto(!auto); });
+
+  // Built-in presets: one tap loads the look (entity picks stay).
+  var presetButtons = document.getElementById('preset-buttons');
+  (window.AssistEyesLogic ? AssistEyesLogic.builtinPresets : []).forEach(function (p) {
+    var b = document.createElement('button');
+    b.textContent = p.name;
+    b.title = p.description;
+    b.addEventListener('click', function () {
+      config = AssistEyesLogic.applyPreset(config, p.settings);
+      syncControls();
+      apply();
+    });
+    presetButtons.appendChild(b);
+  });
+  function syncControls() {
+    document.getElementById('eye_style').value = config.eye_style;
+    document.getElementById('size').value = config.size;
+    document.getElementById('seasonal_theme').value = config.seasonal_theme;
+    document.getElementById('glow').value = config.glow;
+    document.getElementById('blink_speed').value = config.blink_speed;
+    if (/^#[0-9a-fA-F]{6}$/.test(config.color)) {
+      document.getElementById('color').value = config.color;
+    }
+    ['show_label', 'dim_when_idle', 'hide_when_idle', 'look_around', 'state_colors',
+     'timer_eyes', 'music_eyes', 'alert_eyes', 'popup_mode', 'night_dim',
+     'show_room_name', 'mute_overlay', 'weather_eyes', 'auto_sleep',
+     'arrival_greeting', 'show_mouth', 'show_expressions', 'show_clock',
+     'clock_show_date', 'show_now_playing', 'event_bridge', 'follow_pointer',
+     'pet_eyes'].forEach(function (id) {
+      document.getElementById(id).checked = !!config[id];
+    });
+    document.getElementById('transparent').checked = config.background === 'transparent';
+  }
 
   var presets = [
     ['Blue', '#38bdf8'], ['Purple', '#a78bfa'], ['Light', '#e5e7eb'],
@@ -198,6 +398,12 @@
   document.getElementById('glow').addEventListener('input', function (ev) {
     config.glow = Number(ev.target.value); apply();
   });
+  document.getElementById('blink_speed').addEventListener('input', function (ev) {
+    config.blink_speed = Number(ev.target.value); apply();
+  });
+  document.getElementById('eye_style').addEventListener('change', function (ev) {
+    config.eye_style = ev.target.value; apply();
+  });
   document.getElementById('size').addEventListener('change', function (ev) {
     config.size = ev.target.value; apply();
   });
@@ -211,8 +417,34 @@
     themeBtn.textContent = 'Light';
     themeBtn.setAttribute('aria-pressed', 'false');
   }
-  ['show_label', 'dim_when_idle', 'hide_when_idle'].forEach(function (id) {
-    document.getElementById(id).addEventListener('change', function (ev) {
+  document.getElementById('weather_condition').value = weatherCondition;
+  document.getElementById('weather_condition').addEventListener('change', function (ev) {
+    weatherCondition = ev.target.value; apply();
+  });
+  document.getElementById('person-toggle').addEventListener('click', function (ev) {
+    personHome = !personHome;
+    ev.target.textContent = personHome ? 'Person: home' : 'Person: away';
+    apply();
+  });
+  document.getElementById('fire-event').addEventListener('click', function () {
+    var cb = eventSubscribers[config.event_type || 'assist_eyes_message'];
+    if (cb) cb({ event_type: 'assist_eyes_message',
+                 data: { message: "Dinner's ready!", expression: 'happy',
+                         color: '#4ade80' } });
+  });
+  document.getElementById('seasonal_theme').value = config.seasonal_theme;
+  document.getElementById('seasonal_theme').addEventListener('change', function (ev) {
+    config.seasonal_theme = ev.target.value; apply();
+  });
+  ['show_label', 'dim_when_idle', 'hide_when_idle', 'look_around', 'state_colors',
+   'timer_eyes', 'music_eyes', 'alert_eyes', 'popup_mode', 'night_dim',
+   'show_room_name', 'mute_overlay', 'weather_eyes', 'auto_sleep',
+   'arrival_greeting', 'show_mouth', 'show_expressions', 'show_clock',
+   'clock_show_date', 'show_now_playing', 'event_bridge', 'follow_pointer',
+   'pet_eyes'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.checked = !!config[id];
+    el.addEventListener('change', function (ev) {
       config[id] = ev.target.checked; apply();
     });
   });
@@ -221,7 +453,9 @@
   });
 
   document.getElementById('glow').value = config.glow;
+  document.getElementById('blink_speed').value = config.blink_speed;
   document.getElementById('size').value = config.size;
+  document.getElementById('eye_style').value = config.eye_style;
   setAuto(auto);
 })();
 </script>
