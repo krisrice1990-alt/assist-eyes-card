@@ -1,5 +1,7 @@
 # Assist Eyes
 
+[![Downloads](https://img.shields.io/github/downloads/krisrice1990-alt/assist-eyes-card/latest/total.svg?label=downloads&cacheSeconds=300)](https://github.com/krisrice1990-alt/assist-eyes-card/releases/latest)
+
 Animated eyes for your Home Assistant voice satellite, on your dashboard.
 
 The eyes are drawn in code (SVG + CSS) in one small JavaScript file.
@@ -84,6 +86,10 @@ satellite and lets you switch states, colour, glow and size.
 - The card only displays state. It does not listen, record, or control
   anything, and it needs an existing voice satellite to react to
   (or demo mode).
+
+## Support
+
+- Donate: [PayPal](https://paypal.me/ricearoni420)
 
 ## Licence
 
