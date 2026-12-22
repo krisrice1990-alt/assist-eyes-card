@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>editor check</title>
+<body><div id="out">RUNNING</div>
+<script src="../assist-eyes-card.js"></script>
+<script>
+(function () {
+  var results = [];
+  function ok(name, cond) { results.push((cond ? 'PASS ' : 'FAIL ') + name); }
+  try {
+    var card = document.createElement('assist-eyes-card');
+    document.body.appendChild(card);
+    card.setConfig({ type: 'custom:assist-eyes-card', entity: 'assist_satellite.demo' });
+    card.hass = { states: { 'assist_satellite.demo': { state: 'listening', attributes: {} } } };
+    ok('card renders listening', card.shadowRoot.querySelector('.stage').dataset.state === 'listening');
+    ok('customCards registered', (window.customCards || []).some(function (c) {
+      return c.type === 'assist-eyes-card' && c.preview === true;
+    }));
+    ok('stub config demo when no satellite',
+       document.createElement('assist-eyes-card').constructor.getStubConfig({ states: {} }).demo === true);
+    ok('grid options', card.getGridOptions().columns === 12);
+    ok('card size', card.getCardSize() === 4);
+
+    var editor = document.createElement('assist-eyes-card-editor');
+    document.body.appendChild(editor);
+    var lastConfig = null;
+    editor.addEventListener('config-changed', function (ev) { lastConfig = ev.detail.config; });
+    editor.hass = { states: {} };
+    editor.setConfig({ type: 'custom:assist-eyes-card', entity: 'assist_satellite.demo',
+                       color: '#a78bfa', custom_unknown_key: 'keep-me' });
+    ok('editor renders controls', !!editor.shadowRoot.querySelector('#glow'));
+    var glow = editor.shadowRoot.querySelector('#glow');
+    glow.value = '25';
+    glow.dispatchEvent(new Event('input', { bubbles: true }));
+    ok('editor emits config-changed with glow', !!lastConfig && lastConfig.glow === 25);
+    ok('editor preserves unknown keys', !!lastConfig && lastConfig.custom_unknown_key === 'keep-me');
+    ok('editor preserves entity', !!lastConfig && lastConfig.entity === 'assist_satellite.demo');
+
+    var tapEvent = null;
+    card.addEventListener('hass-more-info', function (ev) { tapEvent = ev.detail; });
+    card.shadowRoot.querySelector('ha-card').click();
+    ok('tap fires hass-more-info', !!tapEvent && tapEvent.entityId === 'assist_satellite.demo');
+  } catch (err) {
+    results.push('FAIL exception: ' + err.message);
+  }
+  document.getElementById('out').textContent = results.join('\n');
+})();
+</script>
+</body>
