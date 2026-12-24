@@ -64,19 +64,9 @@ visual editor, in its own section. Turn on only what you want:
   titles scroll, unless your device asks for reduced motion.
 - **Event bridge** — automations fire an event and the eyes show the
   message + expression for a few seconds. See the example below.
-- **Holiday theme** — one setting: **Off** (the default), **Auto**
-  (changes automatically on each holiday in your country, back to
-  normal after), or pick any single holiday yourself. Christmas,
-  New Year, Valentine's, St Patrick's, Easter, Halloween, Canada Day,
-  Thanksgiving, Birthday, Winter snow, Summer sun and a generic
-  Celebration (national days) — professional Twemoji artwork (trees,
-  pumpkins, cakes, sunglasses on the eyes…) embedded in the file, with
-  falling snow/confetti and sparkle animations (animations respect
-  your device's reduced-motion setting). See Credits.
-- **Language & country** — the card and its editor speak 16 languages
-  and holiday Auto follows your country's calendar. Both default to
-  **Auto** (your Home Assistant language/country); pick either one
-  yourself in the editor. See Language & country below.
+- **Language** — the card and its editor speak 16 languages. It
+  defaults to **Auto** (your Home Assistant language); pick one
+  yourself in the editor. See Language below.
 - **Auto size** — the card detects your screen (phone, tablet, wall
   panel or desktop) and sizes itself to fit. See Size below.
 - **Touch** — eyes follow your finger/cursor, and/or "pet it": tap the
@@ -84,7 +74,7 @@ visual editor, in its own section. Turn on only what you want:
   tap action — tap / hold / double-tap actions still run as configured.
 - **Presets** — save the current settings under a name, load them back
   in one tap, or start from a built-in look (Jarvis, HAL, Cat, Sleepy
-  Night, Party, Minimal, Wall Tablet, Christmas). See Presets below.
+  Night, Party, Minimal, Wall Tablet). See Presets below.
 
 ### What wins when several things happen at once
 
@@ -101,98 +91,17 @@ The timer ring + countdown and the mute overlay sit on top of any of
 these. `hide_when_idle` only hides plain idle — alert, event, greeting,
 music, weather, sleep eyes and a visible pop-up stay on screen.
 
-### Holiday theme: Auto windows
+### Language
 
-With `seasonal_theme: auto` the theme changes by date, stays on for the
-whole holiday, then goes back to normal after. Each holiday has a base
-window (the holiday itself), and `holiday_lead_days` (0–30, default 7)
-controls how many days before it the theme starts: 0 = only on the
-holiday, 7 = a week of build-up, 30 = a whole month (Christmas from
-Nov 24).
-
-| Theme | Base window | With the default 7 lead days |
-| --- | --- | --- |
-| Christmas | Dec 24–26 | Dec 17–26 |
-| New Year | Dec 31 – Jan 1 | Dec 27 – Jan 1 (Christmas wins Dec 24–26) |
-| Valentine's | Feb 14 | Feb 7–14 |
-| St Patrick's | Mar 17 | Mar 10–17 |
-| Easter | Good Friday – Easter Monday | 7 days before Good Friday – Easter Monday (Easter Sunday computed properly) |
-| Canada Day | Jul 1 | Jun 24 – Jul 1 |
-| Halloween | Oct 31 | Oct 24–31 |
-| Thanksgiving | Canada: Sat before – 2nd Mon of Oct · US: 4th Thu of Nov – Sun | 7 days before each |
-| Summer sun | Jun 21 – Aug 31 | Same (seasons don't get lead days) |
-| Winter snow | Dec – Feb, outside the holidays above | Same |
-| Birthday | Manual only | Pick it yourself; a manual pick stays until you change it |
-
-When big lead days make windows overlap, the holiday higher in the
-table wins. The theme tints the eyes and adds its hat/accent. Alert red,
-an event colour and colour-per-state still win over the theme tint, and
-offline stays grey.
-
-The theme is a temporary overlay only — it never changes your settings.
-When the holiday ends (or you switch Auto/manual back to Off), the eyes
-go back to exactly what you picked: your colour, style, state colours
-and every other setting, just as configured.
-
-### Language & country
-
-Two settings at the top of the editor, both **Auto** by default:
+One setting at the top of the editor, **Auto** by default:
 
 - **`language`** — `auto` follows your Home Assistant language, or pick
   one yourself: English, Français, Deutsch, Español, Português,
   Italiano, Nederlands, Polski, Svenska, Dansk, Norsk, Suomi, Čeština,
   Українська, 日本語， 简体中文. State labels, the Muted label, the
-  greeting, weather labels, holiday names, the whole editor and the
-  clock date all use it. An unsupported Home Assistant language falls
-  back to English. Your own custom label/greeting text always wins.
-- **`country`** — `auto` follows your Home Assistant country (then the
-  region in your language, e.g. fr-CA → Canada), or pick one yourself.
-  Holiday **Auto** then follows that country's calendar. If no country
-  is known anywhere, Auto keeps the original worldwide set (including
-  Canada Day and both Thanksgivings), so existing setups do not change.
-  **International** is the widely celebrated set only: New Year,
-  Valentine's, Easter, Halloween, Christmas, plus the seasons.
-
-Per-country Auto calendars (base windows; `holiday_lead_days` extends
-the start the same way for every holiday):
-
-| Country | Extra holidays beyond the shared set* |
-| --- | --- |
-| Canada | Canada Day Jul 1, St Patrick's, Thanksgiving (2nd Mon Oct) |
-| United States | Independence Day Jul 4, St Patrick's, Thanksgiving (4th Thu Nov) |
-| United Kingdom | St Patrick's, St George's Day Apr 23, Bonfire Night Nov 5 |
-| Ireland | St Patrick's Day Mar 17 |
-| Australia | Australia Day Jan 26, St Patrick's, seasons swapped (summer Dec–Feb) |
-| New Zealand | Waitangi Day Feb 6, St Patrick's, seasons swapped |
-| Germany | Carnival (Mon–Tue before Ash Wednesday), Epiphany Jan 6, Unity Day Oct 3 |
-| France | Carnival, Bastille Day Jul 14 |
-| Spain | Three Kings Jan 6, Carnival, National Day Oct 12 |
-| Italy | Epiphany Jan 6, Carnival, Republic Day Jun 2 |
-| Netherlands | Carnival, King's Day Apr 27 (orange), Sinterklaas Dec 5 |
-| Belgium | Carnival, National Day Jul 21, Sinterklaas Dec 6 |
-| Poland | Epiphany Jan 6, Constitution Day May 3, Independence Day Nov 11 |
-| Sweden | Epiphany Jan 6, National Day Jun 6, Midsummer (Fri Jun 19–25), Lucia Dec 13 |
-| Denmark | Constitution Day Jun 5, Lucia Dec 13 |
-| Norway | Constitution Day May 17, Lucia Dec 13 |
-| Finland | Epiphany Jan 6, Midsummer (Sat Jun 20–26), Independence Day Dec 6, Lucia Dec 13 |
-| Portugal | Carnival, Portugal Day Jun 10 |
-| Brazil | Carnival, Independence Day Sep 7, seasons swapped |
-| Mexico | Independence Day Sep 16, Day of the Dead Nov 1–2 |
-| Japan | Setsubun Feb 3, National Foundation Day Feb 11, Tanabata Jul 7, New Year Jan 1–3 |
-| India | Republic Day Jan 26, Independence Day Aug 15 |
-| South Africa | Freedom Day Apr 27, Heritage Day Sep 24, seasons swapped |
-| Czechia | St Nicholas Dec 6, Epiphany Jan 6, Independence Day Oct 28 |
-| Ukraine | Orthodox Easter (computed), Independence Day Aug 24 |
-
-\* Shared set: Christmas Dec 24–26, New Year Dec 31–Jan 1, Valentine's
-Feb 14, Easter (Good Friday–Easter Monday, computed; Orthodox computus
-for Ukraine) and Halloween Oct 31 (not in India/South Africa), plus
-Winter/Summer seasons for your hemisphere. National days use the
-Celebration art with a flag-colour tint. Movable feasts are computed
-(Easter, carnival = Easter − 47 days, nth-weekday and midsummer rules).
-Lunar/religious dates that cannot be computed reliably — Diwali, Holi,
-Ramadan/Eid, Lunar New Year, Matariki — are **not guessed**; pick a
-theme manually for those, or fire the event bridge from an automation.
+  greeting, weather labels, the whole editor and the clock date all
+  use it. An unsupported Home Assistant language falls back to
+  English. Your own custom label/greeting text always wins.
 
 ### Presets: save your looks
 
@@ -207,8 +116,8 @@ Open the **Presets** section in the editor:
 - **Load / Delete** — your saved presets are listed with one-tap
   **Load** and **Delete**.
 - **Built-in presets** — Jarvis (robot rings, cyan), HAL (red pop-up
-  takeover), Cat, Sleepy Night, Party, Minimal, Wall Tablet and
-  Christmas. One tap loads one; tweak it, then save it under your
+  takeover), Cat, Sleepy Night, Party, Minimal and Wall Tablet.
+  One tap loads one; tweak it, then save it under your
   own name.
 
 Loading any preset changes the look and behaviour only. Your
@@ -268,11 +177,11 @@ An event also wakes auto-sleep. Event text is shown as plain text only.
 ## Setup
 
 Everything is in the visual editor — no YAML needed. The editor is split
-into sections (Language & country, Voice satellite, Presets, Look,
+into sections (Language, Voice satellite, Presets, Look,
 Colour per state, Timer eyes,
 Music eyes, Alert eyes, Mute overlay, Weather eyes, Auto-sleep,
 Arrival greeting, Mouth & expressions, Clock & song title, Event bridge,
-Holiday theme, Pop-up mode, Night dim, Touch, Tap actions,
+Pop-up mode, Night dim, Touch, Tap actions,
 Label & demo); tap a heading to open it. Every extra has its own on/off
 toggle in its section.
 
@@ -340,16 +249,14 @@ If you don't pick a satellite, the card auto-finds the first
 | `event_bridge` | `false` | Automations can put a message on the eyes |
 | `event_type` | `assist_eyes_message` | Event type to listen for |
 | `event_seconds` | `8` | How long an event message lasts, 2–60 |
-| `seasonal_theme` | `off` | `off`, `auto` (your country's calendar), or a manual pick: `christmas`, `new_year`, `valentines`, `st_patricks`, `easter`, `halloween`, `canada_day`, `thanksgiving`, `birthday`, `winter`, `summer`, `celebration` |
-| `holiday_lead_days` | `7` | Auto theme starts this many days before each holiday, 0–30 |
 | `follow_pointer` | `false` | Pupils follow your finger/cursor over the card |
 | `pet_eyes` | `false` | Tap for happy blink + hearts (tap action still runs) |
 | `presets` | — | Saved settings presets: `{name: {…settings}}`, managed in the editor's Presets section |
 | `language` | `auto` | `auto` (Home Assistant language) or `en`, `fr`, `de`, `es`, `pt`, `it`, `nl`, `pl`, `sv`, `da`, `nb`, `fi`, `cs`, `uk`, `ja`, `zh` |
-| `country` | `auto` | `auto` (Home Assistant country), a country code (`CA`, `US`, `GB`, `IE`, `AU`, `NZ`, `DE`, `FR`, `ES`, `IT`, `NL`, `BE`, `PL`, `SE`, `DK`, `NO`, `FI`, `PT`, `BR`, `MX`, `JP`, `IN`, `ZA`, `CZ`, `UA`), or `INTL` for the widely celebrated set |
 
 A v0.1.0 config keeps working unchanged — every new option defaults to
-the old behaviour.
+the old behaviour. Configs saved by older versions load as-is; options
+that no longer exist are ignored.
 
 ### YAML example
 
@@ -384,10 +291,7 @@ show_expressions: true
 show_clock: true
 show_now_playing: true
 event_bridge: true
-seasonal_theme: auto
-holiday_lead_days: 14
 language: auto   # or fr, de, es, …
-country: auto    # or CA, US, DE, … / INTL
 follow_pointer: true
 pet_eyes: true
 hold_action:
@@ -400,15 +304,13 @@ hold_action:
 Open `demo.html` in a browser. It loads the real card file with fake
 entities (satellite, timer, media player, doorbell, mute switch, weather,
 person) and lets you switch states, styles and every extra on and off,
-fire a test event, send the person away/home, pick a holiday theme,
-language and country, and load the built-in presets.
+fire a test event, send the person away/home, pick a language, and
+load the built-in presets.
 URL params work too, e.g.
-`demo.html?mute=1&weather=1&seasonal=auto&country=NL&lang=nl&clock=1`.
+`demo.html?mute=1&weather=1&lang=nl&clock=1`.
 
-Preview images in `preview/` are rendered from the card's own SVG
-(the holiday ones from the real embedded Twemoji art), not browser
-screenshots — good for the look, not proof of rendering.
-There is a preview for every seasonal holiday theme (`seasonal-*-dark.png`); the Celebration theme shares the New Year art with your country's colours.
+Preview images in `preview/` are rendered from the card's own SVG,
+not browser screenshots — good for the look, not proof of rendering.
 
 ## Size — auto detects your screen
 
@@ -439,7 +341,7 @@ grow.
 
 ## Honest limits
 
-- v0.2.1. **Not yet proven on a live Home Assistant** — logic tests and
+- v0.3.0. **Not yet proven on a live Home Assistant** — logic tests and
   a standalone demo pass, but the real test is installing it and talking
   to a satellite.
 - Timer eyes read a plain `timer.*` entity (finish time + duration) and
@@ -454,23 +356,12 @@ grow.
   (`hass.connection`); where that is unavailable it silently does
   nothing. Weather faces cover the standard HA conditions; an unknown
   condition shows normal eyes.
-- Holiday Auto follows the country calendars in the table above.
-  Lunar/religious dates that cannot be computed reliably (Diwali,
-  Holi, Ramadan/Eid, Lunar New Year, Matariki) are not guessed — pick
-  a theme manually for those. Translations cover the card and editor;
-  entity names and your custom text stay as you wrote them.
+- Translations cover the card and editor; entity names and your
+  custom text stay as you wrote them.
 - The card only displays state. It does not listen, record, or control
   anything, and it needs an existing voice satellite to react to
   (or demo mode).
 
-## Credits
-
-Holiday artwork: Twemoji graphics © Twitter, Inc and other
-contributors, licensed CC-BY 4.0
-(https://creativecommons.org/licenses/by/4.0/), via
-https://github.com/jdecked/twemoji — embedded and repositioned.
-
 ## Licence
 
-MIT — see [LICENSE](LICENSE). The embedded Twemoji artwork above is
-CC-BY 4.0, not MIT.
+MIT — see [LICENSE](LICENSE).

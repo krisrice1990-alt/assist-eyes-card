@@ -188,35 +188,56 @@ check('card registration, editor and states present in source', () => {
 });
 check('no external assets, imports or copied branding', () => {
   assert.ok(!/^\s*import\s/m.test(source), 'has an import');
-  // Allowed URLs: documentationURL pointing at the repo, plus the
-  // Twemoji CC-BY 4.0 credit links (comments only, never fetched).
+  // Only allowed URL: documentationURL pointing at the repo.
   const repoUrl = 'https://github.com/krisrice1990-alt/assist-eyes-card';
   assert.ok(source.includes("documentationURL: '" + repoUrl + "'"), 'missing documentationURL');
-  let stripped = source.split(repoUrl).join('');
-  for (const credit of ['https://creativecommons.org/licenses/by/4.0/',
-                        'https://github.com/jdecked/twemoji']) {
-    assert.ok(stripped.includes(credit), 'missing credit URL: ' + credit);
-    stripped = stripped.split(credit).join('');
-  }
+  const stripped = source.split(repoUrl).join('');
   assert.ok(!/https?:\/\//.test(stripped), 'has another external URL');
   const readme = readFileSync(join(here, '..', 'README.md'), 'utf8');
   assert.ok(readme.includes(repoUrl), 'README install steps missing repo URL');
   assert.ok(!/\.gif|\.png|\.jpg|\.mp4/i.test(source), 'references an image/video asset');
   assert.ok(!/nabu/i.test(source), 'mentions Nabu');
 });
-check('holiday art: Twemoji embedded inline, credited, no external art', () => {
-  assert.ok(source.includes('Holiday artwork: Twemoji graphics'), 'missing art credit');
-  assert.ok(source.includes('CC-BY 4.0'), 'missing licence in credit');
-  assert.ok(!/<image/i.test(source), 'art must not use <image>');
-  for (const id of ['ae-tw-tree', 'ae-tw-pumpkin', 'ae-tw-cake', 'ae-tw-maple',
-                    'ae-tw-snowman', 'ae-tw-sunglasses', 'ae-tw-popper']) {
-    assert.ok(source.includes('id="' + id + '"'), 'missing embedded art: ' + id);
-    assert.ok(source.includes('href="#' + id + '"'), 'art never used: ' + id);
+check('removed theme options: old configs load and are ignored', () => {
+  // No theme artwork, accents, editor section or logic exports left.
+  for (const needle of ['ae-tw-', 'season-part', 'data-season',
+                        "t('sec_holiday')", 'hol_christmas']) {
+    assert.ok(!source.includes(needle), 'leftover: ' + needle);
   }
-  for (const theme of logic.seasonalThemes) {
-    if (theme === 'off' || theme === 'auto') continue;
-    const cls = theme === 'celebration' ? 'season-new_year' : 'season-' + theme;
-    assert.ok(source.includes('season-part ' + cls), 'missing theme art: ' + theme);
+  for (const key of ['seasonalThemes', 'seasonalColors', 'resolveSeasonal',
+                     'seasonalThemeForDate', 'holidayWindows', 'countries',
+                     'countryNames', 'resolveCountry', 'easterSunday']) {
+    assert.equal(logic[key], undefined, key + ' still exported');
+  }
+  // An old-style saved config (incl. a saved preset carrying the old
+  // keys) normalizes without error, drops the removed keys, and the
+  // display uses the user's own colour.
+  const old = {
+    entity: 'assist_satellite.k', color: '#f87171',
+    seasonal_theme: 'christmas', holiday_lead_days: 14, country: 'CA',
+    presets: { Old: { seasonal_theme: 'auto', holiday_lead_days: 3,
+                      country: 'US', color: '#00ff00' } },
+  };
+  const cfg = logic.normalizeConfig(old);
+  for (const k of ['seasonal_theme', 'holiday_lead_days', 'country']) {
+    assert.ok(!(k in cfg), k + ' survived normalize');
+    assert.ok(!(k in cfg.presets.Old), k + ' survived in preset');
+  }
+  assert.equal(cfg.color, '#f87171');
+  assert.equal(cfg.presets.Old.color, '#00ff00');
+  const hass = { states: {
+    'assist_satellite.k': { state: 'idle', attributes: {} } } };
+  const d = logic.resolveDisplay(old, hass,
+    { nowMs: new Date(2026, 11, 25).getTime() });
+  assert.equal(d.mode, 'idle');
+  assert.equal(d.color, '#f87171');
+  assert.ok(!('seasonal' in d) && !('country' in d));
+  // Built-ins: no Christmas preset; Party/Wall Tablet carry no old keys.
+  assert.ok(!logic.builtinPresets.some((p) => p.name === 'Christmas'));
+  for (const p of logic.builtinPresets) {
+    for (const k of ['seasonal_theme', 'holiday_lead_days', 'country']) {
+      assert.ok(!(k in p.settings), p.name + ' still sets ' + k);
+    }
   }
 });
 
@@ -224,7 +245,7 @@ check('holiday art: Twemoji embedded inline, credited, no external art', () => {
 
 check('v0.2.0 defaults: every extra off, v0.1.0 look preserved', () => {
   const cfg = logic.normalizeConfig({});
-  assert.equal(logic.version, '0.2.1');
+  assert.equal(logic.version, '0.3.0');
   for (const k of ['state_colors', 'timer_eyes', 'music_eyes', 'alert_eyes',
                    'popup_mode', 'night_dim', 'show_room_name']) {
     assert.equal(cfg[k], false, k);
@@ -474,9 +495,9 @@ check('editor sections + every new toggle present in source', () => {
   }
 });
 
-// ---- v0.2.0 world-search extras + holiday themes ----
+// ---- v0.2.0 world-search extras ----
 
-check('extras defaults: everything off, seasonal off', () => {
+check('extras defaults: everything off', () => {
   const cfg = logic.normalizeConfig({});
   for (const k of ['mute_overlay', 'weather_eyes', 'auto_sleep', 'arrival_greeting',
                    'show_mouth', 'show_expressions', 'show_clock', 'clock_show_date',
@@ -490,7 +511,7 @@ check('extras defaults: everything off, seasonal off', () => {
   assert.equal(cfg.greeting_seconds, 10);
   assert.equal(cfg.event_type, 'assist_eyes_message');
   assert.equal(cfg.event_seconds, 8);
-  assert.equal(cfg.seasonal_theme, 'off');
+  assert.ok(!('seasonal_theme' in cfg));
 });
 
 check('extras settings normalize, invalid values fall back', () => {
@@ -504,7 +525,7 @@ check('extras settings normalize, invalid values fall back', () => {
     show_mouth: true, show_expressions: 1, show_clock: true,
     clock_show_date: true, show_now_playing: true,
     event_bridge: true, event_type: 'bad type!', event_seconds: 500,
-    seasonal_theme: 'christmas', follow_pointer: true, pet_eyes: true,
+    follow_pointer: true, pet_eyes: true,
   });
   assert.equal(cfg.mute_entity, 'switch.mic_mute');
   assert.equal(cfg.mute_show_label, false);
@@ -516,9 +537,6 @@ check('extras settings normalize, invalid values fall back', () => {
   assert.equal(cfg.show_expressions, false); // only real booleans / "true"
   assert.equal(cfg.event_type, 'assist_eyes_message');
   assert.equal(cfg.event_seconds, 60);
-  assert.equal(cfg.seasonal_theme, 'christmas');
-  assert.equal(logic.normalizeConfig({ seasonal_theme: 'dragon' }).seasonal_theme, 'off');
-  assert.equal(logic.normalizeConfig({ seasonal_theme: 'auto' }).seasonal_theme, 'auto');
   assert.equal(logic.normalizeConfig({ event_type: 'my.custom-event_1' }).event_type,
     'my.custom-event_1');
   assert.equal(logic.normalizeConfig({ auto_sleep_minutes: 0.05 }).auto_sleep_minutes, 0.05);
@@ -631,136 +649,6 @@ check('clock format + now playing + pointer offset', () => {
   assert.deepEqual(logic.pointerOffset(null, 1, 1), { x: 0, y: 0 });
 });
 
-check('Easter Sunday computus', () => {
-  assert.deepEqual(logic.easterSunday(2024), { month: 3, day: 31 });
-  assert.deepEqual(logic.easterSunday(2025), { month: 4, day: 20 });
-  assert.deepEqual(logic.easterSunday(2026), { month: 4, day: 5 });
-  assert.deepEqual(logic.easterSunday(2027), { month: 3, day: 28 });
-  assert.deepEqual(logic.easterSunday(2030), { month: 4, day: 21 });
-  assert.equal(logic.nthWeekday(2026, 10, 1, 2), 12); // CA Thanksgiving 2026
-  assert.equal(logic.nthWeekday(2026, 11, 4, 4), 26); // US Thanksgiving 2026
-});
-
-check('holiday auto windows + lead days', () => {
-  const on = (y, m, d, lead) =>
-    logic.seasonalThemeForDate(new Date(y, m - 1, d), lead);
-  // Default lead = 7 days before each holiday's base window.
-  assert.equal(on(2026, 12, 16), 'winter');
-  assert.equal(on(2026, 12, 17), 'christmas'); // Dec 24 base - 7
-  assert.equal(on(2026, 12, 25), 'christmas');
-  assert.equal(on(2026, 12, 26), 'christmas');
-  assert.equal(on(2026, 12, 27), 'new_year'); // Christmas wins its window first
-  assert.equal(on(2026, 12, 31), 'new_year');
-  assert.equal(on(2027, 1, 1), 'new_year');
-  assert.equal(on(2027, 1, 2), 'winter');
-  assert.equal(on(2026, 2, 6), 'winter');
-  assert.equal(on(2026, 2, 7), 'valentines');
-  assert.equal(on(2026, 2, 14), 'valentines');
-  assert.equal(on(2026, 2, 15), 'winter');
-  assert.equal(on(2026, 3, 9), '');
-  assert.equal(on(2026, 3, 10), 'st_patricks');
-  assert.equal(on(2026, 3, 17), 'st_patricks');
-  assert.equal(on(2026, 3, 18), '');
-  assert.equal(on(2026, 3, 26), '');
-  assert.equal(on(2026, 3, 27), 'easter'); // Good Friday Apr 3 - 7
-  assert.equal(on(2026, 4, 3), 'easter');  // Good Friday 2026
-  assert.equal(on(2026, 4, 5), 'easter');  // Easter Sunday 2026
-  assert.equal(on(2026, 4, 6), 'easter');  // Easter Monday
-  assert.equal(on(2026, 4, 7), '');
-  assert.equal(on(2026, 6, 23), 'summer');
-  assert.equal(on(2026, 6, 24), 'canada_day'); // Jul 1 - 7
-  assert.equal(on(2026, 7, 1), 'canada_day');
-  assert.equal(on(2026, 7, 2), 'summer');
-  assert.equal(on(2026, 10, 2), '');
-  assert.equal(on(2026, 10, 3), 'thanksgiving'); // Canada Sat Oct 10 - 7
-  assert.equal(on(2026, 10, 12), 'thanksgiving'); // Canada 2nd Mon Oct
-  assert.equal(on(2026, 10, 23), '');
-  assert.equal(on(2026, 10, 24), 'halloween'); // Oct 31 - 7
-  assert.equal(on(2026, 10, 31), 'halloween');
-  assert.equal(on(2026, 11, 18), '');
-  assert.equal(on(2026, 11, 19), 'thanksgiving'); // US Thu Nov 26 - 7
-  assert.equal(on(2026, 11, 29), 'thanksgiving'); // US Sunday
-  assert.equal(on(2026, 7, 15), 'summer');
-  assert.equal(on(2026, 1, 15), 'winter');
-  assert.equal(on(2026, 5, 10), '');
-  // Lead 0 = only the holiday itself.
-  assert.equal(on(2026, 12, 23, 0), 'winter');
-  assert.equal(on(2026, 12, 24, 0), 'christmas');
-  assert.equal(on(2026, 2, 13, 0), 'winter');
-  assert.equal(on(2026, 2, 14, 0), 'valentines');
-  assert.equal(on(2026, 10, 30, 0), '');
-  assert.equal(on(2026, 10, 31, 0), 'halloween');
-  assert.equal(on(2026, 4, 2, 0), '');
-  assert.equal(on(2026, 4, 3, 0), 'easter');
-  // Lead 30 = a month of build-up; overlaps resolve by priority order.
-  assert.equal(on(2026, 11, 23, 30), 'thanksgiving'); // US window still ahead
-  assert.equal(on(2026, 11, 24, 30), 'christmas'); // Dec 24 - 30, beats Thanksgiving
-  assert.equal(on(2026, 10, 1, 30), 'halloween'); // Oct 31 - 30
-  // Seasons do not get lead days.
-  assert.equal(on(2026, 6, 20, 30), 'canada_day'); // holiday lead, not summer
-  assert.equal(on(2026, 9, 15, 30), 'thanksgiving'); // Canada window Oct 10-12, lead 30 starts Sep 10
-  // Birthday never auto-fires; manual picks stay; off is off.
-  assert.equal(logic.resolveSeasonal({ seasonal_theme: 'birthday' },
-    new Date(2026, 6, 15).getTime()), 'birthday');
-  assert.equal(logic.resolveSeasonal({ seasonal_theme: 'christmas' },
-    new Date(2026, 6, 15).getTime()), 'christmas'); // manual stays in July
-  assert.equal(logic.resolveSeasonal({ seasonal_theme: 'auto' },
-    new Date(2026, 11, 25).getTime()), 'christmas');
-  assert.equal(logic.resolveSeasonal(
-    { seasonal_theme: 'auto', holiday_lead_days: 0 },
-    new Date(2026, 11, 20).getTime()), 'winter');
-  assert.equal(logic.resolveSeasonal({}, new Date(2026, 11, 25).getTime()), '');
-  // Lead-days config clamps 0-30, default 7.
-  assert.equal(logic.normalizeConfig({}).holiday_lead_days, 7);
-  assert.equal(logic.normalizeConfig({ holiday_lead_days: 99 }).holiday_lead_days, 30);
-  assert.equal(logic.normalizeConfig({ holiday_lead_days: -2 }).holiday_lead_days, 0);
-  assert.equal(logic.normalizeConfig({ holiday_lead_days: 'banana' }).holiday_lead_days, 7);
-  // Theme tint applies over main colour, not over offline grey/alert.
-  const idle = { states: { 'assist_satellite.k': { state: 'idle', attributes: {} } } };
-  const themed = logic.resolveDisplay({ seasonal_theme: 'halloween' }, idle);
-  assert.equal(themed.seasonal, 'halloween');
-  assert.equal(themed.color, '#fb923c');
-  assert.equal(logic.resolveDisplay({ seasonal_theme: 'halloween' },
-    { states: {} }).color, '#aeb9c6');
-  assert.equal(logic.resolveDisplay(
-    { seasonal_theme: 'christmas', state_colors: true, color_idle: '#00ff00' },
-    idle).color, '#00ff00');
-});
-
-check('holiday theme is a temporary overlay: user config untouched, settings return', () => {
-  const idle = { states: { 'assist_satellite.k': { state: 'idle', attributes: {} } } };
-  const userCfg = { color: '#a78bfa', eye_style: 'cat', glow: 20,
-    seasonal_theme: 'auto', holiday_lead_days: 7 };
-  const snapshot = JSON.stringify(userCfg);
-  const during = logic.resolveDisplay(userCfg, idle,
-    { nowMs: new Date(2026, 11, 25).getTime() });
-  assert.equal(during.seasonal, 'christmas');
-  assert.equal(during.color, '#f87171'); // theme tint while it runs
-  assert.equal(JSON.stringify(userCfg), snapshot); // config never overwritten
-  // After the window: exactly the user's colour again, no defaults.
-  const after = logic.resolveDisplay(userCfg, idle,
-    { nowMs: new Date(2026, 4, 10).getTime() });
-  assert.equal(after.seasonal, '');
-  assert.equal(after.color, '#a78bfa');
-  assert.equal(JSON.stringify(userCfg), snapshot);
-  // Manual -> Off: same return to user settings.
-  const manual = Object.assign({}, userCfg, { seasonal_theme: 'halloween' });
-  assert.equal(logic.resolveDisplay(manual, idle).color, '#fb923c');
-  const off = Object.assign({}, manual, { seasonal_theme: 'off' });
-  const offDisplay = logic.resolveDisplay(off, idle);
-  assert.equal(offDisplay.seasonal, '');
-  assert.equal(offDisplay.color, '#a78bfa');
-  // Style and other settings are never touched by the theme.
-  const normalized = logic.normalizeConfig(userCfg);
-  assert.equal(normalized.eye_style, 'cat');
-  assert.equal(normalized.glow, 20);
-  // Colour-per-state wins even during a holiday, and returns after.
-  const stateCfg = Object.assign({}, userCfg,
-    { state_colors: true, color_idle: '#00ff00' });
-  assert.equal(logic.resolveDisplay(stateCfg, idle,
-    { nowMs: new Date(2026, 11, 25).getTime() }).color, '#00ff00');
-});
-
 check('full priority: voice > alert > event > greeting > music > weather > sleep > idle', () => {
   const now = 1000000;
   const mk = (satState) => ({ states: {
@@ -815,20 +703,19 @@ check('full priority: voice > alert > event > greeting > music > weather > sleep
   assert.equal(full.nowPlaying, 'Song');
 });
 
-check('editor sections + toggles for extras and holidays in source', () => {
+check('editor sections + toggles for extras in source', () => {
   for (const needle of [
     'Mute overlay', 'Weather eyes', 'Auto-sleep', 'Arrival greeting',
     'Mouth & expressions', 'Clock & song title', 'Event bridge',
-    'Holiday theme', 'Touch',
+    'Touch',
     "check('mute_overlay'", "check('weather_eyes'", "check('auto_sleep'",
     "check('arrival_greeting'", "check('show_mouth'", "check('show_expressions'",
     "check('show_clock'", "check('show_now_playing'", "check('event_bridge'",
     "check('follow_pointer'", "check('pet_eyes'",
-    'seasonal_theme', 'weather_peek_interval', 'auto_sleep_minutes',
+    'weather_peek_interval', 'auto_sleep_minutes',
     'greeting_seconds', 'event_type', 'event_seconds',
-    'data-muted', 'data-weather', 'data-season', 'data-expression',
-    'season-christmas', 'season-canada_day', 'season-halloween',
-    'season-birthday', 'season-easter', 'mute-slash', 'weather-sun',
+    'data-muted', 'data-weather', 'data-expression',
+    'mute-slash', 'weather-sun',
     'mouth-talk', 'brow-happy', 'hearts', 'now-playing', 'subscribeEvents',
     '_unsubscribeEvents', 'pointermove', 'following',
   ]) {
@@ -842,7 +729,7 @@ check('editor sections + toggles for extras and holidays in source', () => {
                      'greeting_text', 'show_mouth', 'show_expressions',
                      'show_clock', 'clock_show_date', 'show_now_playing',
                      'event_bridge', 'event_type', 'event_seconds',
-                     'seasonal_theme', 'holiday_lead_days', 'follow_pointer', 'pet_eyes']) {
+                     'follow_pointer', 'pet_eyes']) {
     assert.ok(readme.includes('`' + key + '`'), 'README missing ' + key);
   }
 });
@@ -1003,7 +890,7 @@ check('presets: invalid preset data never crashes, built-ins valid', () => {
   assert.deepEqual(logic.normalizeConfig({}).presets, {});
   // Built-in pack: a bunch, unique names, every one a valid config
   // that loads without touching entity picks.
-  assert.ok(logic.builtinPresets.length >= 8);
+  assert.equal(logic.builtinPresets.length, 7);
   const names = logic.builtinPresets.map((p) => p.name);
   assert.equal(new Set(names).size, names.length);
   for (const p of logic.builtinPresets) {
@@ -1025,19 +912,15 @@ check('presets: invalid preset data never crashes, built-ins valid', () => {
   assert.equal(jarvis.settings.eye_style, 'robot');
   const hal = logic.builtinPresets.find((p) => p.name === 'HAL');
   assert.equal(hal.settings.popup_mode, true);
-  const christmas = logic.builtinPresets.find((p) => p.name === 'Christmas');
-  assert.equal(christmas.settings.seasonal_theme, 'auto');
+  const party = logic.builtinPresets.find((p) => p.name === 'Party');
+  assert.equal(party.settings.music_eyes, true);
 });
 
-check('editor presets section + holiday artwork in source', () => {
+check('editor presets section in source', () => {
   for (const needle of [
     "section(t('sec_presets')", 'id="preset-name"', 'id="preset-save"',
     'data-preset-load', 'data-preset-delete', 'data-builtin-load',
     'Save will replace it', 'Built-in presets', 'Your presets',
-    'season-fall-a', 'season-twinkle', 'season-sway',
-    '@keyframes ae-season-fall', 'ae-grad-red', 'season-christmas',
-    'season-new_year', 'season-valentines', 'season-st_patricks',
-    'season-thanksgiving', 'season-winter', 'season-summer',
   ]) {
     assert.ok(source.includes(needle), 'missing: ' + needle);
   }
@@ -1108,128 +991,15 @@ check('language: every language has every key, labels translate', () => {
   assert.equal(logic.formatClock(t, false), '1:05 PM'); // English unchanged
 });
 
-check('country: auto from hass config / language region, manual wins', () => {
-  assert.equal(logic.resolveCountry({}, null), '');
-  assert.equal(logic.resolveCountry({}, { config: { country: 'CA' } }), 'CA');
-  assert.equal(logic.resolveCountry({}, { config: { country: 'ca' } }), 'CA');
-  assert.equal(logic.resolveCountry({}, { language: 'fr-CA' }), 'CA');
-  assert.equal(logic.resolveCountry({}, { language: 'de-DE' }), 'DE');
-  assert.equal(logic.resolveCountry({ country: 'US' },
-    { config: { country: 'CA' } }), 'US');
-  assert.equal(logic.resolveCountry({ country: 'INTL' }, null), 'INTL');
-  assert.equal(logic.resolveCountry({ country: 'XX' },
-    { config: { country: 'FR' } }), 'FR');
-  assert.equal(logic.normalizeConfig({}).country, 'auto');
-  assert.equal(logic.normalizeConfig({ country: 'us' }).country, 'US');
-  assert.equal(logic.normalizeConfig({ country: 'narnia' }).country, 'auto');
-  assert.ok(logic.countries.length >= 24);
-});
-
-check('country holidays: national days only in their country', () => {
-  const on = (y, m, d, country, lead) =>
-    logic.seasonalThemeForDate(new Date(y, m - 1, d), lead === undefined ? 0 : lead, country);
-  assert.equal(on(2026, 7, 1, 'CA'), 'canada_day');
-  assert.equal(on(2026, 7, 1, 'US'), 'summer'); // no Canada Day in the US
-  assert.equal(on(2026, 7, 4, 'US'), 'celebration');
-  assert.equal(on(2026, 7, 4, 'CA'), 'summer');
-  assert.equal(on(2026, 1, 26, 'AU'), 'celebration');
-  assert.equal(on(2026, 1, 26, 'CA'), 'winter');
-  assert.equal(on(2026, 4, 27, 'NL'), 'celebration'); // King's Day
-  assert.equal(on(2026, 7, 14, 'FR'), 'celebration'); // Bastille Day
-  assert.equal(on(2026, 10, 3, 'DE'), 'celebration'); // German Unity
-  assert.equal(on(2026, 3, 17, 'IE'), 'st_patricks');
-  assert.equal(on(2026, 3, 17, 'DE'), ''); // not a German holiday here
-  assert.equal(on(2026, 3, 17, 'INTL'), '');
-  assert.equal(on(2026, 7, 1, 'INTL'), 'summer');
-  assert.equal(on(2026, 12, 25, 'INTL'), 'christmas');
-  assert.equal(on(2026, 10, 31, 'INTL'), 'halloween');
-  // Thanksgiving follows the country.
-  assert.equal(on(2026, 10, 12, 'CA'), 'thanksgiving');
-  assert.equal(on(2026, 10, 12, 'US'), '');
-  assert.equal(on(2026, 11, 26, 'US'), 'thanksgiving');
-  assert.equal(on(2026, 11, 26, 'CA'), '');
-  // Southern hemisphere seasons swap.
-  assert.equal(on(2026, 12, 15, 'AU'), 'summer');
-  assert.equal(on(2026, 7, 15, 'AU'), 'winter');
-  assert.equal(on(2026, 12, 15, 'CA'), 'winter');
-  // Carnival (Easter-47) and Orthodox Easter are computed, not guessed.
-  assert.equal(on(2026, 2, 17, 'BR'), 'celebration'); // Shrove Tuesday 2026
-  assert.deepEqual(
-    (() => { const d = logic.orthodoxEaster(2026);
-      return [d.getMonth() + 1, d.getDate()]; })(), [4, 12]);
-  assert.equal(on(2026, 4, 12, 'UA'), 'easter');
-  // Per-holiday tint rides along (King's Day orange).
-  const kings = logic.seasonalInfoForDate(new Date(2026, 3, 27), 0, 'NL');
-  assert.deepEqual(kings, { theme: 'celebration', color: '#fb923c' });
-  // Lead days still apply to national days.
-  assert.equal(on(2026, 6, 27, 'US', 7), 'celebration'); // Jul 4 - 7
-  // Auto with hass country resolves through config.
-  const ms = new Date(2026, 6, 4).getTime();
-  assert.equal(logic.resolveSeasonal(
-    { seasonal_theme: 'auto', holiday_lead_days: 0 }, ms,
-    { config: { country: 'US' } }), 'celebration');
-  assert.equal(logic.resolveSeasonal(
-    { seasonal_theme: 'auto', holiday_lead_days: 0, country: 'CA' }, ms,
-    { config: { country: 'US' } }), 'summer');
-  // No country info anywhere: the original worldwide set, unchanged.
-  assert.equal(logic.resolveSeasonal(
-    { seasonal_theme: 'auto', holiday_lead_days: 0 },
-    new Date(2026, 6, 1).getTime(), null), 'canada_day');
-});
-
-// Regression: holiday windows are local calendar days, not epoch ms.
-// Raw ms-per-day math shifted windows by an hour across DST and dropped
-// their last day (carnival in America/St_Johns). This suite is run
-// under TZ=UTC, America/St_Johns, Australia/Sydney and
-// Pacific/Kiritimati; every assertion below must hold in all of them.
-check('holiday windows use local calendar days across DST', () => {
-  const on = (y, m, d, country, lead) =>
-    logic.seasonalThemeForDate(new Date(y, m - 1, d), lead === undefined ? 0 : lead, country);
-  // Carnival = Easter-47 crosses spring-forward in the northern
-  // hemisphere and fall-back in the southern (Sydney DST ends Apr 5).
-  assert.equal(on(2026, 2, 16, 'BR'), 'celebration'); // Carnival Monday
-  assert.equal(on(2026, 2, 17, 'BR'), 'celebration'); // Shrove Tuesday
-  assert.equal(on(2026, 2, 18, 'BR'), 'summer'); // window has ended
-  // Easter window edges (Good Friday Apr 3 - Easter Monday Apr 6, 2026).
-  assert.equal(on(2026, 4, 3, 'CA'), 'easter');
-  assert.equal(on(2026, 4, 6, 'CA'), 'easter');
-  assert.equal(on(2026, 4, 7, 'CA'), '');
-  // Orthodox Easter window edges (Apr 12, 2026).
-  assert.equal(on(2026, 4, 10, 'UA'), 'easter');
-  assert.equal(on(2026, 4, 13, 'UA'), 'easter');
-  // Lead days crossing spring-forward (Mar 8, 2026 in CA/US):
-  // St Patrick's Mar 17 with 14 lead days starts exactly Mar 3.
-  assert.equal(on(2026, 3, 3, 'IE', 14), 'st_patricks');
-  assert.equal(on(2026, 3, 2, 'IE', 14), '');
-  // Lead days crossing fall-back (Nov 1, 2026 in CA/US):
-  // Christmas Dec 24 with 30 lead days starts exactly Nov 24 and
-  // outranks Thanksgiving's lead window the day before.
-  assert.equal(on(2026, 11, 24, 'US', 30), 'christmas');
-  assert.equal(on(2026, 11, 23, 'US', 30), 'thanksgiving');
-  assert.equal(on(2026, 10, 31, 'US', 30), 'halloween');
-  // National-day lead boundary (Jul 4 - 7 = Jun 27, exactly).
-  assert.equal(on(2026, 6, 27, 'US', 7), 'celebration');
-  assert.equal(on(2026, 6, 26, 'US', 7), 'summer');
-  // Season end boundary: southern summer ends Feb 28, northern
-  // winter ends Feb 28 (2026 is not a leap year).
-  assert.equal(on(2026, 2, 28, 'AU'), 'summer');
-  assert.equal(on(2026, 3, 1, 'AU'), '');
-  assert.equal(on(2026, 2, 28, 'CA'), 'winter');
-  assert.equal(on(2026, 3, 1, 'CA'), '');
-});
-
-check('editor language + country pickers in source', () => {
+check('editor language picker in source', () => {
   for (const needle of [
-    "t('sec_language_country')", 'id="language"', 'id="country"',
-    'ASSIST_EYES_LANGUAGES', 'ASSIST_EYES_COUNTRIES', 'countryName',
-    'hol_celebration', 'data-season="celebration"',
+    "section(t('language')", 'id="language"', 'ASSIST_EYES_LANGUAGES',
   ]) {
     assert.ok(source.includes(needle), 'missing: ' + needle);
   }
+  assert.ok(!source.includes('id="country"'), 'country picker left');
   const readme = readFileSync(join(here, '..', 'README.md'), 'utf8');
-  for (const key of ['language', 'country']) {
-    assert.ok(readme.includes('`' + key + '`'), 'README missing ' + key);
-  }
+  assert.ok(readme.includes('`language`'), 'README missing language');
 });
 
 check('screen detection: device classification probes', () => {
