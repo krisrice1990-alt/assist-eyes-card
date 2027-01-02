@@ -1,7 +1,21 @@
+<div align="center">
+
 # Assist Eyes
 
-[![Downloads](https://img.shields.io/github/downloads/krisrice1990-alt/assist-eyes-card/total.svg)](https://github.com/krisrice1990-alt/assist-eyes-card/releases)
+### Animated voice-assistant eyes for your Home Assistant dashboard
+
+[![Home Assistant Card](https://img.shields.io/badge/HOME%20ASSISTANT-CARD-41BDF5?style=for-the-badge&logo=home-assistant&logoColor=white&labelColor=555555)](https://www.home-assistant.io/)
+[![Latest release](https://img.shields.io/github/v/release/krisrice1990-alt/assist-eyes-card?style=for-the-badge&logo=github&logoColor=white&label=RELEASE&labelColor=555555&color=22C55E)](https://github.com/krisrice1990-alt/assist-eyes-card/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/krisrice1990-alt/assist-eyes-card/total?style=for-the-badge&logo=github&logoColor=white&label=DOWNLOADS&labelColor=555555&color=8A2BE2)](https://github.com/krisrice1990-alt/assist-eyes-card/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/krisrice1990-alt/assist-eyes-card/validate.yml?branch=main&style=for-the-badge&label=BUILD&labelColor=555555)](https://github.com/krisrice1990-alt/assist-eyes-card/actions/workflows/validate.yml)
+[![License](https://img.shields.io/github/license/krisrice1990-alt/assist-eyes-card?style=for-the-badge&labelColor=555555)](LICENSE)
+
+<!-- ha-marketplace:exclude-start -->
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=krisrice1990-alt&repository=assist-eyes-card&category=plugin)
 [![Support](https://img.shields.io/badge/support-PayPal-00457C?logo=paypal&logoColor=white)](https://paypal.me/ricearoni420)
+<!-- ha-marketplace:exclude-end -->
+
+</div>
 
 Animated eyes for your Home Assistant voice satellite, on your dashboard.
 
