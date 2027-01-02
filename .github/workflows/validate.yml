@@ -1,0 +1,30 @@
+name: Validate
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 0 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "20"
+      - name: Run card tests
+        run: node test/state.test.mjs
+  validate-marketplace:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Marketplace validation
+        uses: hacs/action@22.5.0
+        with:
+          category: plugin
